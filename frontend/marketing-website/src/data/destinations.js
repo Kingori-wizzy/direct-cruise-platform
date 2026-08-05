@@ -1,0 +1,118 @@
+export const destinations = [
+  {
+    id: 'barcelona',
+    name: 'Barcelona',
+    country: 'Spain',
+    region: 'Western Mediterranean',
+    tagline: 'Gothic quarters meet Mediterranean light',
+    image: 'https://images.unsplash.com/photo-1583422409516-2895a77efded?w=1200&h=800&fit=crop',
+    heroImage: 'https://images.unsplash.com/photo-1539037116277-4db20889f2d4?w=1920&h=900&fit=crop',
+    priceFrom: 980,
+    currency: 'EUR',
+    highlights: ['Sagrada Família', 'Gothic Quarter', 'Beach promenades', 'Tapas culture'],
+    description:
+      'Barcelona pairs Gaudí’s architecture with a vibrant waterfront — an ideal embarkation and shore day for Mediterranean itineraries.',
+  },
+  {
+    id: 'athens',
+    name: 'Athens',
+    country: 'Greece',
+    region: 'Eastern Mediterranean',
+    tagline: 'Where antiquity meets Aegean horizons',
+    image: 'https://images.unsplash.com/photo-1555993539-1732b0258235?w=1200&h=800&fit=crop',
+    heroImage: 'https://images.unsplash.com/photo-1603565816031-9f16fbb1b2f3?w=1920&h=900&fit=crop',
+    priceFrom: 1050,
+    currency: 'EUR',
+    highlights: ['Acropolis', 'Plaka', 'Piraeus port', 'Island hops'],
+    description:
+      'Athens anchors Greek Island and Eastern Mediterranean voyages with history, cuisine, and seamless cruise connections from Piraeus.',
+  },
+  {
+    id: 'rome',
+    name: 'Rome & Civitavecchia',
+    country: 'Italy',
+    region: 'Central Mediterranean',
+    tagline: 'Eternal city, coastal gateway',
+    image: 'https://images.unsplash.com/photo-1552832230-c0197dd311b5?w=1200&h=800&fit=crop',
+    heroImage: 'https://images.unsplash.com/photo-1515542622106-78bda8ba0e5b?w=1920&h=900&fit=crop',
+    priceFrom: 1100,
+    currency: 'EUR',
+    highlights: ['Colosseum', 'Vatican', 'Trastevere', 'Civitavecchia port'],
+    description:
+      'Pair a curated Rome stay with a Mediterranean sailing from Civitavecchia — culture ashore, luxury at sea.',
+  },
+  {
+    id: 'santorini',
+    name: 'Santorini',
+    country: 'Greece',
+    region: 'Aegean Islands',
+    tagline: 'Caldera sunsets and whitewashed cliffs',
+    image: 'https://images.unsplash.com/photo-1570077186676-e87ec83bf23b?w=1200&h=800&fit=crop',
+    heroImage: 'https://images.unsplash.com/photo-1613395877341-4d4c0d5c8e0b?w=1920&h=900&fit=crop',
+    priceFrom: 1250,
+    currency: 'EUR',
+    highlights: ['Oia sunset', 'Caldera views', 'Wine tasting', 'Volcanic beaches'],
+    description:
+      'Santorini remains one of the Mediterranean’s most sought-after shore experiences — dramatic landscapes and refined island hospitality.',
+  },
+  {
+    id: 'venice',
+    name: 'Venice',
+    country: 'Italy',
+    region: 'Adriatic',
+    tagline: 'Canals, palazzi, and Adriatic departures',
+    image: 'https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=1200&h=800&fit=crop',
+    heroImage: 'https://images.unsplash.com/photo-1514890547357-a9ee288728e0?w=1920&h=900&fit=crop',
+    priceFrom: 1180,
+    currency: 'EUR',
+    highlights: ['St Mark’s Square', 'Grand Canal', 'Murano', 'Adriatic cruising'],
+    description:
+      'Begin or end your Adriatic voyage in Venice — a cinematic city perfectly paired with coastal Croatia and Montenegro.',
+  },
+  {
+    id: 'genoa',
+    name: 'Genoa',
+    country: 'Italy',
+    region: 'Liguria',
+    tagline: 'Historic port of the Italian Riviera',
+    image: 'https://images.unsplash.com/photo-1523906630133-f18d1d6c0c4a?w=1200&h=800&fit=crop',
+    heroImage: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?w=1920&h=900&fit=crop',
+    priceFrom: 990,
+    currency: 'EUR',
+    highlights: ['Old Port', 'Palazzi dei Rolli', 'Pesto cuisine', 'Riviera access'],
+    description:
+      'Genoa is a preferred embarkation hub for Western Mediterranean sailings and an elegant pre-cruise city stay.',
+  },
+  {
+    id: 'dubai',
+    name: 'Dubai',
+    country: 'UAE',
+    region: 'Arabian Gulf',
+    tagline: 'Skyline luxury and winter sun',
+    image: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=1200&h=800&fit=crop',
+    heroImage: 'https://images.unsplash.com/photo-1582672060674-9b412c2b8b8b?w=1920&h=900&fit=crop',
+    priceFrom: 1450,
+    currency: 'EUR',
+    highlights: ['Marina', 'Desert experiences', 'World-class hotels', 'Shopping'],
+    description:
+      'Seasonal Gulf itineraries and luxury city stays for travellers seeking winter warmth beyond Europe.',
+  },
+  {
+    id: 'nairobi',
+    name: 'Nairobi',
+    country: 'Kenya',
+    region: 'East Africa',
+    tagline: 'Your Africa gateway to the Mediterranean',
+    image: 'https://images.unsplash.com/photo-1611348524140-53c9a25263d6?w=1200&h=800&fit=crop',
+    heroImage: 'https://images.unsplash.com/photo-1523805009345-7448845a9e53?w=1920&h=900&fit=crop',
+    priceFrom: 650,
+    currency: 'EUR',
+    highlights: ['JKIA connections', 'City luxury hotels', 'Safari add-ons', 'Departure support'],
+    description:
+      'Neptune Quest coordinates seamless departures from Nairobi — flights, hotels, and escrow-protected arrival into Europe.',
+  },
+];
+
+export function getDestinationById(id) {
+  return destinations.find((d) => d.id === id);
+}

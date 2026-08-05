@@ -1,0 +1,52 @@
+.nq-quote-form {
+  background: var(--nq-white);
+  border: 1px solid var(--nq-border);
+  border-radius: var(--nq-radius);
+  padding: clamp(1.25rem, 3vw, 2rem);
+  box-shadow: var(--nq-shadow-soft);
+}
+
+.nq-quote-form__summary {
+  margin-bottom: 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--nq-border-gold);
+}
+
+.nq-quote-form__summary h3 {
+  margin: 0;
+}
+
+.nq-quote-form__price {
+  margin: 0.35rem 0 0;
+  color: var(--nq-gold-dark);
+  font-family: var(--nq-font-display);
+}
+
+.nq-quote-form__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.35rem 1rem;
+}
+
+.nq-field-error {
+  color: #9b1c1c;
+  font-size: 0.8rem;
+  margin: -0.55rem 0 0.75rem;
+}
+
+.nq-quote-form__note {
+  margin: 1rem 0 0;
+  font-size: 0.82rem;
+  color: var(--nq-muted);
+}
+
+.nq-quote-form .btn {
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 700px) {
+  .nq-quote-form__grid {
+    grid-template-columns: 1fr;
+  }
+}

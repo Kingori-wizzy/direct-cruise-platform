@@ -1,0 +1,248 @@
+/* Font Imports */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+/* CSS Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Brutalist Color Palette */
+:root {
+  --brutal-black: #1A1A1A;
+  --brutal-off-white: #F5F5F0;
+  --brutal-turquoise: #00E5FF;
+  --brutal-orange: #FF6B35;
+  --brutal-dark-gray: #2D2D2D;
+  --brutal-white: #FFFFFF;
+  --brutal-red: #FF4444;
+  --brutal-green: #00C851;
+}
+
+/* Base Styles */
+body {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  background-color: var(--brutal-off-white);
+  color: var(--brutal-black);
+  margin: 0;
+  padding: 0;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+  border-left: 6px solid var(--brutal-turquoise);
+  padding-left: 1rem;
+}
+
+h2 {
+  font-size: 1.75rem;
+  border-bottom: 3px solid var(--brutal-orange);
+  display: inline-block;
+  padding-bottom: 0.25rem;
+}
+
+/* Admin Layout */
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar - Brutalist */
+.sidebar {
+  width: 260px;
+  background: var(--brutal-black);
+  color: var(--brutal-off-white);
+  border-right: 4px solid var(--brutal-turquoise);
+}
+
+.sidebar-header {
+  padding: 1.5rem;
+  border-bottom: 2px solid var(--brutal-turquoise);
+}
+
+.sidebar-header h2 {
+  font-size: 1.25rem;
+  color: var(--brutal-turquoise);
+  border: none;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.sidebar-nav {
+  padding: 1rem 0;
+}
+
+.sidebar-nav a {
+  display: block;
+  padding: 0.75rem 1.5rem;
+  color: var(--brutal-off-white);
+  text-decoration: none;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  letter-spacing: 0.05em;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-nav a:hover {
+  background: var(--brutal-dark-gray);
+  border-left-color: var(--brutal-turquoise);
+}
+
+.sidebar-nav a.active {
+  background: var(--brutal-dark-gray);
+  border-left-color: var(--brutal-orange);
+}
+
+/* Main Content Area */
+.admin-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Admin Header */
+.admin-header {
+  background: var(--brutal-white);
+  padding: 1rem 2rem;
+  border-bottom: 2px solid var(--brutal-black);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-header-user {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+/* Admin Content */
+.admin-content {
+  padding: 2rem;
+  flex: 1;
+}
+
+/* Dashboard Stats Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-card {
+  background: var(--brutal-white);
+  border: 2px solid var(--brutal-black);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 4px 4px 0 var(--brutal-black);
+}
+
+.stat-card h3 {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.5rem;
+}
+
+.stat-value {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--brutal-orange);
+}
+
+/* Data Table - Brutalist */
+.data-table {
+  width: 100%;
+  background: var(--brutal-white);
+  border: 2px solid var(--brutal-black);
+  border-collapse: collapse;
+}
+
+.data-table th {
+  background: var(--brutal-black);
+  color: var(--brutal-off-white);
+  padding: 1rem;
+  text-align: left;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.data-table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--brutal-black);
+}
+
+.data-table tr:hover {
+  background: var(--brutal-turquoise);
+}
+
+/* Form Container */
+.form-container {
+  background: var(--brutal-white);
+  border: 2px solid var(--brutal-black);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 6px 6px 0 var(--brutal-black);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+/* Responsive Admin */
+@media (max-width: 1024px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-layout {
+    flex-direction: column;
+  }
+  .sidebar {
+    width: 100%;
+    border-right: none;
+    border-bottom: 4px solid var(--brutal-turquoise);
+  }
+  .sidebar-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .sidebar-nav a {
+    display: inline-block;
+    border-left: none;
+    border-bottom: 3px solid transparent;
+  }
+  .sidebar-nav a:hover {
+    border-left-color: transparent;
+    border-bottom-color: var(--brutal-turquoise);
+  }
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}

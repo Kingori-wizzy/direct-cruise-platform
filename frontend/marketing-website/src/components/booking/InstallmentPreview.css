@@ -1,0 +1,43 @@
+.nq-installment {
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid rgba(180, 133, 60, 0.35);
+  border-radius: var(--nq-radius-md);
+  background: linear-gradient(145deg, rgba(180, 133, 60, 0.08), rgba(2, 17, 38, 0.03));
+}
+
+.nq-installment h3 {
+  margin: 0.25rem 0 0.5rem;
+  font-size: 1.15rem;
+}
+
+.nq-installment__lead {
+  margin: 0 0 1rem;
+  color: var(--nq-muted);
+  font-size: 0.92rem;
+}
+
+.nq-installment__schedule {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.nq-installment__schedule li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--nq-white);
+  border-radius: var(--nq-radius-sm);
+  border: 1px solid var(--nq-border);
+  font-size: 0.9rem;
+}
+
+.nq-installment__note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--nq-muted);
+}

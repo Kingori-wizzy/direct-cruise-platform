@@ -1,0 +1,207 @@
+.home-hero {
+  position: relative;
+  min-height: clamp(520px, 85vh, 780px);
+  display: flex;
+  align-items: flex-end;
+  overflow: visible;
+  background: var(--nq-navy);
+}
+
+.home-hero__media {
+  position: absolute;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1548574505-5e239809ee19?w=1920&h=1080&fit=crop');
+  background-size: cover;
+  background-position: center 40%;
+}
+
+.home-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(2, 17, 38, 0.55) 0%,
+    rgba(2, 17, 38, 0.75) 45%,
+    rgba(2, 17, 38, 0.92) 100%
+  );
+}
+
+.home-hero__content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: clamp(3rem, 8vw, 5rem) 0 clamp(6rem, 12vw, 9rem);
+}
+
+.home-hero__brand {
+  font-family: var(--nq-font-display);
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  font-weight: 700;
+  color: var(--nq-white);
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+  margin-bottom: 0.75rem;
+}
+
+.home-hero__tagline {
+  display: block;
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+  font-weight: 500;
+  letter-spacing: 0.35em;
+  color: var(--nq-gold);
+  margin-top: 0.5rem;
+}
+
+.home-hero__headline {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.95);
+  max-width: 36rem;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.02em;
+}
+
+.home-hero__support {
+  font-family: var(--nq-font-body);
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 32rem;
+  margin-bottom: 1.75rem;
+  line-height: 1.7;
+}
+
+.home-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.home-hero__search {
+  position: relative;
+  z-index: 10;
+  margin-top: -3.5rem;
+  margin-bottom: 0;
+  scroll-margin-top: 6rem;
+}
+
+.home-path-card {
+  display: block;
+  padding: 1.75rem 1.5rem;
+  background: var(--nq-white);
+  border: 1px solid var(--nq-border);
+  border-radius: var(--nq-radius-md);
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-path-card:hover {
+  border-color: var(--nq-gold);
+  transform: translateY(-3px);
+  box-shadow: var(--nq-shadow-card);
+}
+
+.home-path-card h3 {
+  margin: 0.35rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+.home-path-card p {
+  color: var(--nq-muted);
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.home-partners {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.home-partner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 120px;
+  padding: 1rem 1.5rem;
+  border-radius: var(--nq-radius-sm);
+  background: var(--nq-white);
+  border: 1px solid var(--nq-border);
+  font-family: var(--nq-font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--nq-royal);
+  letter-spacing: 0.06em;
+}
+
+.home-testimonial {
+  padding: 1.75rem;
+  background: var(--nq-white);
+  border-radius: var(--nq-radius-md);
+  box-shadow: var(--nq-shadow-card);
+  height: 100%;
+}
+
+.home-testimonial__stars {
+  color: var(--nq-gold);
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  margin-bottom: 0.75rem;
+}
+
+.home-testimonial blockquote {
+  font-style: italic;
+  color: var(--nq-ink);
+  margin-bottom: 1rem;
+  line-height: 1.65;
+}
+
+.home-testimonial cite {
+  font-style: normal;
+  font-size: 0.875rem;
+  color: var(--nq-muted);
+}
+
+.home-newsletter {
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.home-newsletter__form {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.home-newsletter__form input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.home-contact-cta {
+  text-align: center;
+  padding: clamp(2.5rem, 5vw, 4rem);
+  background: var(--nq-gradient-navy);
+  border-radius: var(--nq-radius-lg);
+  color: var(--nq-text-on-dark);
+}
+
+.home-contact-cta h2 {
+  color: var(--nq-white);
+}
+
+.home-contact-cta p {
+  opacity: 0.88;
+  max-width: 36rem;
+  margin-inline: auto;
+}
+
+.home-contact-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
