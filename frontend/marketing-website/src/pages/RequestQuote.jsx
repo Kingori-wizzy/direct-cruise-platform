@@ -1,6 +1,7 @@
 import SEO from '../components/ui/SEO';
 import PageHero from '../components/ui/PageHero';
 import QuoteForm from '../components/forms/QuoteForm';
+import { Reveal } from '../components/motion/Reveal';
 
 export default function RequestQuote() {
   return (
@@ -17,11 +18,16 @@ export default function RequestQuote() {
         subtitle="Tell us about your voyage — our advisors will respond with availability and pricing within 24–48 hours."
         image="https://images.unsplash.com/photo-1548574505-5e239809ee19?w=1920&h=900&fit=crop"
         compact
+        videoKey="cruise"
       />
 
-      <section className="section">
+      <section className="section home-band">
         <div className="container" style={{ maxWidth: '720px' }}>
-          <QuoteForm productType="general" submitLabel="Submit quote request" />
+          <Reveal>
+            <div className="nq-glass-panel">
+              <QuoteForm productType="general" submitLabel="Submit quote request" />
+            </div>
+          </Reveal>
         </div>
       </section>
     </>

@@ -1,0 +1,138 @@
+.tourism-country-card {
+  display: block;
+  border-radius: var(--nq-radius-lg);
+  overflow: hidden;
+  background: var(--nq-white);
+  box-shadow: var(--nq-shadow-soft);
+  height: 100%;
+  transition: transform 0.45s var(--nq-ease), box-shadow 0.45s var(--nq-ease);
+}
+
+.tourism-country-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--nq-shadow-lift);
+}
+
+.tourism-country-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.tourism-country-card__body {
+  padding: 1.4rem 1.45rem 1.6rem;
+}
+
+.tourism-country-card__body p {
+  color: var(--nq-muted);
+}
+
+.tourism-category-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 1.5rem;
+}
+
+.tourism-chip {
+  display: inline-flex;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(2, 17, 38, 0.08);
+  box-shadow: var(--nq-shadow-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: transform 0.25s var(--nq-ease), border-color 0.25s var(--nq-ease);
+}
+
+.tourism-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--nq-gold);
+}
+
+.tourism-chip--accent {
+  background: var(--nq-gradient-gold);
+  color: var(--nq-navy);
+  border-color: transparent;
+}
+
+.tourism-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.tourism-gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--nq-radius-md);
+  box-shadow: var(--nq-shadow-soft);
+}
+
+.tourism-stat-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.tourism-stat {
+  padding: 1.25rem;
+  border-radius: var(--nq-radius-md);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  text-align: center;
+}
+
+.tourism-stat strong {
+  display: block;
+  font-family: var(--nq-font-display);
+  font-size: 1.6rem;
+  color: var(--nq-gold-light);
+}
+
+.tourism-wildlife {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tourism-wildlife span {
+  padding: 0.4rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(180, 133, 60, 0.12);
+  color: var(--nq-gold-dark);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.tourism-itinerary {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.tourism-itinerary__day {
+  padding: 1rem 1.15rem;
+  border-radius: var(--nq-radius-sm);
+  background: rgba(2, 17, 38, 0.03);
+  border: 1px solid rgba(2, 17, 38, 0.06);
+}
+
+@media (max-width: 900px) {
+  .tourism-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tourism-stat-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .tourism-stat-row {
+    grid-template-columns: 1fr;
+  }
+}

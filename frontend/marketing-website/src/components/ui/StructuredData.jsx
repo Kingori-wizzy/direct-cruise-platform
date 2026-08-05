@@ -25,7 +25,8 @@ export default function StructuredData() {
       },
       slogan: brand.tagline,
       image: `${brand.website}${brand.assets.logoMark}`,
-      sameAs: [brand.website],
+      areaServed: ['KE', 'EU'],
+      priceRange: '$$-$$$',
     };
 
     const script = document.createElement('script');

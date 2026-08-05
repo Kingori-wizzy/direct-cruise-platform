@@ -1,10 +1,8 @@
 /**
- * Neptune Quest — design tokens
- * Source: branding/brand-meta.json + extracted print assets
+ * Neptune Quest — cinematic luxury design tokens
  */
 
 :root {
-  /* Primary brand */
   --nq-navy: #021126;
   --nq-navy-deep: #010b18;
   --nq-navy-elevated: #0a1c36;
@@ -14,60 +12,67 @@
   --nq-gold-light: #d4af6a;
   --nq-gold-dark: #8f6a2e;
   --nq-white: #ffffff;
-  --nq-off-white: #f5f7fa;
+  --nq-off-white: #f3f6fa;
+  --nq-mist: #e8eef6;
   --nq-teal: #237185;
   --nq-teal-soft: #3a9aaf;
 
-  /* Text */
   --nq-ink: #0b1220;
   --nq-muted: #5c6b7a;
   --nq-text-on-dark: #ffffff;
-  --nq-text-on-dark-muted: rgba(255, 255, 255, 0.72);
+  --nq-text-on-dark-muted: rgba(255, 255, 255, 0.74);
 
-  /* Surfaces */
-  --nq-surface: var(--nq-white);
+  --nq-surface: rgba(255, 255, 255, 0.92);
+  --nq-surface-solid: #ffffff;
   --nq-surface-alt: var(--nq-off-white);
   --nq-surface-dark: var(--nq-navy);
-  --nq-border: rgba(2, 17, 38, 0.1);
-  --nq-border-gold: rgba(180, 133, 60, 0.45);
+  --nq-border: rgba(2, 17, 38, 0.08);
+  --nq-border-gold: rgba(180, 133, 60, 0.4);
 
-  /* Effects */
-  --nq-shadow-soft: 0 8px 30px rgba(2, 17, 38, 0.08);
-  --nq-shadow-lift: 0 16px 48px rgba(2, 17, 38, 0.14);
-  --nq-glass: rgba(2, 17, 38, 0.55);
-  --nq-glass-border: rgba(212, 175, 106, 0.25);
-  --nq-gradient-hero: linear-gradient(
-    180deg,
-    rgba(1, 11, 24, 0.35) 0%,
-    rgba(2, 17, 38, 0.72) 55%,
-    rgba(2, 17, 38, 0.92) 100%
-  );
-  --nq-gradient-gold: linear-gradient(135deg, #d4af6a 0%, #b4853c 50%, #8f6a2e 100%);
-  --nq-gradient-navy: linear-gradient(160deg, #0a1c36 0%, #021126 55%, #010b18 100%);
+  --nq-glass: rgba(255, 255, 255, 0.12);
+  --nq-glass-strong: rgba(255, 255, 255, 0.72);
+  --nq-glass-dark: rgba(2, 17, 38, 0.55);
+  --nq-glass-border: rgba(255, 255, 255, 0.18);
+  --nq-glass-border-gold: rgba(212, 175, 106, 0.35);
 
-  /* Typography */
-  --nq-font-display: 'Cinzel', 'Playfair Display', Georgia, serif;
-  --nq-font-body: 'Montserrat', system-ui, sans-serif;
-  --nq-tracking-wide: 0.14em;
-  --nq-tracking-label: 0.18em;
-
-  /* Layout */
-  --nq-container: 1200px;
-  --nq-gutter: 1.5rem;
-  --nq-radius: 12px;
-  --nq-radius-sm: 8px;
-  --nq-radius-md: 12px;
-  --nq-radius-lg: 20px;
-  --nq-header-height: 80px;
+  --nq-shadow-soft: 0 10px 40px rgba(2, 17, 38, 0.08);
+  --nq-shadow-lift: 0 24px 64px rgba(2, 17, 38, 0.16);
+  --nq-shadow-float: 0 30px 80px rgba(2, 17, 38, 0.22);
+  --nq-shadow-glow: 0 0 40px rgba(180, 133, 60, 0.22);
   --nq-shadow-card: var(--nq-shadow-soft);
   --nq-shadow-lg: var(--nq-shadow-lift);
 
-  /* Motion */
-  --nq-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --nq-duration: 280ms;
-  --nq-duration-slow: 600ms;
+  --nq-gradient-hero: linear-gradient(
+    180deg,
+    rgba(1, 11, 24, 0.2) 0%,
+    rgba(2, 17, 38, 0.55) 45%,
+    rgba(2, 17, 38, 0.92) 100%
+  );
+  --nq-gradient-gold: linear-gradient(135deg, #e2c078 0%, #b4853c 48%, #8f6a2e 100%);
+  --nq-gradient-navy: linear-gradient(160deg, #0f2748 0%, #021126 52%, #010b18 100%);
+  --nq-gradient-mesh: radial-gradient(ellipse 70% 50% at 10% 0%, rgba(26, 63, 115, 0.22), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 90% 10%, rgba(180, 133, 60, 0.12), transparent 50%),
+    linear-gradient(180deg, #f3f6fa 0%, #eef3f9 100%);
+  --nq-gradient-panel: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.55));
 
-  /* Semantic aliases used by components */
+  --nq-font-display: 'Cinzel', 'Playfair Display', Georgia, serif;
+  --nq-font-body: 'Montserrat', system-ui, sans-serif;
+  --nq-tracking-wide: 0.14em;
+  --nq-tracking-label: 0.2em;
+
+  --nq-container: 1240px;
+  --nq-gutter: 1.5rem;
+  --nq-radius: 18px;
+  --nq-radius-sm: 12px;
+  --nq-radius-md: 18px;
+  --nq-radius-lg: 28px;
+  --nq-radius-xl: 36px;
+  --nq-header-height: 88px;
+
+  --nq-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nq-duration: 320ms;
+  --nq-duration-slow: 700ms;
+
   --color-primary: var(--nq-navy);
   --color-accent: var(--nq-gold);
   --color-secondary: var(--nq-royal);

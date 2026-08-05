@@ -1,9 +1,10 @@
 .nq-quote-form {
-  background: var(--nq-white);
-  border: 1px solid var(--nq-border);
-  border-radius: var(--nq-radius);
-  padding: clamp(1.25rem, 3vw, 2rem);
-  box-shadow: var(--nq-shadow-soft);
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--nq-radius-lg);
+  padding: clamp(1.4rem, 3vw, 2.1rem);
+  box-shadow: var(--nq-shadow-lift);
+  backdrop-filter: blur(16px);
 }
 
 .nq-quote-form__summary {

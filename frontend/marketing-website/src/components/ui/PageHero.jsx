@@ -1,26 +1,43 @@
-import './PageHero.css';
+import { useMemo } from 'react';
+import CinematicHero from '../media/CinematicHero';
+import { getMedia, getHeroSlides } from '../../data/media.js';
 
+/**
+ * Page hero — cinematic sliding images / video plane with brand-aligned overlay.
+ */
 export default function PageHero({
   eyebrow,
   title,
   subtitle,
   image,
+  videoKey,
+  slideSet,
+  slides,
+  slideInterval = 5500,
   compact = false,
   children,
+  align = 'bottom',
 }) {
+  const media = videoKey ? getMedia(videoKey) : null;
+  const slideList = useMemo(() => {
+    if (slides?.length) return slides;
+    if (slideSet) return getHeroSlides(slideSet);
+    return null;
+  }, [slides, slideSet]);
+
   return (
-    <section
-      className={`nq-page-hero${compact ? ' nq-page-hero--compact' : ''}`}
-      style={{ '--hero-image': image ? `url(${image})` : 'none' }}
+    <CinematicHero
+      videoSrc={slideList ? undefined : media?.video}
+      poster={image || media?.poster}
+      slides={slideList}
+      slideInterval={slideInterval}
+      eyebrow={eyebrow}
+      title={title}
+      subtitle={subtitle}
+      compact={compact}
+      align={align}
     >
-      <div className="nq-page-hero__media" aria-hidden="true" />
-      <div className="nq-page-hero__overlay" aria-hidden="true" />
-      <div className="container nq-page-hero__content nq-fade-up">
-        {eyebrow ? <p className="section__eyebrow">{eyebrow}</p> : null}
-        <h1>{title}</h1>
-        {subtitle ? <p className="nq-page-hero__subtitle">{subtitle}</p> : null}
-        {children}
-      </div>
-    </section>
+      {children}
+    </CinematicHero>
   );
 }

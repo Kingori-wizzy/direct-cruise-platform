@@ -3,7 +3,11 @@ import { Link } from 'react-router-dom';
 import SEO from '../components/ui/SEO';
 import TravelSearch from '../components/search/TravelSearch';
 import ProductCard from '../components/ui/ProductCard';
+import CinematicHero from '../components/media/CinematicHero';
+import MagneticButton from '../components/ui/MagneticButton';
+import { Reveal, Stagger, RevealItem } from '../components/motion/Reveal';
 import { brand } from '../brand/brand';
+import { getHeroSlides } from '../data/media';
 import { destinations } from '../data/destinations';
 import { cruises } from '../data/cruises';
 import { flights } from '../data/flights';
@@ -16,12 +20,13 @@ export default function Home() {
   const [newsletterEmail, setNewsletterEmail] = useState('');
   const [newsletterStatus, setNewsletterStatus] = useState(null);
   const [newsletterLoading, setNewsletterLoading] = useState(false);
+  const journeySlides = getHeroSlides('journey');
 
   const featuredDestinations = destinations.slice(0, 6);
-  const featuredCruises = cruises.filter((c) => c.featured).slice(0, 4);
+  const featuredCruises = cruises.filter((c) => c.featured).slice(0, 3);
   const featuredFlights = flights.filter((f) => f.featured).slice(0, 4);
   const featuredOffers = offers.filter((o) => o.featured).slice(0, 3);
-  const featuredPackages = packages.filter((p) => p.featured).slice(0, 4);
+  const featuredPackages = packages.filter((p) => p.featured).slice(0, 3);
   const latestPosts = blogPosts.slice(0, 3);
 
   const handleNewsletter = async (e) => {
@@ -47,224 +52,260 @@ export default function Home() {
         path="/"
       />
 
-      <section className="home-hero" aria-labelledby="home-hero-heading">
-        <div className="home-hero__media" aria-hidden="true" />
-        <div className="home-hero__overlay" aria-hidden="true" />
-        <div className="container home-hero__content nq-fade-up">
-          <p className="home-hero__brand" id="home-hero-heading">
-            {brand.name}
-            <span className="home-hero__tagline">{brand.tagline}</span>
-          </p>
-          <h2 className="home-hero__headline">{brand.valueProposition}</h2>
-          <p className="home-hero__support">
-            One Open Entry hub for cruises, flights, student logistics and cross-border business — discover what you need, then branch into the right path.
-          </p>
-          <div className="home-hero__actions">
-            <a href="#discover" className="btn btn--primary">Start discovering</a>
-            <Link to="/request-quote" className="btn btn--ghost">Request a Quote</Link>
-          </div>
+      <CinematicHero
+        slides={journeySlides}
+        slideInterval={5200}
+        align="center"
+        eyebrow={brand.tagline}
+        brandTitle
+        title={brand.name}
+        subtitle={`${brand.valueProposition}. Discover cruises, flights, student logistics and cross-border business in one Open Entry hub.`}
+      >
+        <div className="nq-cine-hero__actions">
+          <MagneticButton href="#journeys" variant="primary">
+            Begin your journey
+          </MagneticButton>
+          <MagneticButton to="/request-quote" variant="ghost">
+            Request a Quote
+          </MagneticButton>
         </div>
-      </section>
+      </CinematicHero>
 
-      <section id="discover" className="container home-hero__search" aria-label="Open Entry discovery search">
+      <section id="discover" className="container home-search-dock" aria-label="Open Entry discovery search">
         <TravelSearch initialTab="all" />
       </section>
 
-      <section className="section" aria-labelledby="paths-heading">
+      <section id="journeys" className="section home-paths" aria-labelledby="paths-heading">
         <div className="container">
-          <div className="home-section-header">
+          <Reveal className="home-section-header">
             <div>
-              <p className="section__eyebrow">Three Paths</p>
+              <p className="section__eyebrow">Journeys</p>
               <h2 id="paths-heading" className="section__title">Choose Your Journey</h2>
-              <p className="section__lead">After discovery, Neptune Quest branches into tailored tools for travel, students and business.</p>
+              <p className="section__lead">Kenya tourism, Mediterranean cruises, student logistics and cross-border business — discover, then branch.</p>
             </div>
-          </div>
-          <div className="grid-3">
-            <Link to="/cruises" className="home-path-card">
-              <p className="section__eyebrow">Path A</p>
-              <h3>Luxury Cruise & Tourism</h3>
-              <p>Cabin tiers, holiday packages and 3-month installment-ready quotes — plus Scam-Shield arrival protection.</p>
-              <span className="section__eyebrow">Explore travel</span>
-            </Link>
-            <Link to="/student" className="home-path-card">
-              <p className="section__eyebrow">Path B</p>
-              <h3>Student Logistics</h3>
-              <p>For already-admitted students: flights, insurance, airport routing and safe arrival — not admissions.</p>
-              <span className="section__eyebrow">Student hub</span>
-            </Link>
-            <Link to="/business" className="home-path-card">
-              <p className="section__eyebrow">Path C</p>
-              <h3>Business Directory</h3>
-              <p>Search vetted companies across Africa and Europe, then request concierge business travel support.</p>
-              <span className="section__eyebrow">Browse directory</span>
-            </Link>
-          </div>
+          </Reveal>
+          <Stagger className="grid-3">
+            {[
+              { to: '/tourism', path: 'Tourism', title: 'Tourism Experiences', text: 'Kenya, hotels, holiday packages, safaris, stays & lodges and travel guides — our African tourism pillar.' },
+              { to: '/cruises', path: 'Path A', title: 'Luxury Cruises', text: 'Cabin tiers, Mediterranean sailings and installment-ready quotes — plus Scam-Shield arrival protection.' },
+              { to: '/student', path: 'Path B', title: 'Student Logistics', text: 'For already-admitted students: flights, insurance, airport routing and safe arrival — not admissions.' },
+              { to: '/business', path: 'Path C', title: 'Business Directory', text: 'Search vetted companies across Africa and Europe, then request concierge business travel support.' },
+            ].map((item) => (
+              <RevealItem key={item.to}>
+                <Link to={item.to} className="home-path-card">
+                  <p className="section__eyebrow">{item.path}</p>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                  <span className="home-path-card__cta">Enter path →</span>
+                </Link>
+              </RevealItem>
+            ))}
+          </Stagger>
         </div>
       </section>
 
       <section className="section" aria-labelledby="destinations-heading">
         <div className="container">
-          <div className="home-section-header">
+          <Reveal className="home-section-header">
             <div>
               <p className="section__eyebrow">Destinations</p>
               <h2 id="destinations-heading" className="section__title">Featured Destinations</h2>
               <p className="section__lead">Embarkation cities and iconic ports across the Mediterranean.</p>
             </div>
             <Link to="/destinations" className="btn btn--outline">View all</Link>
-          </div>
-          <div className="grid-3">
+          </Reveal>
+          <Stagger className="grid-3">
             {featuredDestinations.map((dest) => (
-              <Link key={dest.id} to={`/destinations/${dest.id}`} className="home-dest-card">
-                <img src={dest.image} alt={dest.name} loading="lazy" />
-                <div className="home-dest-card__body">
-                  <h3>{dest.name}</h3>
-                  <p>{dest.tagline}</p>
-                  <span className="section__eyebrow">From {dest.priceFrom.toLocaleString()} {dest.currency}</span>
-                </div>
-              </Link>
+              <RevealItem key={dest.id}>
+                <Link to={`/destinations/${dest.id}`} className="home-dest-card">
+                  <div className="home-dest-card__media">
+                    <img src={dest.image} alt={dest.name} loading="lazy" />
+                    <div className="home-dest-card__veil" />
+                  </div>
+                  <div className="home-dest-card__body">
+                    <h3>{dest.name}</h3>
+                    <p>{dest.tagline}</p>
+                    <span className="section__eyebrow">From {dest.priceFrom.toLocaleString()} {dest.currency}</span>
+                  </div>
+                </Link>
+              </RevealItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
-      <section className="section section--dark" aria-labelledby="cruises-heading">
+      <section className="section home-band" aria-labelledby="flights-heading">
         <div className="container">
-          <div className="home-section-header">
-            <div>
-              <p className="section__eyebrow">Cruises</p>
-              <h2 id="cruises-heading" className="section__title">Featured Sailings</h2>
-              <p className="section__lead">Premium cabin options on the Mediterranean&apos;s finest lines.</p>
-            </div>
-            <Link to="/cruises" className="btn btn--ghost">Browse cruises</Link>
-          </div>
-          <div className="grid-3">
-            {featuredCruises.map((cruise) => (
-              <ProductCard
-                key={cruise.id}
-                to={`/cruises/${cruise.id}`}
-                image={cruise.image}
-                title={cruise.name}
-                subtitle={cruise.cruiseLine}
-                meta={`${cruise.durationLabel} · ${cruise.departurePort}`}
-                price={cruise.price}
-                currency={cruise.currency}
-                badge={cruise.durationLabel}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="flights-heading">
-        <div className="container">
-          <div className="home-section-header">
+          <Reveal className="home-section-header">
             <div>
               <p className="section__eyebrow">Flights</p>
               <h2 id="flights-heading" className="section__title">Featured Flights</h2>
               <p className="section__lead">Nairobi connections to Mediterranean embarkation hubs.</p>
             </div>
             <Link to="/flights" className="btn btn--outline">Search flights</Link>
-          </div>
-          <div className="grid-2">
+          </Reveal>
+          <Stagger className="grid-2">
             {featuredFlights.map((flight) => (
-              <Link key={flight.id} to={`/flights/${flight.id}`} className="home-flight-card">
-                <div className="home-flight-card__route">
-                  <strong>{flight.originCity}</strong>
-                  <span className="home-flight-card__arrow" aria-hidden="true">→</span>
-                  <strong>{flight.destinationCity}</strong>
-                </div>
-                <p className="home-flight-card__meta">
-                  {flight.airline} · {flight.flightNumber} · {flight.duration}
-                  {flight.stops === 0 ? ' · Direct' : ` · ${flight.stops} stop`}
-                </p>
-                <div className="home-flight-card__footer">
-                  <span className="home-flight-card__price">
-                    From {flight.cabinClasses.economy.toLocaleString()} {flight.currency}
-                  </span>
-                  <span className="section__eyebrow">View details</span>
-                </div>
-              </Link>
+              <RevealItem key={flight.id}>
+                <Link to={`/flights/${flight.id}`} className="home-flight-card">
+                  <div className="home-flight-card__route">
+                    <strong>{flight.originCity}</strong>
+                    <span className="home-flight-card__arrow" aria-hidden="true">→</span>
+                    <strong>{flight.destinationCity}</strong>
+                  </div>
+                  <p className="home-flight-card__meta">
+                    {flight.airline} · {flight.flightNumber} · {flight.duration}
+                    {flight.stops === 0 ? ' · Direct' : ` · ${flight.stops} stop`}
+                  </p>
+                  <div className="home-flight-card__footer">
+                    <span className="home-flight-card__price">
+                      From {flight.cabinClasses.economy.toLocaleString()} {flight.currency}
+                    </span>
+                    <span className="section__eyebrow">View</span>
+                  </div>
+                </Link>
+              </RevealItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
-      <section className="section" aria-labelledby="offers-heading">
+      <section className="section section--immersive" aria-labelledby="cruises-heading">
         <div className="container">
-          <div className="home-section-header">
+          <Reveal className="home-section-header">
             <div>
-              <p className="section__eyebrow">Offers</p>
-              <h2 id="offers-heading" className="section__title">Special Offers</h2>
-              <p className="section__lead">Seasonal promotions and preferential cabin guidance.</p>
+              <p className="section__eyebrow">Cruises</p>
+              <h2 id="cruises-heading" className="section__title">Featured Sailings</h2>
+              <p className="section__lead">Premium cabin options on the Mediterranean&apos;s finest lines.</p>
             </div>
-            <Link to="/offers" className="btn btn--outline">All offers</Link>
-          </div>
-          <div className="grid-3" style={{ gap: '1.5rem' }}>
-            {featuredOffers.map((offer) => (
-              <article key={offer.id} className="home-offer-card">
-                <img src={offer.image} alt="" loading="lazy" />
-                <div className="home-offer-card__body">
-                  <span className="home-offer-card__badge">{offer.discountLabel}</span>
-                  <h3>{offer.title}</h3>
-                  <p>{offer.subtitle}</p>
-                  <Link to="/request-quote" className="btn btn--primary" style={{ marginTop: '1rem', alignSelf: 'flex-start' }}>
-                    {offer.cta}
-                  </Link>
-                </div>
-              </article>
+            <Link to="/cruises" className="btn btn--ghost">Browse cruises</Link>
+          </Reveal>
+          <Stagger className="grid-3">
+            {featuredCruises.map((cruise) => (
+              <RevealItem key={cruise.id}>
+                <ProductCard
+                  to={`/cruises/${cruise.id}`}
+                  image={cruise.image}
+                  title={cruise.name}
+                  subtitle={cruise.cruiseLine}
+                  meta={`${cruise.durationLabel} · ${cruise.departurePort}`}
+                  price={cruise.price}
+                  currency={cruise.currency}
+                  badge={cruise.durationLabel}
+                />
+              </RevealItem>
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section section--dark" aria-labelledby="why-heading">
-        <div className="container">
-          <p className="section__eyebrow">Why Neptune Quest</p>
-          <h2 id="why-heading" className="section__title">Why Choose Us</h2>
-          <p className="section__lead">Africa-to-Europe expertise with a luxury maritime identity.</p>
-          <div className="home-why-grid" style={{ marginTop: '2rem' }}>
-            {whyChoose.map((item) => (
-              <div key={item.title} className="home-why-item">
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </div>
-            ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
       <section className="section" aria-labelledby="packages-heading">
         <div className="container">
-          <div className="home-section-header">
+          <Reveal className="home-section-header">
             <div>
-              <p className="section__eyebrow">Packages</p>
-              <h2 id="packages-heading" className="section__title">Popular Experiences</h2>
-              <p className="section__lead">All-inclusive packages with flights, hotels and cruise coordination.</p>
+              <p className="section__eyebrow">Holiday Packages</p>
+              <h2 id="packages-heading" className="section__title">Curated Experiences</h2>
+              <p className="section__lead">Flight + cruise, hotel combinations and complete holiday packages.</p>
             </div>
-            <Link to="/packages" className="btn btn--outline">View packages</Link>
-          </div>
-          <div className="grid-3">
+            <Link to="/tourism/packages" className="btn btn--outline">View packages</Link>
+          </Reveal>
+          <Stagger className="grid-3">
             {featuredPackages.map((pkg) => (
-              <ProductCard
-                key={pkg.id}
-                to={`/packages/${pkg.id}`}
-                image={pkg.image}
-                title={pkg.name}
-                subtitle={pkg.destination}
-                meta={pkg.durationLabel}
-                price={pkg.priceFrom}
-                currency={pkg.currency}
-                badge={pkg.budget}
-              />
+              <RevealItem key={pkg.id}>
+                <ProductCard
+                  to={`/packages/${pkg.id}`}
+                  image={pkg.image}
+                  title={pkg.name}
+                  subtitle={pkg.destination}
+                  meta={pkg.durationLabel}
+                  price={pkg.priceFrom}
+                  currency={pkg.currency}
+                  badge={pkg.type.replace(/-/g, ' + ')}
+                />
+              </RevealItem>
             ))}
-          </div>
+          </Stagger>
+        </div>
+      </section>
+
+      <section className="section home-band" aria-labelledby="experiences-heading">
+        <div className="container">
+          <Reveal>
+            <p className="section__eyebrow">Travel Experiences</p>
+            <h2 id="experiences-heading" className="section__title">Why Travellers Choose Neptune Quest</h2>
+          </Reveal>
+          <Stagger className="home-why-grid" style={{ marginTop: '2rem' }}>
+            {whyChoose.map((item) => (
+              <RevealItem key={item.title}>
+                <div className="home-why-item">
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </RevealItem>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="offers-heading">
+        <div className="container">
+          <Reveal className="home-section-header">
+            <div>
+              <p className="section__eyebrow">Offers</p>
+              <h2 id="offers-heading" className="section__title">Limited Season Moments</h2>
+            </div>
+            <Link to="/offers" className="btn btn--outline">All offers</Link>
+          </Reveal>
+          <Stagger className="grid-3">
+            {featuredOffers.map((offer) => (
+              <RevealItem key={offer.id}>
+                <article className="home-offer-card">
+                  <img src={offer.image} alt="" loading="lazy" />
+                  <div className="home-offer-card__body">
+                    <span className="home-offer-card__badge">{offer.discountLabel}</span>
+                    <h3>{offer.title}</h3>
+                    <p>{offer.subtitle}</p>
+                    <MagneticButton to="/request-quote" variant="primary" className="home-offer-card__cta">
+                      {offer.cta}
+                    </MagneticButton>
+                  </div>
+                </article>
+              </RevealItem>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
+      <section className="section section--immersive" aria-labelledby="testimonials-heading">
+        <div className="container">
+          <Reveal>
+            <p className="section__eyebrow">Testimonials</p>
+            <h2 id="testimonials-heading" className="section__title">Stories from the Sea</h2>
+          </Reveal>
+          <Stagger className="grid-3" style={{ marginTop: '2rem' }}>
+            {testimonials.map((t) => (
+              <RevealItem key={t.id}>
+                <figure className="home-testimonial">
+                  <div className="home-testimonial__stars" aria-label={`${t.rating} out of 5 stars`}>
+                    {'★'.repeat(t.rating)}
+                  </div>
+                  <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
+                  <figcaption>
+                    <cite>{t.name} — {t.location}</cite>
+                  </figcaption>
+                </figure>
+              </RevealItem>
+            ))}
+          </Stagger>
         </div>
       </section>
 
       <section className="section" aria-labelledby="partners-heading">
         <div className="container">
-          <p className="section__eyebrow">Partners</p>
-          <h2 id="partners-heading" className="section__title">Trusted Cruise &amp; Airline Partners</h2>
+          <Reveal>
+            <p className="section__eyebrow">Partners</p>
+            <h2 id="partners-heading" className="section__title">Trusted Cruise &amp; Airline Partners</h2>
+          </Reveal>
           <div className="home-partners" style={{ marginTop: '2rem' }}>
             {partners.map((partner) => (
               <div key={partner.name} className="home-partner" title={partner.name}>
@@ -275,57 +316,39 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--dark" aria-labelledby="testimonials-heading">
+      <section className="section home-band" aria-labelledby="blog-heading">
         <div className="container">
-          <p className="section__eyebrow">Testimonials</p>
-          <h2 id="testimonials-heading" className="section__title">What Travellers Say</h2>
-          <div className="grid-3" style={{ marginTop: '2rem' }}>
-            {testimonials.map((t) => (
-              <figure key={t.id} className="home-testimonial">
-                <div className="home-testimonial__stars" aria-label={`${t.rating} out of 5 stars`}>
-                  {'★'.repeat(t.rating)}
-                </div>
-                <blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
-                <figcaption>
-                  <cite>{t.name} — {t.location}</cite>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="blog-heading">
-        <div className="container">
-          <div className="home-section-header">
+          <Reveal className="home-section-header">
             <div>
-              <p className="section__eyebrow">Journal</p>
-              <h2 id="blog-heading" className="section__title">Latest from the Blog</h2>
+              <p className="section__eyebrow">Inspiration</p>
+              <h2 id="blog-heading" className="section__title">Travel Journal</h2>
             </div>
             <Link to="/blog" className="btn btn--outline">Read all</Link>
-          </div>
-          <div className="grid-3">
+          </Reveal>
+          <Stagger className="grid-3">
             {latestPosts.map((post) => (
-              <Link key={post.id} to={`/blog/${post.id}`} className="home-blog-card">
-                <img src={post.image} alt="" loading="lazy" />
-                <div className="home-blog-card__body">
-                  <p className="home-blog-card__meta">{post.category} · {post.date}</p>
-                  <h3>{post.title}</h3>
-                  <p style={{ flex: 1 }}>{post.excerpt}</p>
-                  <span className="section__eyebrow">Read article</span>
-                </div>
-              </Link>
+              <RevealItem key={post.id}>
+                <Link to={`/blog/${post.id}`} className="home-blog-card">
+                  <img src={post.image} alt="" loading="lazy" />
+                  <div className="home-blog-card__body">
+                    <p className="home-blog-card__meta">{post.category} · {post.date}</p>
+                    <h3>{post.title}</h3>
+                    <p style={{ flex: 1 }}>{post.excerpt}</p>
+                    <span className="section__eyebrow">Read article</span>
+                  </div>
+                </Link>
+              </RevealItem>
             ))}
-          </div>
+          </Stagger>
         </div>
       </section>
 
-      <section className="section section--dark" aria-labelledby="newsletter-heading">
+      <section className="section section--immersive" aria-labelledby="newsletter-heading">
         <div className="container">
-          <div className="home-newsletter">
+          <Reveal className="home-newsletter">
             <p className="section__eyebrow">Newsletter</p>
             <h2 id="newsletter-heading" className="section__title">Sail Beyond Horizons</h2>
-            <p className="section__lead">Receive Mediterranean sailing inspiration, offers and planning tips.</p>
+            <p className="section__lead">Mediterranean sailing inspiration, offers and planning tips — delivered with care.</p>
             <form className="home-newsletter__form" onSubmit={handleNewsletter} noValidate>
               <label htmlFor="newsletter-email" className="visually-hidden">Email address</label>
               <input
@@ -351,23 +374,24 @@ export default function Home() {
                 Unable to subscribe right now. Please email us at {brand.email}.
               </p>
             )}
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="section">
         <div className="container">
-          <div className="home-contact-cta">
+          <Reveal className="home-contact-cta">
             <h2>Ready to Plan Your Voyage?</h2>
             <p>
               Speak with our advisors for a personalised quote — cruises, flights and packages coordinated from Nairobi to the Mediterranean.
             </p>
             <div className="home-contact-cta__actions">
-              <Link to="/request-quote" className="btn btn--primary">Request Quote</Link>
-              <Link to="/contact" className="btn btn--ghost">Contact Us</Link>
-              <a href={brand.phoneHref} className="btn btn--ghost">{brand.phone}</a>
+              <MagneticButton to="/request-quote" variant="primary">Request Quote</MagneticButton>
+              <MagneticButton href={brand.whatsappHref} variant="ghost">WhatsApp</MagneticButton>
+              <MagneticButton to="/about#contact" variant="ghost">Contact Us</MagneticButton>
+              <MagneticButton href={brand.phoneHref} variant="ghost">{brand.phone}</MagneticButton>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
     </>

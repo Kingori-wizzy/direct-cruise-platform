@@ -1,0 +1,41 @@
+.nq-magnetic {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  will-change: transform;
+  transition: transform 0.25s var(--nq-ease), box-shadow 0.35s var(--nq-ease) !important;
+}
+
+.nq-magnetic__label {
+  position: relative;
+  z-index: 1;
+}
+
+.nq-magnetic__shine {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.35) 48%,
+    transparent 62%
+  );
+  transform: translateX(-120%) rotate(8deg);
+  transition: transform 0.7s var(--nq-ease);
+  pointer-events: none;
+}
+
+.nq-magnetic:hover .nq-magnetic__shine {
+  transform: translateX(120%) rotate(8deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nq-magnetic,
+  .nq-magnetic__shine {
+    transition: none !important;
+  }
+
+  .nq-magnetic:hover .nq-magnetic__shine {
+    transform: none;
+  }
+}

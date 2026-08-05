@@ -79,11 +79,19 @@ router.get('/plan/:bundleId', authenticate, async (req, res) => {
 });
 
 router.post('/pay/:paymentId', authenticate, async (req, res) => {
+  // Simulated ledger mutation — disabled outside explicit demo mode.
+  if (process.env.ENABLE_DEMO_PAYMENTS !== 'true') {
+    return res.status(501).json({
+      success: false,
+      message: 'Online installment capture is not enabled. Complete payment with a Neptune Quest advisor.',
+    });
+  }
+
   const { paymentId } = req.params;
 
   try {
     const payment = await InstallmentPayment.findByPk(paymentId, {
-      include: [{ model: InstallmentPlan, as: 'InstallmentPlan' }]
+      include: [{ model: InstallmentPlan, as: 'InstallmentPlan' }],
     });
 
     if (!payment) {
@@ -96,14 +104,14 @@ router.post('/pay/:paymentId', authenticate, async (req, res) => {
 
     await payment.update({
       status: 'paid',
-      paidAt: new Date()
+      paidAt: new Date(),
     });
 
     const allPayments = await InstallmentPayment.findAll({
-      where: { installmentPlanId: payment.installmentPlanId }
+      where: { installmentPlanId: payment.installmentPlanId },
     });
 
-    const allPaid = allPayments.every(p => p.status === 'paid');
+    const allPaid = allPayments.every((p) => p.status === 'paid');
 
     if (allPaid) {
       await payment.InstallmentPlan.update({ status: 'completed' });
@@ -111,11 +119,11 @@ router.post('/pay/:paymentId', authenticate, async (req, res) => {
 
     res.json({
       success: true,
-      message: 'Payment recorded successfully',
-      data: payment
+      message: 'Demo payment recorded successfully',
+      data: payment,
     });
   } catch (error) {
-    console.error(error);
+    console.error(error.message);
     res.status(500).json({ success: false, message: 'Server error' });
   }
 });

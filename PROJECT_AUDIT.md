@@ -384,7 +384,7 @@ Neptune Quest logo/icon/cards under `branding/` and `public/brand/`. Catalogue i
 | Company | **Neptune Quest** |
 | Tagline | Sail Beyond Horizons |
 | Promise | Luxury Mediterranean Cruises from Africa to Europe |
-| Website | www.neptunequest.co.ke |
+| Website | www.neptunequest.com |
 | Email | neptune.quest.marketing.sales@gmail.com |
 | Phone | +254 736 850 671 |
 | Directors | Michalis Georgiou · Mercy Simiyu (Directors / CEOs) |

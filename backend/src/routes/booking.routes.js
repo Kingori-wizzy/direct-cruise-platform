@@ -129,7 +129,7 @@ async function sendEmails(booking) {
     // Send to admin
     const adminMailOptions = {
       from: `"Direct Cruise Booking System" <${process.env.SMTP_USER}>`,
-      to: 'neptune.quest.marketing.sales@gmail.com',
+      to: process.env.INTERMEDIARY_EMAIL || 'neptune.quest.marketing.sales@gmail.com',
       subject: `New Booking Request - ${booking.fullName}`,
       html: `
         <h2>New Booking Request</h2>

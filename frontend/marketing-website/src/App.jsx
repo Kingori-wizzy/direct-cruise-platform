@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import MainLayout from './components/layout/MainLayout';
+import ErrorBoundary from './components/ui/ErrorBoundary';
 import { Spinner } from './components/ui/StateBlocks';
 
 const Home = lazy(() => import('./pages/Home'));
@@ -8,13 +9,11 @@ const Flights = lazy(() => import('./pages/Flights'));
 const FlightDetails = lazy(() => import('./pages/FlightDetails'));
 const Cruises = lazy(() => import('./pages/Cruises'));
 const CruiseDetails = lazy(() => import('./pages/CruiseDetails'));
-const Packages = lazy(() => import('./pages/Packages'));
 const PackageDetails = lazy(() => import('./pages/PackageDetails'));
 const Destinations = lazy(() => import('./pages/Destinations'));
 const DestinationDetails = lazy(() => import('./pages/DestinationDetails'));
 const Offers = lazy(() => import('./pages/Offers'));
 const About = lazy(() => import('./pages/About'));
-const Contact = lazy(() => import('./pages/Contact'));
 const FAQ = lazy(() => import('./pages/FAQ'));
 const Blog = lazy(() => import('./pages/Blog'));
 const BlogPost = lazy(() => import('./pages/BlogPost'));
@@ -31,6 +30,19 @@ const StudentTransfers = lazy(() => import('./pages/student/StudentTransfers'));
 const ArrivalLogistics = lazy(() => import('./pages/ArrivalLogistics'));
 const BusinessDirectory = lazy(() => import('./pages/business/BusinessDirectory'));
 const BusinessProfile = lazy(() => import('./pages/business/BusinessProfile'));
+const TourismHub = lazy(() => import('./pages/tourism/TourismHub'));
+const HotelsPage = lazy(() => import('./pages/tourism/HotelsPage'));
+const TourismPackagesPage = lazy(() => import('./pages/tourism/TourismPackagesPage'));
+const CountryHub = lazy(() => import('./pages/tourism/CountryHub'));
+const DestinationList = lazy(() => import('./pages/tourism/DestinationList'));
+const DestinationDetail = lazy(() => import('./pages/tourism/DestinationDetail'));
+const StayList = lazy(() => import('./pages/tourism/StayList'));
+const StayDetail = lazy(() => import('./pages/tourism/StayDetail'));
+const SafariList = lazy(() => import('./pages/tourism/SafariList'));
+const SafariDetail = lazy(() => import('./pages/tourism/SafariDetail'));
+const CategoryPage = lazy(() => import('./pages/tourism/CategoryPage'));
+const GuideList = lazy(() => import('./pages/tourism/GuideList'));
+const GuideDetail = lazy(() => import('./pages/tourism/GuideDetail'));
 
 function PageFallback() {
   return (
@@ -43,21 +55,22 @@ function PageFallback() {
 export default function App() {
   return (
     <BrowserRouter>
-      <MainLayout>
-        <Suspense fallback={<PageFallback />}>
-          <Routes>
+      <ErrorBoundary>
+        <MainLayout>
+          <Suspense fallback={<PageFallback />}>
+            <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/flights" element={<Flights />} />
             <Route path="/flights/:id" element={<FlightDetails />} />
             <Route path="/cruises" element={<Cruises />} />
             <Route path="/cruises/:id" element={<CruiseDetails />} />
-            <Route path="/packages" element={<Packages />} />
+            <Route path="/packages" element={<Navigate to="/tourism/packages" replace />} />
             <Route path="/packages/:id" element={<PackageDetails />} />
             <Route path="/destinations" element={<Destinations />} />
             <Route path="/destinations/:id" element={<DestinationDetails />} />
             <Route path="/offers" element={<Offers />} />
             <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
+            <Route path="/contact" element={<Navigate to="/about#contact" replace />} />
             <Route path="/faq" element={<FAQ />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:id" element={<BlogPost />} />
@@ -66,7 +79,21 @@ export default function App() {
             <Route path="/booking-confirmation" element={<BookingConfirmation />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
-            <Route path="/tourism" element={<Navigate to="/cruises" replace />} />
+
+            <Route path="/tourism" element={<TourismHub />} />
+            <Route path="/tourism/hotels" element={<HotelsPage />} />
+            <Route path="/tourism/packages" element={<TourismPackagesPage />} />
+            <Route path="/tourism/:countrySlug" element={<CountryHub />} />
+            <Route path="/tourism/:countrySlug/destinations" element={<DestinationList />} />
+            <Route path="/tourism/:countrySlug/destinations/:slug" element={<DestinationDetail />} />
+            <Route path="/tourism/:countrySlug/stays" element={<StayList />} />
+            <Route path="/tourism/:countrySlug/stays/:slug" element={<StayDetail />} />
+            <Route path="/tourism/:countrySlug/safaris" element={<SafariList />} />
+            <Route path="/tourism/:countrySlug/safaris/:slug" element={<SafariDetail />} />
+            <Route path="/tourism/:countrySlug/categories/:categorySlug" element={<CategoryPage />} />
+            <Route path="/tourism/:countrySlug/guides" element={<GuideList />} />
+            <Route path="/tourism/:countrySlug/guides/:slug" element={<GuideDetail />} />
+
             <Route path="/student" element={<StudentHub />} />
             <Route path="/student/flights" element={<StudentFlights />} />
             <Route path="/student/insurance" element={<StudentInsurance />} />
@@ -78,7 +105,8 @@ export default function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>
-      </MainLayout>
+        </MainLayout>
+      </ErrorBoundary>
     </BrowserRouter>
   );
 }

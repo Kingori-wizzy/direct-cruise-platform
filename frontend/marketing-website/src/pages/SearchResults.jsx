@@ -4,6 +4,8 @@ import SEO from '../components/ui/SEO';
 import PageHero from '../components/ui/PageHero';
 import ProductCard from '../components/ui/ProductCard';
 import { EmptyState } from '../components/ui/StateBlocks';
+import { Reveal } from '../components/motion/Reveal';
+import MagneticButton from '../components/ui/MagneticButton';
 import { filterFlights } from '../data/flights';
 import { filterCruises } from '../data/cruises';
 import { filterPackages } from '../data/packages';
@@ -11,10 +13,11 @@ import { discover, flattenDiscovery } from '../data/discovery';
 
 const TYPE_LABELS = {
   all: 'Discover',
+  tourism: 'Kenya Tourism',
   flights: 'Flights',
   cruises: 'Cruises',
   packages: 'Packages',
-  destinations: 'Destinations',
+  destinations: 'Med Destinations',
   student: 'Student Logistics',
   business: 'Business Directory',
   information: 'Travel Information',
@@ -65,12 +68,27 @@ export default function SearchResults() {
           ? packageResults.length
           : omniResults.length;
 
+  const groupedOmniResults = useMemo(() => {
+    const order = ['flights', 'cruises', 'packages', 'destinations', 'tourism', 'student', 'business', 'information'];
+    const buckets = new Map();
+
+    omniResults.forEach((item) => {
+      if (!buckets.has(item.type)) buckets.set(item.type, []);
+      buckets.get(item.type).push(item);
+    });
+
+    return [...buckets.entries()]
+      .sort((a, b) => order.indexOf(a[0]) - order.indexOf(b[0]))
+      .map(([key, items]) => ({ key, label: TYPE_LABELS[key] || key, items }));
+  }, [omniResults]);
+
   return (
     <>
       <SEO
         title={`Search — ${TYPE_LABELS[type] || 'Discover'}`}
         description="Neptune Quest Open Entry discovery across travel, student logistics and business directory."
         path={`/search?${searchParams.toString()}`}
+        noindex
       />
 
       <PageHero
@@ -82,26 +100,29 @@ export default function SearchResults() {
             : `${resultCount} result${resultCount !== 1 ? 's' : ''} matching your criteria`
         }
         compact
+        videoKey="ocean"
       />
 
-      <section className="section">
+      <section className="section home-band">
         <div className="container">
-          <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '2rem', flexWrap: 'wrap' }}>
-            {Object.entries(TYPE_LABELS).map(([key, label]) => (
-              <Link
-                key={key}
-                to={q ? `/search?type=${key}&q=${encodeURIComponent(q)}` : `/search?type=${key}`}
-                className={`btn${type === key ? ' btn--primary' : ' btn--outline'}`}
-                aria-current={type === key ? 'page' : undefined}
-              >
-                {label}
-              </Link>
-            ))}
-          </div>
+          <Reveal>
+            <nav className="nq-pill-tabs" aria-label="Search categories">
+              {Object.entries(TYPE_LABELS).map(([key, label]) => (
+                <Link
+                  key={key}
+                  to={q ? `/search?type=${key}&q=${encodeURIComponent(q)}` : `/search?type=${key}`}
+                  className={`btn${type === key ? ' btn--primary' : ' btn--outline'}`}
+                  aria-current={type === key ? 'page' : undefined}
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
+          </Reveal>
 
           {type === 'flights' && (
             flightResults.length === 0 ? (
-              <EmptyState title="No flights found" message="Adjust filters or request a custom quote." action={<Link to="/request-quote" className="btn btn--primary">Request Quote</Link>} />
+              <EmptyState title="No flights found" message="Adjust filters or request a custom quote." action={<MagneticButton to="/request-quote" variant="primary">Request Quote</MagneticButton>} />
             ) : (
               <div className="grid-2">
                 {flightResults.map((flight) => (
@@ -124,7 +145,7 @@ export default function SearchResults() {
 
           {type === 'cruises' && (
             cruiseResults.length === 0 ? (
-              <EmptyState title="No cruises found" action={<Link to="/request-quote" className="btn btn--primary">Request Quote</Link>} />
+              <EmptyState title="No cruises found" action={<MagneticButton to="/request-quote" variant="primary">Request Quote</MagneticButton>} />
             ) : (
               <div className="grid-3">
                 {cruiseResults.map((cruise) => (
@@ -136,7 +157,7 @@ export default function SearchResults() {
 
           {type === 'packages' && (
             packageResults.length === 0 ? (
-              <EmptyState title="No packages found" action={<Link to="/request-quote" className="btn btn--primary">Request Quote</Link>} />
+              <EmptyState title="No packages found" action={<MagneticButton to="/request-quote" variant="primary">Request Quote</MagneticButton>} />
             ) : (
               <div className="grid-3">
                 {packageResults.map((pkg) => (
@@ -151,22 +172,30 @@ export default function SearchResults() {
               <EmptyState
                 title="No matches yet"
                 message="Try a broader phrase — for example “student flights”, “MSC cruise”, or “construction Nairobi”."
-                action={<Link to="/" className="btn btn--primary">Back to discovery</Link>}
+                action={<MagneticButton to="/" variant="primary">Back to discovery</MagneticButton>}
               />
             ) : (
-              <div className="grid-2">
-                {omniResults.map((item) => (
-                  <Link key={`${item.type}-${item.id}`} to={item.path} className="home-flight-card">
-                    <p className="section__eyebrow">{item.type}</p>
-                    <h3 style={{ marginBottom: '0.35rem' }}>{item.title}</h3>
-                    <p className="home-flight-card__meta">{item.subtitle}</p>
-                    <div className="home-flight-card__footer">
-                      <span>{item.meta}</span>
-                      <span className="section__eyebrow">Open</span>
-                    </div>
-                  </Link>
-                ))}
-              </div>
+              groupedOmniResults.map((group) => (
+                <section key={group.key} className="nq-result-group" aria-labelledby={`group-${group.key}`}>
+                  <div className="nq-result-group__header">
+                    <h2 id={`group-${group.key}`} className="section__title">{group.label}</h2>
+                    <span className="section__eyebrow">{group.items.length} result{group.items.length !== 1 ? 's' : ''}</span>
+                  </div>
+                  <div className="grid-2">
+                    {group.items.map((item) => (
+                      <Link key={`${item.type}-${item.id}`} to={item.path} className="home-flight-card">
+                        <p className="section__eyebrow">{item.type}</p>
+                        <h3 style={{ marginBottom: '0.35rem' }}>{item.title}</h3>
+                        <p className="home-flight-card__meta">{item.subtitle}</p>
+                        <div className="home-flight-card__footer">
+                          <span>{item.meta}</span>
+                          <span className="section__eyebrow">Open</span>
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </section>
+              ))
             )
           )}
         </div>

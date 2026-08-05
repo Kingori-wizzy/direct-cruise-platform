@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.neptunequest.co.ke/sitemap.xml
+Sitemap: https://neptunequest.com/sitemap.xml

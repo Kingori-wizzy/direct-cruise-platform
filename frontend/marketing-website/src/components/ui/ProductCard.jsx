@@ -1,4 +1,6 @@
 import { Link } from 'react-router-dom';
+import { motion, useReducedMotion } from 'framer-motion';
+import { hoverLift } from '../../motion/variants';
 import './ProductCard.css';
 
 export default function ProductCard({
@@ -10,33 +12,38 @@ export default function ProductCard({
   price,
   currency = 'EUR',
   badge,
-  cta = 'View details',
+  cta = 'Explore',
 }) {
+  const reduce = useReducedMotion();
+
   return (
-    <article className="nq-product-card">
-      <Link to={to} className="nq-product-card__media">
-        <img src={image} alt="" loading="lazy" />
-        {badge ? <span className="nq-product-card__badge">{badge}</span> : null}
-      </Link>
-      <div className="nq-product-card__body">
-        {subtitle ? <p className="nq-product-card__subtitle">{subtitle}</p> : null}
-        <h3>
-          <Link to={to}>{title}</Link>
-        </h3>
-        {meta ? <p className="nq-product-card__meta">{meta}</p> : null}
-        <div className="nq-product-card__footer">
+    <motion.article
+      className="nq-product-card"
+      initial="rest"
+      whileHover={reduce ? undefined : 'hover'}
+      variants={hoverLift}
+    >
+      <Link to={to} className="nq-product-card__link">
+        <div className="nq-product-card__media">
+          <img src={image} alt="" loading="lazy" />
+          <div className="nq-product-card__shade" aria-hidden="true" />
+          {badge ? <span className="nq-product-card__badge">{badge}</span> : null}
           {price != null ? (
-            <p className="nq-product-card__price">
-              <span>From</span> {Number(price).toLocaleString()} {currency}
-            </p>
-          ) : (
-            <span />
-          )}
-          <Link to={to} className="nq-product-card__cta">
-            {cta}
-          </Link>
+            <span className="nq-product-card__price-pill">
+              From {Number(price).toLocaleString()} {currency}
+            </span>
+          ) : null}
         </div>
-      </div>
-    </article>
+        <div className="nq-product-card__body">
+          {subtitle ? <p className="nq-product-card__subtitle">{subtitle}</p> : null}
+          <h3>{title}</h3>
+          {meta ? <p className="nq-product-card__meta">{meta}</p> : null}
+          <span className="nq-product-card__cta">
+            {cta}
+            <span aria-hidden="true">→</span>
+          </span>
+        </div>
+      </Link>
+    </motion.article>
   );
 }

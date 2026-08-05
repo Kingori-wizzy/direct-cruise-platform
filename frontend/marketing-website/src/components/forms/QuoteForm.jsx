@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import MagneticButton from '../ui/MagneticButton';
 import { submitLead } from '../../services/api';
 import './QuoteForm.css';
 
@@ -176,9 +177,9 @@ export default function QuoteForm({
         />
       </div>
 
-      <button type="submit" className="btn btn--primary" disabled={submitting}>
+      <MagneticButton type="submit" variant="primary" disabled={submitting}>
         {submitting ? 'Submitting…' : submitLabel}
-      </button>
+      </MagneticButton>
       <p className="nq-quote-form__note">
         You will receive confirmation guidance within 24–48 hours. This is a quote request, not an instant booking.
       </p>

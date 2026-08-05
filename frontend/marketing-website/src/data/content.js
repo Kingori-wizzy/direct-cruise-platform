@@ -218,7 +218,7 @@ export const faqs = [
     category: 'Support',
     question: 'How can I contact Neptune Quest?',
     answer:
-      'Email neptune.quest.marketing.sales@gmail.com, call +254 736 850 671, or use the Contact / Request Quote forms on this website.',
+      'Email neptune.quest.marketing.sales@gmail.com, WhatsApp +254 736 850 671, call +254 736 850 671, or use the Contact / Request Quote forms on this website.',
   },
 ];
 

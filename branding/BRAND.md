@@ -9,7 +9,7 @@ Extracted from the official brand sheet (logo + front/back business cards).
 | **Company** | Neptune Quest |
 | **Tagline** | Sail Beyond Horizons |
 | **Promise** | Luxury Mediterranean Cruises from Africa to Europe |
-| **Website** | www.neptunequest.co.ke |
+| **Website** | neptunequest.com |
 | **Email** | neptune.quest.marketing.sales@gmail.com |
 | **Phone** | +254 736 850 671 |
 | **Location** | Westlands, Nairobi, Kenya |

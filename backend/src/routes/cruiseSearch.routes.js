@@ -7,16 +7,22 @@ const { Pool } = require('pg');
 
 const router = express.Router();
 
-// Initialize PostgreSQL
+// Initialize PostgreSQL — requires DATABASE_URL (no localhost fallback)
+if (!process.env.DATABASE_URL) {
+  console.warn('cruiseSearch.routes: DATABASE_URL is not set');
+}
 const db = new Pool({
-  connectionString: process.env.DATABASE_URL || 'postgresql://postgres:password@localhost:5432/direct_cruise_db'
+  connectionString: process.env.DATABASE_URL,
 });
 
 // Initialize Redis with proper error handling
 let redis = null;
 try {
   const Redis = require('ioredis');
-  redis = new Redis(process.env.REDIS_URL || 'redis://localhost:6379', {
+  if (!process.env.REDIS_URL) {
+    console.warn('Redis URL not set. Cabin locking disabled.');
+  } else {
+  redis = new Redis(process.env.REDIS_URL, {
     lazyConnect: true,
     retryStrategy: (times) => {
       if (times > 3) {
@@ -42,7 +48,7 @@ try {
     console.warn('Redis connection failed:', err.message);
     console.warn('Cabin locking features will be disabled.');
   });
-  
+  }
 } catch (error) {
   console.warn('Redis initialization failed:', error.message);
   console.warn('Cabin locking features will be disabled.');

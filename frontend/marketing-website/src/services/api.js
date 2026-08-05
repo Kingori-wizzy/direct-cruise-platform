@@ -1,9 +1,12 @@
 /**
  * Central API client for Neptune Quest marketing site.
+ * Always targets the live API at neptunequest.com unless VITE_API_URL overrides it.
  */
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const LIVE_API_URL = 'https://neptunequest.com/api';
+
+const API_BASE_URL = import.meta.env.VITE_API_URL || LIVE_API_URL;
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -37,24 +40,6 @@ export async function submitContact(payload) {
   }
 }
 
-export async function searchCruises(params = {}) {
-  try {
-    const { data } = await api.get('/cruises/search', { params });
-    return data;
-  } catch {
-    return { success: false, data: [], source: 'offline' };
-  }
-}
-
-export async function searchFlights(params = {}) {
-  try {
-    const { data } = await api.get('/flights/search', { params });
-    return data;
-  } catch {
-    return { success: false, data: [], source: 'offline' };
-  }
-}
-
 export async function subscribeNewsletter(email) {
   try {
     const { data } = await api.post('/newsletter', { email });
@@ -78,39 +63,6 @@ export async function previewInstallments(totalAmount, currency = 'EUR') {
     params: { totalAmount, currency },
   });
   return data;
-}
-
-export async function discoverySearch(q = '', type = 'all') {
-  try {
-    const { data } = await api.get('/discovery/search', { params: { q, type } });
-    return data;
-  } catch {
-    return { success: false, data: null };
-  }
-}
-
-export async function fetchBusinessDirectory(params = {}) {
-  try {
-    const { data } = await api.get('/business/companies', { params });
-    return data;
-  } catch {
-    return { success: false, data: [] };
-  }
-}
-
-export async function submitStudentEnquiry(payload) {
-  try {
-    const { data } = await api.post('/student/enquiry', payload);
-    return data;
-  } catch {
-    return submitLead({
-      ...payload,
-      packageName: payload.packageName || 'Student Logistics Enquiry',
-      packagePrice: payload.packagePrice || 'Quote',
-      travelDate: payload.travelDate || new Date().toISOString().slice(0, 10),
-      passengers: payload.passengers || 1,
-    });
-  }
 }
 
 export default api;

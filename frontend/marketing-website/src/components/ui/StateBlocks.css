@@ -1,9 +1,11 @@
 .nq-state {
   text-align: center;
-  padding: 3rem 1.25rem;
-  background: var(--nq-white);
-  border: 1px solid var(--nq-border);
-  border-radius: var(--nq-radius);
+  padding: 3.25rem 1.5rem;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: var(--nq-radius-lg);
+  box-shadow: var(--nq-shadow-soft);
+  backdrop-filter: blur(14px);
 }
 
 .nq-state p {
@@ -28,10 +30,11 @@
 }
 
 .nq-skeleton-card {
-  background: var(--nq-white);
-  border-radius: var(--nq-radius);
+  background: rgba(255, 255, 255, 0.85);
+  border-radius: var(--nq-radius-lg);
   overflow: hidden;
-  border: 1px solid var(--nq-border);
+  border: 1px solid rgba(2, 17, 38, 0.06);
+  box-shadow: var(--nq-shadow-soft);
 }
 
 .nq-skeleton {
@@ -66,4 +69,11 @@
 
 @media (max-width: 640px) {
   .nq-skeleton-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nq-skeleton {
+    animation: none;
+    background: #e8edf3;
+  }
 }

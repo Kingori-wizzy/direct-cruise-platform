@@ -2,20 +2,34 @@ const express = require('express');
 const router = express.Router();
 const nodemailer = require('nodemailer');
 const { Lead } = require('../models');
+const { authenticate, authorize } = require('../middleware/auth');
 
-// Email transporter
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || '').trim());
+}
+
 let transporter = null;
 
 try {
   if (process.env.SMTP_USER && process.env.SMTP_PASS) {
+    const port = Number(process.env.SMTP_PORT || 587);
     transporter = nodemailer.createTransport({
       host: process.env.SMTP_HOST || 'smtp.gmail.com',
-      port: process.env.SMTP_PORT || 587,
-      secure: false,
+      port,
+      secure: port === 465,
       auth: {
         user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS
-      }
+        pass: process.env.SMTP_PASS,
+      },
     });
     console.log('Email transporter configured successfully');
   } else {
@@ -25,78 +39,67 @@ try {
   console.warn('Failed to configure email transporter:', error.message);
 }
 
-// Submit lead
 router.post('/', async (req, res) => {
   const { fullName, email, phone, packageName, packagePrice, travelDate, passengers, specialRequests } = req.body;
 
   if (!fullName || !email || !phone || !travelDate) {
     return res.status(400).json({
       success: false,
-      message: 'Please provide name, email, phone, and travel date'
+      message: 'Please provide name, email, phone, and travel date',
     });
+  }
+
+  if (!isValidEmail(email)) {
+    return res.status(400).json({ success: false, message: 'A valid email is required' });
+  }
+
+  if (String(fullName).length > 120 || String(specialRequests || '').length > 4000) {
+    return res.status(400).json({ success: false, message: 'One or more fields exceed the allowed length' });
   }
 
   try {
     const lead = await Lead.create({
-      fullName,
-      email,
-      phone,
-      packageName: packageName || 'Not specified',
-      packagePrice: packagePrice || 'Contact for pricing',
+      fullName: String(fullName).trim().slice(0, 120),
+      email: String(email).trim().toLowerCase().slice(0, 180),
+      phone: String(phone).trim().slice(0, 40),
+      packageName: String(packageName || 'Not specified').slice(0, 200),
+      packagePrice: String(packagePrice || 'Contact for pricing').slice(0, 80),
       travelDate,
-      passengers: passengers || 2,
-      specialRequests: specialRequests || '',
-      status: 'pending'
+      passengers: Math.min(Math.max(Number(passengers) || 2, 1), 20),
+      specialRequests: String(specialRequests || '').slice(0, 4000),
+      status: 'pending',
     });
 
-    console.log('========================================');
-    console.log('NEW LEAD RECEIVED');
-    console.log('========================================');
-    console.log('Lead ID:', lead.id);
-    console.log('Name:', lead.fullName);
-    console.log('Email:', lead.email);
-    console.log('Phone:', lead.phone);
-    console.log('Package:', lead.packageName);
-    console.log('Travel Date:', lead.travelDate);
-    console.log('Passengers:', lead.passengers);
-    console.log('========================================');
+    console.log(`Lead created id=${lead.id} package=${lead.packageName}`);
 
-    // Send email to client (non-blocking)
-    sendClientEmail(lead).catch(err => console.error('Client email error:', err.message));
-
-    // Send email to intermediary (non-blocking)
-    sendIntermediaryEmail(lead).catch(err => console.error('Intermediary email error:', err.message));
+    sendClientEmail(lead).catch((err) => console.error('Client email error:', err.message));
+    sendIntermediaryEmail(lead).catch((err) => console.error('Intermediary email error:', err.message));
 
     res.status(201).json({
       success: true,
       message: 'Lead submitted successfully',
-      leadId: lead.id
+      leadId: lead.id,
     });
-
   } catch (error) {
-    console.error('Lead submission error:', error);
+    console.error('Lead submission error:', error.message);
     res.status(500).json({
       success: false,
-      message: 'Failed to submit lead. Please try again later.'
+      message: 'Failed to submit lead. Please try again later.',
     });
   }
 });
 
-// Get all leads
-router.get('/', async (req, res) => {
+router.get('/', authenticate, authorize('admin', 'staff'), async (req, res) => {
   try {
-    const leads = await Lead.findAll({
-      order: [['createdAt', 'DESC']]
-    });
+    const leads = await Lead.findAll({ order: [['createdAt', 'DESC']] });
     res.json({ success: true, data: leads });
   } catch (error) {
-    console.error(error);
+    console.error(error.message);
     res.status(500).json({ success: false, message: 'Server error' });
   }
 });
 
-// Get lead by ID
-router.get('/:id', async (req, res) => {
+router.get('/:id', authenticate, authorize('admin', 'staff'), async (req, res) => {
   try {
     const lead = await Lead.findByPk(req.params.id);
     if (!lead) {
@@ -104,13 +107,12 @@ router.get('/:id', async (req, res) => {
     }
     res.json({ success: true, data: lead });
   } catch (error) {
-    console.error(error);
+    console.error(error.message);
     res.status(500).json({ success: false, message: 'Server error' });
   }
 });
 
-// Update lead status
-router.put('/:id/status', async (req, res) => {
+router.put('/:id/status', authenticate, authorize('admin', 'staff'), async (req, res) => {
   const { status, intermediaryNotes } = req.body;
 
   try {
@@ -120,7 +122,6 @@ router.put('/:id/status', async (req, res) => {
     }
 
     const updateData = { status };
-
     if (status === 'contacted') updateData.contactedAt = new Date();
     if (status === 'quoted') updateData.quotedAt = new Date();
     if (status === 'accepted') updateData.acceptedAt = new Date();
@@ -129,16 +130,14 @@ router.put('/:id/status', async (req, res) => {
     if (intermediaryNotes) updateData.intermediaryNotes = intermediaryNotes;
 
     await lead.update(updateData);
-
     res.json({ success: true, data: lead });
   } catch (error) {
-    console.error(error);
+    console.error(error.message);
     res.status(500).json({ success: false, message: 'Server error' });
   }
 });
 
-// Add note to lead
-router.post('/:id/note', async (req, res) => {
+router.post('/:id/note', authenticate, authorize('admin', 'staff'), async (req, res) => {
   const { note, type } = req.body;
 
   try {
@@ -150,28 +149,27 @@ router.post('/:id/note', async (req, res) => {
     if (type === 'intermediary') {
       await lead.update({
         intermediaryNotes: lead.intermediaryNotes
-          ? lead.intermediaryNotes + '\n' + new Date().toISOString() + ': ' + note
-          : new Date().toISOString() + ': ' + note
+          ? `${lead.intermediaryNotes}\n${new Date().toISOString()}: ${note}`
+          : `${new Date().toISOString()}: ${note}`,
       });
     } else {
       await lead.update({
         adminNotes: lead.adminNotes
-          ? lead.adminNotes + '\n' + new Date().toISOString() + ': ' + note
-          : new Date().toISOString() + ': ' + note
+          ? `${lead.adminNotes}\n${new Date().toISOString()}: ${note}`
+          : `${new Date().toISOString()}: ${note}`,
       });
     }
 
     res.json({ success: true, data: lead });
   } catch (error) {
-    console.error(error);
+    console.error(error.message);
     res.status(500).json({ success: false, message: 'Server error' });
   }
 });
 
-// Email functions
 async function sendClientEmail(lead) {
   if (!transporter) {
-    console.log('Client confirmation email (demo):', lead.email);
+    console.log('Client confirmation email (demo): lead', lead.id);
     return;
   }
 
@@ -181,15 +179,15 @@ async function sendClientEmail(lead) {
     subject: 'Your Travel Request is Being Processed - Neptune Quest',
     html: `
       <h2>Thank you for your Neptune Quest request!</h2>
-      <p>Dear ${lead.fullName},</p>
+      <p>Dear ${escapeHtml(lead.fullName)},</p>
       <p>We have received your request and will connect you with our travel advisors who will assist you with booking.</p>
       <p>Our team will contact you within <strong>24–48 hours</strong> with a personalised quote and availability.</p>
       <p>Here is a summary of your request:</p>
       <ul>
-        <li><strong>Package:</strong> ${lead.packageName}</li>
-        <li><strong>Travel Date:</strong> ${lead.travelDate}</li>
-        <li><strong>Passengers:</strong> ${lead.passengers}</li>
-        <li><strong>Phone:</strong> ${lead.phone}</li>
+        <li><strong>Package:</strong> ${escapeHtml(lead.packageName)}</li>
+        <li><strong>Travel Date:</strong> ${escapeHtml(lead.travelDate)}</li>
+        <li><strong>Passengers:</strong> ${escapeHtml(lead.passengers)}</li>
+        <li><strong>Phone:</strong> ${escapeHtml(lead.phone)}</li>
       </ul>
       <p>If you have any questions, please reply to this email.</p>
       <br>
@@ -198,16 +196,16 @@ async function sendClientEmail(lead) {
       <p>Sail Beyond Horizons</p>
       <p>neptune.quest.marketing.sales@gmail.com</p>
       <p>+254 736 850 671</p>
-      <p>www.neptunequest.co.ke</p>
-    `
+      <p>neptunequest.com</p>
+    `,
   });
 
-  console.log('Client confirmation email sent to:', lead.email);
+  console.log('Client confirmation email sent for lead', lead.id);
 }
 
 async function sendIntermediaryEmail(lead) {
   if (!transporter) {
-    console.log('Intermediary notification (demo):', lead.fullName);
+    console.log('Intermediary notification (demo): lead', lead.id);
     return;
   }
 
@@ -217,26 +215,22 @@ async function sendIntermediaryEmail(lead) {
     subject: `NEW LEAD: ${lead.fullName} - ${lead.packageName}`,
     html: `
       <h2>New Lead Received</h2>
-      <p><strong>Lead ID:</strong> ${lead.id}</p>
-      <p><strong>Full Name:</strong> ${lead.fullName}</p>
-      <p><strong>Email:</strong> ${lead.email}</p>
-      <p><strong>Phone:</strong> ${lead.phone}</p>
-      <p><strong>Package:</strong> ${lead.packageName}</p>
-      <p><strong>Price:</strong> ${lead.packagePrice}</p>
-      <p><strong>Travel Date:</strong> ${lead.travelDate}</p>
-      <p><strong>Passengers:</strong> ${lead.passengers}</p>
-      <p><strong>Special Requests:</strong> ${lead.specialRequests || 'None'}</p>
-      <p><strong>Received:</strong> ${lead.createdAt}</p>
+      <p><strong>Lead ID:</strong> ${escapeHtml(lead.id)}</p>
+      <p><strong>Full Name:</strong> ${escapeHtml(lead.fullName)}</p>
+      <p><strong>Email:</strong> ${escapeHtml(lead.email)}</p>
+      <p><strong>Phone:</strong> ${escapeHtml(lead.phone)}</p>
+      <p><strong>Package:</strong> ${escapeHtml(lead.packageName)}</p>
+      <p><strong>Price:</strong> ${escapeHtml(lead.packagePrice)}</p>
+      <p><strong>Travel Date:</strong> ${escapeHtml(lead.travelDate)}</p>
+      <p><strong>Passengers:</strong> ${escapeHtml(lead.passengers)}</p>
+      <p><strong>Special Requests:</strong> ${escapeHtml(lead.specialRequests || 'None')}</p>
+      <p><strong>Received:</strong> ${escapeHtml(lead.createdAt)}</p>
       <br>
       <p>Please contact the client within 24 hours to confirm availability.</p>
-      <hr>
-      <p><strong>Client Contact:</strong></p>
-      <p>Email: ${lead.email}</p>
-      <p>Phone: ${lead.phone}</p>
-    `
+    `,
   });
 
-  console.log('Intermediary notification sent to:', process.env.INTERMEDIARY_EMAIL);
+  console.log('Intermediary notification sent for lead', lead.id);
 }
 
 module.exports = router;

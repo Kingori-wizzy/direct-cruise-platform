@@ -2,12 +2,30 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--nq-off-white);
-  overflow-x: clip;
+  background:
+    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(26, 63, 115, 0.12), transparent 55%),
+    var(--nq-off-white);
 }
 
 .nq-main {
   flex: 1;
+  padding-top: 0;
+}
+
+.nq-skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 2000;
+  padding: 0.75rem 1rem;
+  background: var(--nq-gold);
+  color: var(--nq-navy);
+  font-weight: 700;
+}
+
+.nq-skip-link:focus {
+  left: 1rem;
+  top: 1rem;
 }
 
 .nq-page-enter {
@@ -30,20 +48,3 @@
     animation: none;
   }
 }
-
-.nq-skip-link {
-  position: absolute;
-  left: -999px;
-  top: 0;
-  background: var(--nq-gold);
-  color: var(--nq-navy);
-  padding: 0.75rem 1rem;
-  z-index: 2000;
-  font-weight: 700;
-}
-
-.nq-skip-link:focus {
-  left: 1rem;
-  top: 1rem;
-}
-

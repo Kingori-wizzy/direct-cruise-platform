@@ -5,9 +5,10 @@ import { destinations } from './destinations';
 import { studentServices } from './student';
 import { companies } from './businesses';
 import { blogPosts, faqs } from './content';
+import { discoverTourism, flattenTourismDiscovery } from './tourism';
 
 /**
- * Client-side omni discovery across all System Concept verticals.
+ * Client-side omni discovery across all System Concept verticals + tourism.
  */
 export function discover(query = '', type = 'all') {
   const q = String(query || '').trim().toLowerCase();
@@ -18,6 +19,7 @@ export function discover(query = '', type = 'all') {
     cruises: [],
     packages: [],
     destinations: [],
+    tourism: [],
     student: [],
     business: [],
     information: [],
@@ -73,6 +75,10 @@ export function discover(query = '', type = 'all') {
         meta: `From ${d.priceFrom} ${d.currency}`,
         type: 'destinations',
       }));
+  }
+
+  if (type === 'all' || type === 'tourism') {
+    results.tourism = flattenTourismDiscovery(discoverTourism(q));
   }
 
   if (type === 'all' || type === 'student') {
@@ -134,6 +140,7 @@ export function flattenDiscovery(results) {
     ...results.cruises,
     ...results.packages,
     ...results.destinations,
+    ...(results.tourism || []),
     ...results.student,
     ...results.business,
     ...results.information,
