@@ -88,7 +88,7 @@ export default function TourismHub() {
         title="Tourism Experiences"
         subtitle="Kenya is our flagship. Explore hotels, holiday packages, safari experiences, stays & lodges and travel guides — then connect seamlessly to flights and Mediterranean cruises."
         image="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1920&h=1080&fit=crop&q=80"
-        videoKey="safari"
+        videoKey="savannah"
       >
         <div className="nq-cine-hero__actions">
           <MagneticButton to={flagshipBase} variant="primary">Explore {flagship?.name || "Kenya"}</MagneticButton>

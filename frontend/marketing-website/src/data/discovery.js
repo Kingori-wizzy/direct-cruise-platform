@@ -6,6 +6,7 @@ import { studentServices } from './student';
 import { companies } from './businesses';
 import { blogPosts, faqs } from './content';
 import { discoverTourism, flattenTourismDiscovery } from './tourism';
+import { workforceServices } from './workforce';
 
 /**
  * Client-side omni discovery across all System Concept verticals + tourism.
@@ -22,6 +23,7 @@ export function discover(query = '', type = 'all') {
     tourism: [],
     student: [],
     business: [],
+    workforce: [],
     information: [],
   };
 
@@ -107,6 +109,19 @@ export function discover(query = '', type = 'all') {
       }));
   }
 
+  if (type === 'all' || type === 'workforce') {
+    results.workforce = workforceServices
+      .filter((s) => match(`${s.name} ${s.summary} ${s.description} ${s.category}`))
+      .map((s) => ({
+        id: s.id,
+        title: s.name,
+        subtitle: 'Global Workforce Mobility',
+        path: `/workforce/${s.slug}`,
+        meta: s.category,
+        type: 'workforce',
+      }));
+  }
+
   if (type === 'all' || type === 'information') {
     const posts = blogPosts
       .filter((p) => match(`${p.title} ${p.excerpt} ${p.category}`))
@@ -143,6 +158,7 @@ export function flattenDiscovery(results) {
     ...(results.tourism || []),
     ...results.student,
     ...results.business,
+    ...(results.workforce || []),
     ...results.information,
   ];
 }

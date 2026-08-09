@@ -22,6 +22,7 @@ export const primaryNav = [
   { label: 'Cruises', path: '/cruises' },
   { label: 'Student', path: '/student' },
   { label: 'Business', path: '/business' },
+  { label: 'Workforce', path: '/workforce' },
   { label: 'Arrival', path: '/arrival' },
   { label: 'About', path: '/about' },
 ];
@@ -67,6 +68,7 @@ export const footerNav = {
     { label: 'Cruises', path: '/cruises' },
     { label: 'Student Logistics', path: '/student' },
     { label: 'Business Directory', path: '/business' },
+    { label: 'Global Workforce Mobility', path: '/workforce' },
     { label: 'Arrival Logistics', path: '/arrival' },
   ],
   company: [

@@ -52,6 +52,7 @@ const urls = new Set([
   '/student/transfers',
   '/arrival',
   '/business',
+  '/workforce',
 ]);
 
 collectIds(read('src/data/flights.js')).forEach((id) => urls.add(`/flights/${id}`));
@@ -62,6 +63,7 @@ collectIds(read('src/data/content.js')).forEach((id) => {
   if (/^\d+$/.test(id) || id.includes('-')) urls.add(`/blog/${id}`);
 });
 collectIds(read('src/data/businesses.js')).forEach((id) => urls.add(`/business/${id}`));
+collectSlugs(read('src/data/workforce.js')).forEach((slug) => urls.add(`/workforce/${slug}`));
 
 const categories = collectIds(read('src/data/tourism/categories.js'));
 categories.forEach((id) => urls.add(`/tourism/kenya/categories/${id}`));

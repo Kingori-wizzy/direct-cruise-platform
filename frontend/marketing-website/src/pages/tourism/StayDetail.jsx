@@ -44,7 +44,7 @@ export default function StayDetail() {
         title={stay.name}
         subtitle={stay.summary}
         image={stay.heroImage}
-        videoKey="safari"
+        videoKey="luxury"
         compact
       />
 

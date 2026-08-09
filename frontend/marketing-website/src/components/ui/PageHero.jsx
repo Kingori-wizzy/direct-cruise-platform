@@ -16,7 +16,7 @@ export default function PageHero({
   slideInterval = 5500,
   compact = false,
   children,
-  align = 'bottom',
+  align = 'center',
 }) {
   const media = videoKey ? getMedia(videoKey) : null;
   const slideList = useMemo(() => {

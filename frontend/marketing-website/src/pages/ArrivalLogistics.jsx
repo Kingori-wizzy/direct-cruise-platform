@@ -31,7 +31,8 @@ export default function ArrivalLogistics() {
         title="Arrival Logistics"
         subtitle="End-to-end landing coordination: flight touchdown → verified transfer → safe delivery to your accommodation — connected to Flights, Cruises, Student and Business paths."
         image="https://images.unsplash.com/photo-1569154941061-e2311f0c4d0d?w=1920&h=900&fit=crop"
-        videoKey="aviation"
+        videoKey="terminal"
+        align="center"
       >
         <div className="nq-cine-hero__actions">
           <MagneticButton to="/request-quote" variant="primary">Request arrival quote</MagneticButton>

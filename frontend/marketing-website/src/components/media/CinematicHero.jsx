@@ -29,7 +29,7 @@ export default function CinematicHero({
   subtitle,
   children,
   compact = false,
-  align = 'bottom',
+  align = 'center',
   overlay = 'cinematic',
   brandTitle = false,
 }) {

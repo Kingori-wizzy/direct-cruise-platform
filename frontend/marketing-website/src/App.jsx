@@ -43,6 +43,8 @@ const SafariDetail = lazy(() => import('./pages/tourism/SafariDetail'));
 const CategoryPage = lazy(() => import('./pages/tourism/CategoryPage'));
 const GuideList = lazy(() => import('./pages/tourism/GuideList'));
 const GuideDetail = lazy(() => import('./pages/tourism/GuideDetail'));
+const WorkforceHub = lazy(() => import('./pages/workforce/WorkforceHub'));
+const WorkforceService = lazy(() => import('./pages/workforce/WorkforceService'));
 
 function PageFallback() {
   return (
@@ -101,7 +103,9 @@ export default function App() {
             <Route path="/arrival" element={<ArrivalLogistics />} />
             <Route path="/business" element={<BusinessDirectory />} />
             <Route path="/business/:id" element={<BusinessProfile />} />
-            <Route path="/workers" element={<Navigate to="/" replace />} />
+            <Route path="/workforce" element={<WorkforceHub />} />
+            <Route path="/workforce/:slug" element={<WorkforceService />} />
+            <Route path="/workers" element={<Navigate to="/workforce" replace />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </Suspense>

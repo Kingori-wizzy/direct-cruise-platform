@@ -21,7 +21,8 @@ export default function StudentHub() {
         title="Student Travel Logistics"
         subtitle="Coordinated flights, insurance, transfers and safe arrival for students who are already admitted to their programme abroad — with Flights and Cruises always one click away."
         image="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1920&h=900&fit=crop"
-        videoKey="aviation"
+        videoKey="terminal"
+        align="center"
       >
         <div className="nq-cine-hero__actions">
           <MagneticButton to="/student/flights" variant="primary">Student flights</MagneticButton>

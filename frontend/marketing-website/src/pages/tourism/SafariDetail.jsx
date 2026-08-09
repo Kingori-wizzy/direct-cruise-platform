@@ -56,7 +56,7 @@ export default function SafariDetail() {
         title={safari.name}
         subtitle={safari.summary}
         image={safari.heroImage}
-        videoKey="safari"
+        videoKey="wildlife"
         compact
       />
 

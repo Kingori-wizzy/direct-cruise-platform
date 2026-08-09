@@ -215,6 +215,12 @@ export const faqs = [
       'Path C is a searchable directory of vetted companies across Africa and Europe, with profiles, filtering and concierge business-travel enquiries for transport, lodging and safe passage.',
   },
   {
+    category: 'Workforce',
+    question: 'What is Global Workforce Mobility?',
+    answer:
+      'A Neptune Quest travel and relocation support pathway for professionals who already have employment abroad — flights, transfers, temporary stays and arrival assistance. It is not a recruitment service.',
+  },
+  {
     category: 'Support',
     question: 'How can I contact Neptune Quest?',
     answer:

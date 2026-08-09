@@ -23,10 +23,19 @@
   text-align: center;
 }
 
-.nq-cine-hero--center .nq-cine-hero__brand,
+.nq-cine-hero--center .nq-cine-hero__eyebrow {
+  margin-inline: auto;
+}
+
+.nq-cine-hero--center .nq-cine-hero__brand {
+  margin-inline: auto;
+  max-width: 18ch;
+}
+
 .nq-cine-hero--center .nq-cine-hero__title {
   margin-inline: auto;
-  max-width: 20ch;
+  max-width: 28ch;
+  text-align: center;
 }
 
 .nq-cine-hero--center .nq-cine-hero__subtitle {
@@ -36,6 +45,18 @@
 
 .nq-cine-hero--center .nq-cine-hero__actions {
   justify-content: center;
+  margin-inline: auto;
+}
+
+.nq-cine-hero--center .nq-cine-hero__overlay--cinematic {
+  background:
+    radial-gradient(ellipse 75% 60% at 50% 48%, rgba(2, 17, 38, 0.58), transparent 68%),
+    linear-gradient(
+      180deg,
+      rgba(1, 11, 24, 0.42) 0%,
+      rgba(2, 17, 38, 0.48) 45%,
+      rgba(2, 17, 38, 0.82) 100%
+    );
 }
 
 .nq-cine-hero__stage {

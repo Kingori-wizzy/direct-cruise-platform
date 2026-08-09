@@ -20,6 +20,7 @@ const TYPE_LABELS = {
   destinations: 'Med Destinations',
   student: 'Student Logistics',
   business: 'Business Directory',
+  workforce: 'Workforce Mobility',
   information: 'Travel Information',
 };
 
@@ -69,7 +70,7 @@ export default function SearchResults() {
           : omniResults.length;
 
   const groupedOmniResults = useMemo(() => {
-    const order = ['flights', 'cruises', 'packages', 'destinations', 'tourism', 'student', 'business', 'information'];
+    const order = ['flights', 'cruises', 'packages', 'destinations', 'tourism', 'student', 'business', 'workforce', 'information'];
     const buckets = new Map();
 
     omniResults.forEach((item) => {

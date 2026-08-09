@@ -2,18 +2,19 @@ import { Children, useMemo } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { fadeUp, staggerContainer, viewportOnce } from '../../motion/variants';
 
-export function Reveal({ children, className = '', delay = 0, as = 'div', variants = fadeUp }) {
+export function Reveal({ children, className = '', delay = 0, as = 'div', variants = fadeUp, style }) {
   const reduce = useReducedMotion();
   const Tag = motion[as] || motion.div;
 
   if (reduce) {
     const Static = as === 'div' ? 'div' : as;
-    return <Static className={className}>{children}</Static>;
+    return <Static className={className} style={style}>{children}</Static>;
   }
 
   return (
     <Tag
       className={className}
+      style={style}
       variants={variants}
       initial="hidden"
       whileInView="visible"

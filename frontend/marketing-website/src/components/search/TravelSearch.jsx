@@ -14,6 +14,7 @@ const TABS = [
   { id: 'destinations', label: 'Med Ports' },
   { id: 'student', label: 'Student' },
   { id: 'business', label: 'Business' },
+  { id: 'workforce', label: 'Workforce' },
   { id: 'information', label: 'Info' },
 ];
 
@@ -83,7 +84,7 @@ export default function TravelSearch({ initialTab = 'all' }) {
     event.preventDefault();
     const params = new URLSearchParams({ type: tab });
 
-    if (['all', 'destinations', 'student', 'business', 'information', 'tourism'].includes(tab)) {
+    if (['all', 'destinations', 'student', 'business', 'workforce', 'information', 'tourism'].includes(tab)) {
       if (discoverQuery.trim()) params.set('q', discoverQuery.trim());
       navigate(`/search?${params.toString()}`);
       return;
@@ -100,7 +101,7 @@ export default function TravelSearch({ initialTab = 'all' }) {
     navigate(`/search?${params.toString()}`);
   };
 
-  const isOmni = ['all', 'destinations', 'student', 'business', 'information', 'tourism'].includes(tab);
+  const isOmni = ['all', 'destinations', 'student', 'business', 'workforce', 'information', 'tourism'].includes(tab);
 
   return (
     <motion.div

@@ -1,7 +1,13 @@
 {
-  "dependencies": {
-    "axios": "^1.17.0",
-    "qrcode.react": "^4.2.0",
-    "react-router-dom": "^7.17.0"
+  "name": "neptune-quest-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Convenience scripts — the live marketing site lives in marketing-website/",
+  "scripts": {
+    "dev": "npm --prefix marketing-website run dev",
+    "build": "npm --prefix marketing-website run build",
+    "lint": "npm --prefix marketing-website run lint",
+    "preview": "npm --prefix marketing-website run preview",
+    "export": "npm --prefix marketing-website run export"
   }
 }

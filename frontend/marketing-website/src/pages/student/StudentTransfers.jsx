@@ -33,7 +33,8 @@ export default function StudentTransfers() {
         subtitle="Secure routing on arrival so admitted students are never left stranded — verified drivers and transparent fixed pricing."
         image="https://images.unsplash.com/photo-1549317661-b5a3d1ef7ab1?w=1920&h=900&fit=crop"
         compact
-        videoKey="aviation"
+        videoKey="transfer"
+        align="center"
       />
 
       <section className="section home-band">
