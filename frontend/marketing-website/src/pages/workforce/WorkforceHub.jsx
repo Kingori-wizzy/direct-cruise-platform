@@ -11,8 +11,14 @@ import {
   workforcePositioning,
   workforcePartnerships,
   workforceServices,
+  workforceIndustries,
   workforceWhyChoose,
   whyKenya,
+  youngWorkforce,
+  languageAdvantage,
+  whyEuropeChoosesKenya,
+  partnerBenefits,
+  longTermPartnership,
   workforceProcess,
   workforceFaqs,
   workforceTestimonials,
@@ -23,10 +29,11 @@ import {
 } from '../../data/workforce';
 
 const cabinOptions = [
-  { value: 'economy', label: 'Economy' },
-  { value: 'premium', label: 'Premium Economy' },
-  { value: 'business', label: 'Business' },
-  { value: 'flexible', label: 'Advise me' },
+  { value: 'healthcare', label: 'Healthcare roles' },
+  { value: 'hospitality', label: 'Hospitality roles' },
+  { value: 'construction', label: 'Construction / trades' },
+  { value: 'engineering', label: 'Engineering' },
+  { value: 'other', label: 'Other / advise me' },
 ];
 
 export default function WorkforceHub() {
@@ -40,22 +47,23 @@ export default function WorkforceHub() {
     <>
       <SEO
         title="Global Workforce Solutions"
-        description="Neptune Quest Global Workforce Solutions — ethical recruitment connecting Kenya’s skilled professionals with reputable employers in Cyprus, Europe and cruise programmes. Currently onboarding with Royal Caribbean Group."
+        description="Neptune Quest Limited — unlocking Kenya’s world-class talent for global employers. Ethical recruitment for Europe and international markets. Cyprus placements; Royal Caribbean Group onboarding in progress."
         path="/workforce"
+        image={workforcePartnerships[0].image}
       />
 
       <PageHero
         eyebrow={workforcePositioning.division}
-        title="Ethical Recruitment & Workforce Solutions"
-        subtitle={workforcePositioning.statement}
+        title={workforcePositioning.headline}
+        subtitle={`${workforcePositioning.subhead}. ${workforcePositioning.statement}`}
         slideSet="workforce"
         image="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=1920&h=900&fit=crop"
         align="center"
       >
         <div className="nq-cine-hero__actions">
           <MagneticButton href="#employer-consultation" variant="primary">Employer enquiry</MagneticButton>
+          <MagneticButton href="#industries" variant="ghost">Industries</MagneticButton>
           <MagneticButton href="#candidate-consultation" variant="ghost">Candidate enquiry</MagneticButton>
-          <MagneticButton href="#partnerships" variant="ghost">Partnerships</MagneticButton>
         </div>
       </PageHero>
 
@@ -67,21 +75,22 @@ export default function WorkforceHub() {
               role="note"
               style={{ marginBottom: '2.5rem', borderLeft: '4px solid var(--nq-gold)' }}
             >
-              <p className="section__eyebrow" style={{ marginBottom: '0.5rem' }}>
-                Who we are
-              </p>
+              <p className="section__eyebrow" style={{ marginBottom: '0.5rem' }}>Who we are</p>
               <h2 style={{ fontSize: '1.25rem', marginBottom: '0.75rem' }}>
-                A recruitment agency with premium mobility care
+                {workforcePositioning.company}
               </h2>
-              <p style={{ marginBottom: '0.5rem' }}>
-                {brand.name} operates Global Workforce Solutions as an ethical recruitment partner — sourcing,
-                screening and presenting Kenyan talent to reputable international employers. We have already
-                recruited for companies in Cyprus, and we are currently completing supplier onboarding with
-                Royal Caribbean Group.
+              <p style={{ marginBottom: '0.75rem' }}>
+                A Kenyan recruitment and workforce solutions company dedicated to connecting qualified African
+                professionals with reputable employers across Europe and other international markets.
+              </p>
+              <p style={{ marginBottom: '0.75rem' }}>
+                Our approach combines ethical recruitment, rigorous screening, skills verification, international
+                compliance standards and long-term workforce partnerships. {workforcePositioning.belief}
               </p>
               <p style={{ margin: 0 }}>
-                Placement outcomes always depend on employer requirements and selection. Candidates are never
-                promised a job; employers receive transparent, verified shortlists.
+                We have recruited for companies in <strong>Cyprus</strong>, and we are currently completing supplier
+                onboarding with <strong>Royal Caribbean Group</strong>. Candidate opportunities always depend on
+                employer requirements — we do not promise employment.
               </p>
             </div>
           </Reveal>
@@ -90,11 +99,11 @@ export default function WorkforceHub() {
             <div>
               <p className="section__eyebrow">Introduction</p>
               <h2 id="intro-heading" className="section__title">
-                Kenya talent. International employers. One trusted partner.
+                Quality. Transparency. Trust.
               </h2>
               <p className="section__lead">
-                From workforce planning through interviews, documentation guidance and post-placement travel —
-                we keep recruitment professional and mobility seamless under the Neptune Quest brand.
+                From workforce planning through interviews, documentation guidance and post-placement mobility —
+                we help employers build productive, reliable teams through Kenya’s exceptional talent.
               </p>
             </div>
           </Reveal>
@@ -117,12 +126,13 @@ export default function WorkforceHub() {
         <div className="container">
           <Reveal className="home-section-header">
             <div>
-              <p className="section__eyebrow">Track record & partnerships</p>
+              <p className="section__eyebrow">Track record</p>
               <h2 id="partners-heading" className="section__title">Where we are building trust</h2>
               <p className="section__lead">
-                Proven placements in Cyprus, with cruise workforce capability expanding through Royal Caribbean Group onboarding.
+                Proven Cyprus placements, with cruise workforce capability expanding through Royal Caribbean Group onboarding.
               </p>
             </div>
+            <MagneticButton to="/workforce/partnerships" variant="outline">Strategic partnerships</MagneticButton>
           </Reveal>
           <Stagger className="grid-2">
             {workforcePartnerships.map((partner) => (
@@ -144,11 +154,17 @@ export default function WorkforceHub() {
         </div>
       </section>
 
-      <section className="section home-band" aria-labelledby="why-kenya-heading">
+      <section id="why-kenya" className="section home-band" aria-labelledby="why-kenya-heading">
         <div className="container">
           <Reveal>
-            <p className="section__eyebrow">Why Kenya</p>
-            <h2 id="why-kenya-heading" className="section__title">A workforce employers can rely on</h2>
+            <p className="section__eyebrow">Why Kenya?</p>
+            <h2 id="why-kenya-heading" className="section__title">
+              One of Africa’s strongest sources of internationally competitive talent
+            </h2>
+            <p className="section__lead">
+              Kenyan professionals are increasingly sought after across healthcare, hospitality, engineering,
+              logistics, construction, manufacturing, ICT and skilled trades.
+            </p>
           </Reveal>
           <Stagger className="grid-3" style={{ marginTop: '2rem' }}>
             {whyKenya.map((item) => (
@@ -160,17 +176,97 @@ export default function WorkforceHub() {
               </RevealItem>
             ))}
           </Stagger>
+
+          <div className="grid-2" style={{ marginTop: '3rem', gap: '2rem', alignItems: 'start' }}>
+            <Reveal className="nq-glass-panel">
+              <p className="section__eyebrow">A young and dynamic workforce</p>
+              <h3>A sustainable talent pipeline</h3>
+              <ul>
+                {youngWorkforce.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </Reveal>
+            <Reveal className="nq-glass-panel">
+              <p className="section__eyebrow">Language advantage</p>
+              <h3>Communication that travels</h3>
+              <p>{languageAdvantage.summary}</p>
+              <p className="section__eyebrow" style={{ marginTop: '1rem' }}>Primary</p>
+              <ul>
+                {languageAdvantage.primary.map((lang) => (
+                  <li key={lang.name}><strong>{lang.name}</strong> — {lang.note}</li>
+                ))}
+              </ul>
+              <p className="section__eyebrow" style={{ marginTop: '1rem' }}>Growing proficiency</p>
+              <p style={{ margin: 0 }}>{languageAdvantage.additional.join(' · ')}</p>
+            </Reveal>
+          </div>
         </div>
       </section>
 
       <section className="section" aria-labelledby="why-heading">
         <div className="container">
           <Reveal>
-            <p className="section__eyebrow">Why Neptune Quest</p>
-            <h2 id="why-heading" className="section__title">Why employers and candidates choose us</h2>
+            <p className="section__eyebrow">Why partner with Neptune Quest?</p>
+            <h2 id="why-heading" className="section__title">Not simply recruiting workers — building workforce solutions</h2>
           </Reveal>
           <Stagger className="grid-2" style={{ marginTop: '2rem' }}>
             {workforceWhyChoose.map((item) => (
+              <RevealItem key={item.title}>
+                <div className="home-why-item">
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </RevealItem>
+            ))}
+          </Stagger>
+          <Reveal className="nq-glass-panel" style={{ marginTop: '2rem' }}>
+            <p className="section__eyebrow">We provide</p>
+            <ul className="grid-2" style={{ margin: 0, listStyle: 'none', padding: 0, gap: '0.65rem' }}>
+              {partnerBenefits.map((item) => (
+                <li key={item} style={{ padding: '0.35rem 0' }}>✓ {item}</li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+      </section>
+
+      <section id="industries" className="section home-band" aria-labelledby="industries-heading">
+        <div className="container">
+          <Reveal className="home-section-header">
+            <div>
+              <p className="section__eyebrow">Recruitment areas</p>
+              <h2 id="industries-heading" className="section__title">Industries we recruit for</h2>
+              <p className="section__lead">
+                Explore sector pages for available talent, typical roles and employer enquiries.
+              </p>
+            </div>
+          </Reveal>
+          <Stagger className="grid-3">
+            {workforceIndustries.map((industry) => (
+              <RevealItem key={industry.id}>
+                <ProductCard
+                  to={`/workforce/industries/${industry.slug}`}
+                  image={industry.image}
+                  title={industry.name}
+                  subtitle="Recruitment area"
+                  meta={industry.overview}
+                  cta="View industry"
+                />
+              </RevealItem>
+            ))}
+          </Stagger>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="europe-heading">
+        <div className="container">
+          <Reveal>
+            <p className="section__eyebrow">Why European employers choose Kenya</p>
+            <h2 id="europe-heading" className="section__title">Qualities that support lower turnover</h2>
+          </Reveal>
+          <Stagger className="grid-3" style={{ marginTop: '2rem' }}>
+            {whyEuropeChoosesKenya.map((item) => (
               <RevealItem key={item.title}>
                 <div className="home-why-item">
                   <h3>{item.title}</h3>
@@ -186,11 +282,8 @@ export default function WorkforceHub() {
         <div className="container">
           <Reveal className="home-section-header">
             <div>
-              <p className="section__eyebrow">Recruitment services</p>
-              <h2 id="services-heading" className="section__title">How we place talent ethically</h2>
-              <p className="section__lead">
-                End-to-end recruitment for employers — and preparation support for candidates — without promising jobs.
-              </p>
+              <p className="section__eyebrow">Our services</p>
+              <h2 id="services-heading" className="section__title">Recruitment and mobility under one roof</h2>
             </div>
           </Reveal>
           <Stagger className="grid-3">
@@ -207,14 +300,10 @@ export default function WorkforceHub() {
               </RevealItem>
             ))}
           </Stagger>
-
           <Reveal className="home-section-header" style={{ marginTop: '3rem' }}>
             <div>
               <p className="section__eyebrow">Workforce mobility</p>
               <h2 className="section__title">Travel support after placement</h2>
-              <p className="section__lead">
-                Once hired, candidates move through the same Neptune Quest flights, transfers and arrival care.
-              </p>
             </div>
           </Reveal>
           <Stagger className="grid-3">
@@ -241,7 +330,7 @@ export default function WorkforceHub() {
               <p className="section__eyebrow">Markets</p>
               <h2 id="countries-heading" className="section__title">Countries we support</h2>
               <p className="section__lead">
-                Cyprus is our proven placement corridor today. Additional European and cruise markets expand as partnerships mature.
+                Cyprus is our proven placement corridor. Additional European and cruise markets expand as partnerships mature.
               </p>
             </div>
           </Reveal>
@@ -271,13 +360,13 @@ export default function WorkforceHub() {
             <p className="section__eyebrow">Recruitment process</p>
             <h2 id="journey-heading" className="section__title">From planning to post-placement</h2>
             <p className="section__lead">
-              A clear eight-step pathway for employers — and a professional journey for every candidate we present.
+              Every stage is designed to ensure quality, compliance and successful placement.
             </p>
           </Reveal>
           <Stagger className="grid-4" style={{ marginTop: '2rem' }}>
             {workforceProcess.map((item) => (
               <RevealItem key={item.step}>
-                <div className="home-path-card" style={{ background: 'rgba(255,255,255,0.08)', borderColor: 'rgba(255,255,255,0.12)' }}>
+                <div className="home-path-card" style={{ background: 'rgba(255,255,255,0.08)', borderColor: 'rgba(255,255,255,0.12)', height: '100%' }}>
                   <p className="section__eyebrow">{item.step}</p>
                   <h3 style={{ color: 'var(--nq-white)' }}>{item.title}</h3>
                   <p style={{ color: 'rgba(255,255,255,0.75)' }}>{item.text}</p>
@@ -295,12 +384,9 @@ export default function WorkforceHub() {
               <p className="section__eyebrow">Employer solutions</p>
               <h2 id="employers-heading" className="section__title">Hire Kenya talent with confidence</h2>
               <p className="section__lead">
-                Workforce planning, sourcing, screening, interviews, documentation guidance and mobility — one partner.
+                Our objective is not simply to recruit workers but to build reliable long-term workforce solutions.
               </p>
             </div>
-            <MagneticButton href="#employer-consultation" variant="outline">
-              Employer consultation
-            </MagneticButton>
           </Reveal>
           <Stagger className="grid-3">
             {employerServices.map((item) => (
@@ -312,14 +398,19 @@ export default function WorkforceHub() {
               </RevealItem>
             ))}
           </Stagger>
-
+          <Reveal className="nq-glass-panel" style={{ marginTop: '2rem' }}>
+            <p className="section__eyebrow">Long-term partnerships</p>
+            <h3>Building productive, sustainable workforces</h3>
+            <ul>
+              {longTermPartnership.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </Reveal>
           <div id="employer-consultation">
             <Reveal className="nq-glass-panel" style={{ marginTop: '2.5rem' }}>
               <p className="section__eyebrow">Organisations</p>
               <h3>Request an employer consultation</h3>
-              <p className="section__lead">
-                Share destination, roles and headcount. We respond within 24–48 hours with a recruitment plan.
-              </p>
               <QuoteForm
                 packageName="Employer Recruitment Consultation"
                 packagePrice="Custom"
@@ -339,7 +430,7 @@ export default function WorkforceHub() {
               <p className="section__eyebrow">Candidate services</p>
               <h2 id="candidates-heading" className="section__title">Prepare for international opportunities</h2>
               <p className="section__lead">
-                We support your readiness for employer-led openings. Opportunities always depend on employer requirements — we do not promise employment.
+                Opportunities always depend on employer requirements — we do not promise employment.
               </p>
             </div>
           </Reveal>
@@ -353,14 +444,10 @@ export default function WorkforceHub() {
               </RevealItem>
             ))}
           </Stagger>
-
           <div id="candidate-consultation">
             <Reveal className="nq-glass-panel" style={{ marginTop: '2.5rem' }}>
               <p className="section__eyebrow">Candidates</p>
               <h3>Submit a candidate enquiry</h3>
-              <p className="section__lead">
-                Tell us your profession, experience and preferred destination. We review against active employer needs.
-              </p>
               <QuoteForm
                 packageName="Candidate Workforce Enquiry"
                 packagePrice="Custom"
@@ -419,18 +506,16 @@ export default function WorkforceHub() {
       <section id="consultation" className="section home-band" aria-labelledby="consult-heading">
         <div className="container">
           <Reveal className="home-contact-cta">
-            <h2 id="consult-heading">Speak with a workforce advisor</h2>
+            <h2 id="consult-heading">{workforcePositioning.closing}</h2>
+            <p style={{ fontStyle: 'italic', marginBottom: '1rem' }}>&ldquo;{workforcePositioning.tagline}&rdquo;</p>
             <p>
-              Employers, candidates and recruitment partners — email {brand.email}, call {brand.phone}, or WhatsApp us.
+              Email {brand.email}, call {brand.phone}, or WhatsApp — employers, candidates and partners welcome.
             </p>
             <div className="home-contact-cta__actions">
               <MagneticButton href={brand.whatsappHref} variant="primary">WhatsApp</MagneticButton>
               <MagneticButton href={brand.phoneHref} variant="ghost">{brand.phone}</MagneticButton>
               <MagneticButton to="/about#contact" variant="ghost">Contact form</MagneticButton>
             </div>
-            <p style={{ marginTop: '1.25rem' }}>
-              <Link to="/arrival" className="section__eyebrow">Also see Arrival Logistics →</Link>
-            </p>
           </Reveal>
         </div>
       </section>

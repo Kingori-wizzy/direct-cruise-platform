@@ -90,7 +90,7 @@ export default function Home() {
               { to: '/cruises', path: 'Path A', title: 'Luxury Cruises', text: 'Cabin tiers, Mediterranean sailings and installment-ready quotes — plus Scam-Shield arrival protection.' },
               { to: '/student', path: 'Path B', title: 'Student Logistics', text: 'For already-admitted students: flights, insurance, airport routing and safe arrival — not admissions.' },
               { to: '/business', path: 'Path C', title: 'Business Directory', text: 'Search vetted companies across Africa and Europe, then request concierge business travel support.' },
-              { to: '/workforce', path: 'Path D', title: 'Global Workforce Solutions', text: 'Ethical recruitment connecting Kenya talent with international employers — including Cyprus placements and Royal Caribbean Group onboarding.' },
+              { to: '/workforce', path: 'Path D', title: 'Global Workforce Solutions', text: 'Unlocking Kenya’s world-class talent for global employers — ethical recruitment, Cyprus placements, and Royal Caribbean Group onboarding.' },
             ].map((item) => (
               <RevealItem key={item.to}>
                 <Link to={item.to} className="home-path-card">

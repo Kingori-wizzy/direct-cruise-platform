@@ -6,7 +6,7 @@ import { studentServices } from './student';
 import { companies } from './businesses';
 import { blogPosts, faqs } from './content';
 import { discoverTourism, flattenTourismDiscovery } from './tourism';
-import { workforceServices } from './workforce';
+import { workforceServices, workforceIndustries } from './workforce';
 
 /**
  * Client-side omni discovery across all System Concept verticals + tourism.
@@ -110,7 +110,7 @@ export function discover(query = '', type = 'all') {
   }
 
   if (type === 'all' || type === 'workforce') {
-    results.workforce = workforceServices
+    const services = workforceServices
       .filter((s) => match(`${s.name} ${s.summary} ${s.description} ${s.category}`))
       .map((s) => ({
         id: s.id,
@@ -120,6 +120,17 @@ export function discover(query = '', type = 'all') {
         meta: s.category,
         type: 'workforce',
       }));
+    const industries = workforceIndustries
+      .filter((i) => match(`${i.name} ${i.overview} ${i.talent} ${(i.roles || []).join(' ')}`))
+      .map((i) => ({
+        id: `industry-${i.id}`,
+        title: `${i.name} Recruitment`,
+        subtitle: 'Workforce · Industry',
+        path: `/workforce/industries/${i.slug}`,
+        meta: 'Recruitment area',
+        type: 'workforce',
+      }));
+    results.workforce = [...industries, ...services];
   }
 
   if (type === 'all' || type === 'information') {

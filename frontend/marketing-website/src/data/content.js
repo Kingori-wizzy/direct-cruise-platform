@@ -218,7 +218,7 @@ export const faqs = [
     category: 'Workforce',
     question: 'What is Global Workforce Solutions?',
     answer:
-      'Neptune Quest’s ethical recruitment and workforce mobility division. We connect Kenya’s skilled professionals with reputable international employers — including proven placements for Cyprus companies — and coordinate travel after hire. We are currently completing supplier onboarding with Royal Caribbean Group. We do not promise employment to candidates.',
+      'Neptune Quest Limited’s ethical recruitment and workforce mobility division — unlocking Kenya’s world-class talent for European and international employers. We have recruited for Cyprus companies and are completing supplier onboarding with Royal Caribbean Group. We do not promise employment to candidates.',
   },
   {
     category: 'Support',
