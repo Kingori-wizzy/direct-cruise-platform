@@ -68,7 +68,7 @@ export const footerNav = {
     { label: 'Cruises', path: '/cruises' },
     { label: 'Student Logistics', path: '/student' },
     { label: 'Business Directory', path: '/business' },
-    { label: 'Global Workforce Mobility', path: '/workforce' },
+    { label: 'Global Workforce Solutions', path: '/workforce' },
     { label: 'Arrival Logistics', path: '/arrival' },
   ],
   company: [

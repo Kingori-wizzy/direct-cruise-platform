@@ -81,7 +81,7 @@ export default function Home() {
             <div>
               <p className="section__eyebrow">Journeys</p>
               <h2 id="paths-heading" className="section__title">Choose Your Journey</h2>
-              <p className="section__lead">Kenya tourism, Mediterranean cruises, student logistics, business travel and global workforce mobility — discover, then branch.</p>
+              <p className="section__lead">Kenya tourism, Mediterranean cruises, student logistics, business travel and global workforce solutions — discover, then branch.</p>
             </div>
           </Reveal>
           <Stagger className="grid-3">
@@ -90,7 +90,7 @@ export default function Home() {
               { to: '/cruises', path: 'Path A', title: 'Luxury Cruises', text: 'Cabin tiers, Mediterranean sailings and installment-ready quotes — plus Scam-Shield arrival protection.' },
               { to: '/student', path: 'Path B', title: 'Student Logistics', text: 'For already-admitted students: flights, insurance, airport routing and safe arrival — not admissions.' },
               { to: '/business', path: 'Path C', title: 'Business Directory', text: 'Search vetted companies across Africa and Europe, then request concierge business travel support.' },
-              { to: '/workforce', path: 'Path D', title: 'Global Workforce Mobility', text: 'Travel and relocation support for professionals who already have employment abroad — not recruitment.' },
+              { to: '/workforce', path: 'Path D', title: 'Global Workforce Solutions', text: 'Ethical recruitment connecting Kenya talent with international employers — including Cyprus placements and Royal Caribbean Group onboarding.' },
             ].map((item) => (
               <RevealItem key={item.to}>
                 <Link to={item.to} className="home-path-card">

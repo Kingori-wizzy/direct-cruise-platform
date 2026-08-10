@@ -216,9 +216,9 @@ export const faqs = [
   },
   {
     category: 'Workforce',
-    question: 'What is Global Workforce Mobility?',
+    question: 'What is Global Workforce Solutions?',
     answer:
-      'A Neptune Quest travel and relocation support pathway for professionals who already have employment abroad — flights, transfers, temporary stays and arrival assistance. It is not a recruitment service.',
+      'Neptune Quest’s ethical recruitment and workforce mobility division. We connect Kenya’s skilled professionals with reputable international employers — including proven placements for Cyprus companies — and coordinate travel after hire. We are currently completing supplier onboarding with Royal Caribbean Group. We do not promise employment to candidates.',
   },
   {
     category: 'Support',

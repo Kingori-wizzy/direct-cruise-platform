@@ -115,7 +115,7 @@ export function discover(query = '', type = 'all') {
       .map((s) => ({
         id: s.id,
         title: s.name,
-        subtitle: 'Global Workforce Mobility',
+        subtitle: 'Global Workforce Solutions',
         path: `/workforce/${s.slug}`,
         meta: s.category,
         type: 'workforce',

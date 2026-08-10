@@ -20,7 +20,7 @@ const TYPE_LABELS = {
   destinations: 'Med Destinations',
   student: 'Student Logistics',
   business: 'Business Directory',
-  workforce: 'Workforce Mobility',
+  workforce: 'Workforce Solutions',
   information: 'Travel Information',
 };
 

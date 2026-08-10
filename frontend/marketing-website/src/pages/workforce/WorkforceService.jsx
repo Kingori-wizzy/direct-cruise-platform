@@ -25,7 +25,7 @@ export default function WorkforceService() {
           <SEO title="Service not found" path={`/workforce/${slug}`} noindex />
           <h1>Service not found</h1>
           <p>This workforce mobility service is not available. Return to the hub to explore travel support options.</p>
-          <MagneticButton to="/workforce" variant="primary">Back to Global Workforce Mobility</MagneticButton>
+          <MagneticButton to="/workforce" variant="primary">Back to Global Workforce Solutions</MagneticButton>
         </div>
       </section>
     );
@@ -37,12 +37,12 @@ export default function WorkforceService() {
     <>
       <SEO
         title={service.name}
-        description={`${service.summary} Neptune Quest Global Workforce Mobility — travel logistics after employment is secured.`}
+        description={`${service.summary} Neptune Quest Global Workforce Solutions — ethical recruitment and workforce mobility.`}
         path={`/workforce/${service.slug}`}
       />
 
       <PageHero
-        eyebrow={`Global Workforce · ${service.category}`}
+        eyebrow={`Global Workforce Solutions · ${service.category}`}
         title={service.name}
         subtitle={service.summary}
         image={service.image}
@@ -70,8 +70,9 @@ export default function WorkforceService() {
                 ))}
               </ul>
               <p style={{ marginTop: '1.25rem', color: 'var(--nq-muted)' }}>
-                Reminder: Neptune Quest provides travel and relocation logistics only. We are not a recruitment agency
-                and do not process immigration filings as legal counsel.
+                Neptune Quest is an ethical recruitment and workforce solutions partner. Candidate opportunities depend
+                on employer requirements — we do not promise employment. Immigration filings remain with licensed
+                advisors where required.
               </p>
             </Reveal>
 
@@ -111,7 +112,7 @@ export default function WorkforceService() {
         </div>
       </section>
 
-      <TravelBridge lead="Connect this service to Flights, Arrival Logistics or a full Global Workforce Mobility consultation." />
+      <TravelBridge lead="Connect this service to Flights, Arrival Logistics or a full Global Workforce Solutions consultation." />
     </>
   );
 }
