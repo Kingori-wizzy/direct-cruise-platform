@@ -14,6 +14,7 @@ import { flights } from '../data/flights';
 import { packages } from '../data/packages';
 import { offers, blogPosts, testimonials, partners, whyChoose } from '../data/content';
 import { subscribeNewsletter } from '../services/api';
+import InventoryNotice from '../components/ui/InventoryNotice';
 import './Home.css';
 
 export default function Home() {
@@ -59,20 +60,44 @@ export default function Home() {
         eyebrow={brand.tagline}
         brandTitle
         title={brand.name}
-        subtitle={`${brand.valueProposition}. Discover cruises, flights, student logistics and cross-border business in one Open Entry hub.`}
+        subtitle="Premium travel from Nairobi — Kenya tourism, Mediterranean cruises, flights, student logistics, business travel and ethical Global Workforce Solutions. Explore, then request a quote or WhatsApp an advisor."
       >
         <div className="nq-cine-hero__actions">
           <MagneticButton href="#journeys" variant="primary">
-            Begin your journey
+            Explore services
           </MagneticButton>
           <MagneticButton to="/request-quote" variant="ghost">
             Request a Quote
           </MagneticButton>
+          <MagneticButton href={brand.whatsappHref} variant="ghost">
+            WhatsApp advisor
+          </MagneticButton>
         </div>
       </CinematicHero>
 
+      <section className="section" style={{ paddingTop: '1.5rem', paddingBottom: '0.5rem' }} aria-label="Company trust signals">
+        <div className="container">
+          <div className="grid-4" style={{ gap: '1rem' }}>
+            {[
+              { label: 'Based in', value: brand.location },
+              { label: 'Directors', value: brand.directors.map((d) => d.name).join(' · ') },
+              { label: 'Response', value: 'Quote guidance in 24–48h' },
+              { label: 'Contact', value: brand.whatsapp },
+            ].map((item) => (
+              <div key={item.label} className="home-why-item" style={{ textAlign: 'center', padding: '1rem' }}>
+                <p className="section__eyebrow">{item.label}</p>
+                <p style={{ margin: 0, fontWeight: 600 }}>{item.value}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section id="discover" className="container home-search-dock" aria-label="Open Entry discovery search">
         <TravelSearch initialTab="all" />
+        <div className="nq-glass-panel" style={{ marginTop: '1rem' }}>
+          <InventoryNotice />
+        </div>
       </section>
 
       <section id="journeys" className="section home-paths" aria-labelledby="paths-heading">
@@ -305,7 +330,10 @@ export default function Home() {
         <div className="container">
           <Reveal>
             <p className="section__eyebrow">Partners</p>
-            <h2 id="partners-heading" className="section__title">Trusted Cruise &amp; Airline Partners</h2>
+            <h2 id="partners-heading" className="section__title">Cruise &amp; Airline Brands We Work With</h2>
+            <p className="section__lead">
+              Brand names indicate travel categories we coordinate for clients. Royal Caribbean Group supplier onboarding is in progress — not presented as a live exclusive partnership.
+            </p>
           </Reveal>
           <div className="home-partners" style={{ marginTop: '2rem' }}>
             {partners.map((partner) => (

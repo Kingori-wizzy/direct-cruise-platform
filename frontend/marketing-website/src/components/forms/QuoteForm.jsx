@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import MagneticButton from '../ui/MagneticButton';
 import { submitLead } from '../../services/api';
+import { trackEvent, AnalyticsEvents } from '../../utils/analytics';
 import './QuoteForm.css';
 
 const initial = {
@@ -23,6 +24,11 @@ export default function QuoteForm({
   onSuccess,
   submitLabel = 'Request quote',
   showInstallmentOption = false,
+  dateLabel = 'Travel date *',
+  quantityLabel = 'Travellers',
+  preferenceLabel = 'Preferred cabin / class',
+  notesPlaceholder = 'Dietary needs, mobility assistance, celebrations, connecting flights…',
+  confirmNote = 'You will receive confirmation guidance within 24–48 hours. This is a quote request, not an instant booking.',
 }) {
   const navigate = useNavigate();
   const [form, setForm] = useState(initial);
@@ -64,6 +70,7 @@ export default function QuoteForm({
     if (!validate()) return;
 
     setSubmitting(true);
+    trackEvent(AnalyticsEvents.QUOTE_SUBMIT, { productType, packageName });
     try {
       const payload = {
         fullName: form.fullName.trim(),
@@ -129,17 +136,17 @@ export default function QuoteForm({
           {errors.phone ? <p className="nq-field-error">{errors.phone}</p> : null}
         </div>
         <div>
-          <label htmlFor="travelDate">Travel date *</label>
+          <label htmlFor="travelDate">{dateLabel}</label>
           <input id="travelDate" name="travelDate" type="date" className="form-input" value={form.travelDate} onChange={onChange} />
           {errors.travelDate ? <p className="nq-field-error">{errors.travelDate}</p> : null}
         </div>
         <div>
-          <label htmlFor="passengers">Travellers</label>
-          <input id="passengers" name="passengers" type="number" min="1" max="20" className="form-input" value={form.passengers} onChange={onChange} />
+          <label htmlFor="passengers">{quantityLabel}</label>
+          <input id="passengers" name="passengers" type="number" min="1" max="500" className="form-input" value={form.passengers} onChange={onChange} />
           {errors.passengers ? <p className="nq-field-error">{errors.passengers}</p> : null}
         </div>
         <div>
-          <label htmlFor="cabinClass">Preferred cabin / class</label>
+          <label htmlFor="cabinClass">{preferenceLabel}</label>
           <select id="cabinClass" name="cabinClass" className="form-input" value={form.cabinClass} onChange={onChange}>
             {cabins.map((c) => (
               <option key={c.value} value={c.value}>{c.label}</option>
@@ -171,7 +178,7 @@ export default function QuoteForm({
           name="specialRequests"
           className="form-input"
           rows="4"
-          placeholder="Dietary needs, mobility assistance, celebrations, connecting flights…"
+          placeholder={notesPlaceholder}
           value={form.specialRequests}
           onChange={onChange}
         />
@@ -180,9 +187,7 @@ export default function QuoteForm({
       <MagneticButton type="submit" variant="primary" disabled={submitting}>
         {submitting ? 'Submitting…' : submitLabel}
       </MagneticButton>
-      <p className="nq-quote-form__note">
-        You will receive confirmation guidance within 24–48 hours. This is a quote request, not an instant booking.
-      </p>
+      <p className="nq-quote-form__note">{confirmNote}</p>
     </form>
   );
 }

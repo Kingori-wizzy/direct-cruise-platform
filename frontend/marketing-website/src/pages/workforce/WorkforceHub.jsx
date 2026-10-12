@@ -417,6 +417,11 @@ export default function WorkforceHub() {
                 productType="workforce-employer"
                 cabinOptions={cabinOptions}
                 submitLabel="Request employer consultation"
+                dateLabel="Target start window *"
+                quantityLabel="Headcount"
+                preferenceLabel="Primary industry / role focus"
+                notesPlaceholder="Roles, destination country, skills required, timeline…"
+                confirmNote="Employer enquiries receive a response within 24–48 hours. Placement depends on requirements and selection — this is not a guaranteed hire."
               />
             </Reveal>
           </div>
@@ -454,6 +459,11 @@ export default function WorkforceHub() {
                 productType="workforce-candidate"
                 cabinOptions={cabinOptions}
                 submitLabel="Submit candidate enquiry"
+                dateLabel="Availability from *"
+                quantityLabel="Candidates in party"
+                preferenceLabel="Profession / sector"
+                notesPlaceholder="Profession, experience, preferred destination, certifications…"
+                confirmNote="We review profiles against active employer needs. Opportunities depend on employer requirements — Neptune Quest does not promise employment."
               />
             </Reveal>
           </div>

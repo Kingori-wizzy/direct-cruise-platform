@@ -7,6 +7,7 @@ import { EmptyState } from '../components/ui/StateBlocks';
 import { Reveal, Stagger, RevealItem } from '../components/motion/Reveal';
 import MagneticButton from '../components/ui/MagneticButton';
 import TravelBridge from '../components/travel/TravelBridge';
+import InventoryNotice from '../components/ui/InventoryNotice';
 import { filterCruises } from '../data/cruises';
 import { sortItems } from '../utils/sortItems';
 
@@ -54,6 +55,9 @@ export default function Cruises() {
 
       <section className="section home-band">
         <div className="container">
+          <Reveal className="nq-glass-panel" style={{ marginBottom: '1.5rem' }}>
+            <InventoryNotice />
+          </Reveal>
           <Reveal>
             <form className="nq-filter-bar nq-filter-bar--6" onSubmit={(e) => e.preventDefault()}>
               <div>

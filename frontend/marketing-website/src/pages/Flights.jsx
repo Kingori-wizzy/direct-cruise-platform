@@ -7,6 +7,7 @@ import { EmptyState } from '../components/ui/StateBlocks';
 import { Reveal, Stagger, RevealItem } from '../components/motion/Reveal';
 import MagneticButton from '../components/ui/MagneticButton';
 import TravelBridge from '../components/travel/TravelBridge';
+import InventoryNotice from '../components/ui/InventoryNotice';
 import { filterFlights, airports } from '../data/flights';
 import { sortItems } from '../utils/sortItems';
 
@@ -58,7 +59,8 @@ export default function Flights() {
       <section className="section">
         <div className="container">
           <Reveal className="nq-glass-panel">
-            <p className="section__eyebrow">How flights fit the platform</p>
+            <InventoryNotice />
+            <p className="section__eyebrow" style={{ marginTop: '1.25rem' }}>How flights fit the platform</p>
             <h2 className="section__title">Air travel that links every path</h2>
             <p>
               Flights are Open Entry: search indicative routes, then request a quote so advisors can confirm live fares,

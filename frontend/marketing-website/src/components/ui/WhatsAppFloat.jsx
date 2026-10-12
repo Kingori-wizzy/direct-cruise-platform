@@ -1,17 +1,26 @@
+import { useLocation } from 'react-router-dom';
 import { brand } from '../../brand/brand';
+import { intentFromPath, whatsappHref } from '../../utils/whatsapp';
+import { trackEvent, AnalyticsEvents } from '../../utils/analytics';
 import './WhatsAppFloat.css';
 
 /**
- * Persistent WhatsApp chat entry — opens WhatsApp with a prefilled enquiry.
+ * Persistent WhatsApp chat entry — path-aware prefilled message.
+ * Click is tracked as whatsapp_click, not as a qualified lead.
  */
 export default function WhatsAppFloat() {
+  const { pathname } = useLocation();
+  const intent = intentFromPath(pathname);
+  const href = whatsappHref(intent);
+
   return (
     <a
       className="nq-wa-float"
-      href={brand.whatsappHref}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={`Chat with ${brand.name} on WhatsApp at ${brand.whatsapp}`}
+      onClick={() => trackEvent(AnalyticsEvents.WHATSAPP_CLICK, { intent, path: pathname })}
     >
       <span className="nq-wa-float__icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">

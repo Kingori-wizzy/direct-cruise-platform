@@ -1,0 +1,691 @@
+\n===== PAGE 1 =====\nYourHomeCare | Joseph Research | Dignity • Compassion • Home 
+Research date: 16 September 2026 Page 1 of 19 
+YourHomeCare 
+Social Media Growth & Conversion Research 
+Joseph 
+Research conducted: 16 September 2026 
+Dignity • Compassion • Home 
+ 
+Evidence → Insight → Recommendation → Five Decisions 
+Kenya competitors + International benchmarks 
+Commercial outcomes over vanity metrics  \n===== PAGE 2 =====\nYourHomeCare | Joseph Research | Dignity • Compassion • Home 
+Research date: 16 September 2026 Page 2 of 19 
+Contents 
+• 1. Management Hypothesis Test 
+• PART I — Kenya landscape, competitors, search, WhatsApp, funnels 
+• PART II — International benchmarks 
+• PART III — Comparative analysis & white space 
+• PART IV — YHC channel strategy, journeys, KPIs, decisions 
+• Appendices — tables, sources  \n===== PAGE 3 =====\nYourHomeCare | Joseph Research | Dignity • Compassion • Home 
+Research date: 16 September 2026 Page 3 of 19 
+1. Management Hypothesis — Test Results 
+ 
+Channel 
+hypothesis 
+Result Evidence basis YHC implication 
+Facebook/Instagra
+m → families & 
+caregivers 
+PARTIALLY 
+SUPPORTE
+D 
+DataReportal: large Facebook ad reach in 
+Kenya (15.1M early 2025; ~17.0M late 2025). CA press citations place 
+Facebook & WhatsApp among most popular platforms. Competitor family 
+messaging is common on websites; live social posting samples often 
+blocked/unverified. 
+Use FB/IG for trust + 
+education; CTA must 
+route to 
+assessment/WhatsAp
+p, not vanity growth. 
+LinkedIn → 
+insurers, hospitals, 
+doctors, 
+employers, 
+partnerships 
+PARTIALLY 
+SUPPORTE
+D 
+ 
+Build LinkedIn for 
+professional credibility 
++ hospital referral 
+page traffic; do not 
+expect family volume. 
+TikTok/Reels → 
+awareness, 
+education, 
+storytelling 
+PARTIALLY 
+SUPPORTE
+D 
+Platform category logic + Kenya social growth narratives support reach potential. 
+Direct competitor TikTok conversion evidence for home care: INSUFFICIENT / 
+largely NOT FOUND in this pass. 
+Use for awareness 
+only; always attach 
+destination CTA; 
+clinical review 
+mandatory. 
+Google/Search → 
+high-intent seekers 
+SUPPORTE
+D 
+ 
+Prioritise service 
+SEO landing pages + 
+Google Business 
+Profile hygiene + 
+tracked CTAs. 
+WhatsApp → 
+conversion 
+SUPPORTE
+D 
+Multiple Kenya competitors publish 
+WhatsApp/call as primary next step 
+(Lanterna wa.me; Royal Hope WhatsApp 
+Ann; CareBridge Call or WhatsApp; FAHI Call/Text/WhatsApp; Homecare360 
+assistance number). 
+Treat WhatsApp as 
+conversion channel 
+with 
+click≠enquiry≠qualifie
+d lead tracking. 
+Website → 
+credibility + 
+assessment/referral 
+capture 
+SUPPORTE
+D 
+YHC already exposes Book Assessment + Refer a Patient. Many peers stop at 
+phone/WhatsApp without structured dual journeys. 
+Make website the 
+measurement 
+and qualification layer 
+feeding 
+CRM. 
+PART I — Kenya 
+4–5. Landscape & Competitor Audit 
+Kenyan competitors researched: 19. Pattern: phone/WhatsApp conversion, trust language, uneven structured 
+assessment/referral capture. 
+Company Website WhatsApp/Phone pattern Assessment/Referral Conf. 
+Lanterna Home 
+Health 
+Care 
+https://lanternahealthcare.co
+m/ 
+YES - wa.me/254142319793 on homepage (multiple CTAs; 
+claims respond within the hour) 
+Assess: YES - Request 
+assessment at /get-care 
+HIGH for w ebsite/Wh 
+atsApp/ass essment 
+Homecare360 / 
+Care360 
+https://homecare-360.com/ 
+ 
+Assess: Book a Care 
+Assessment CTA 
+present 
+(routes toward 
+contact/call) 
+HIGH 
+CareBridge Kenya https://www.carebridgekenya.
+com/ 
+YES - https://wa.me/254181531456 
+(site-wide). Live display +254 181 
+531456. Earlier 0716 snippets NOT 
+VERIFIED on live s… 
+Assess: YES - 
+Request a Care 
+Assessment -> contact 
+form 
+HIGH for site/IG 
+NurseNow https://nursenowservices.com
+/ 
+ 
+Assess: Care request / 
+booking assistant 
+pathway 
+HIGH for website 
+journey 
+Ella Homecare https://www.ellahomecare.co.
+ke/ 
+YES - site wa.me link observed (format 2540792299644 
+appears malformed); display phone +254 (0) 
+792 299 644 
+Assess: Call to discuss 
+needs 
+HIGH 
+International: Comfort Keepers dedicated 
+professional referral page is strong B2B 
+evidence. Kenya: few competitors show 
+mature LinkedIn referral programmes; 
+Lanterna LinkedIn page exists in public 
+indexes but site footer social links were 
+placeholders (#) on observation date. 
+Observed search-tool results for home 
+nursing/care queries surface provider 
+websites (Lanterna, Homecare360, 
+CareBridge, NurseNow, Royal Hope, etc.). 
+Intent differs from passive social discovery. 
+YES - +254 794 602 273 on site; 
+related Care360 
+wa.me/254794602273; FB post also 
+listed Call/WhatsApp +254 708 288 
+360 ( 
+… 
+Contact via call/email; WhatsApp 
+deep-link NOT VERIFIED on 
+homepage fetch \n===== PAGE 4 =====\nYourHomeCare | Joseph Research | Dignity • Compassion • Home 
+Research date: 16 September 2026 Page 4 of 19 
+Nikko Homecare https://nikkohomecare.co.ke/ 
+ 
+Assess: Home care 
+consultation language 
+MEDIUM 
+(site live 
+Impala Homecare https://impalahomecare.co.k
+e/ (DNS unresolved 2026-
+09-16) 
+NOT VERIFIED Assess: Appointment 
+CTA in nav 
+LOW — DNS 
+failure (host unknown) 
+on 2026 
+Luora Medical 
+Home 
+Services 
+https://www.luora-
+medicalhomeserv 
+icesltd.co.ke/  
+Assess: Care 
+discussion implied 
+HIGH for site+IG 
+Biba Homecare https://bibahomecare.co.ke/ NOT VERIFIED Assess: Call-led 
+packages discussion 
+(testimonial mentions 
+packages) 
+HIGH for website 
+Royal Hope Home 
+Based Care 
+https://royalhopecare.co.ke/ 
+ 
+Assess: Free 
+consultation → 
+schedule visit 
+HIGH for w ebsite/Wh 
+atsApp pathway 
+BenaCare Kenya https://benacare.or.ke/ NOT VERIFIED as wa.me; phone heavy Assess: YES - Book 
+Assessment 
+HIGH for w ebsite/serv 
+ices 
+Lifeguard Home 
+Nursing 
+https://lifeguardhomenursing.
+com/ 
+ 
+Assess: Urgent 
+care/equipment CTAs 
+LOW — 
+domain appeared 
+PARKED / 
+Slider.co 
+FAHI Home-Based 
+Care Agency 
+https://firstamericanhealthinsti
+tute.c om/fahi-home-based-
+care-agency/ 
+YES - Call/Text/WhatsApp numbers published Assess: YES - explicit 
+patient assessment; 
+Google Form intake; 
+care plan & quote 
+claimed 
+HIGH for website 
+conversion 
+Premac Care https://premaccare.com/ 
+ 
+Assess: Not a multi-
+step assessment 
+observed 
+HIGH 
+Asili Care https://asilicare.co.ke/ NOT VERIFIED Assess: Call-back lead 
+capture 
+HIGH for website 
+     
+Serenity Homecare 
+Limited 
+https://www.serenitycare.co.k
+e/ 
+NOT VERIFIED Assess: Not clearly 
+structured assessment 
+on fetch 
+HIGH for website exi 
+stence/ser vices 
+NK Homecare https://homecare.5thgeneratio
+nouts ourcing.com/ 
+ 
+Assess: Start journey 
+CTA 
+HIGH 
+Comfort Givers 
+Homecare 
+https://comforthomecare.co.k
+e/ 
+YES - https://wa.me/+254757676121 (pre-filled 
+assessment/inquiry/emerge ncy/equipment chats); phones 
+0757676121 / 0789863… 
+Assess: YES - free 
+home assessment via 
+WhatsApp chat widgets 
+HIGH for w ebsite/Wh 
+atsApp pathway 
+Geno Homecare & 
+Hospice Centre 
+https://genohomecare.co.ke/ NOT FOUND / NOT VERIFIED as wa.me Assess: Book Now / 
+Reach 
+Out language 
+MEDIUM 
+NOT FOUND / NOT VERIFIED as 
+wa.me; phone +254 726 440 428 
+displayed 
+NOT VERIFIED on fetch 
+YES - WhatsApp Ann 0746 111 400 
+prominently 
+NOT VERIFIED 
+YES - https://wa.me/254798514950 
+NOT VERIFIED \n===== PAGE 5 =====\nYourHomeCare | Joseph Research | Dignity • Compassion • Home 
+Research date: 16 September 2026 Page 5 of 19 
+YHC homepage — Book Assessment + WhatsApp float 
+ 
+Figure — YHC homepage — Book Assessment + WhatsApp float 
+Observed 16 September 2026. 
+Source: https://yourhomecare.co.ke/ 
+WHAT WE OBSERVED:  Primary CTA 'Book Assessment'; tagline Dignity • Compassion • Home; floating 
+chat/WhatsApp control visible. 
+WHY IT MATTERS:  YHC already positions assessment as the commercial event — stronger than many peers' 
+phone-only pages. 
+WHAT YHC CAN LEARN: Route all family social CTAs to this assessment journey with UTMs. 
+YHC contact — dual Assessment + Hospital Referral journeys 
+ 
+Figure — YHC contact — dual Assessment + Hospital Referral journeys 
+Observed 16 September 2026. 
+\n===== PAGE 6 =====\nYourHomeCare | Joseph Research | Dignity • Compassion • Home 
+Research date: 16 September 2026 Page 6 of 19 
+Source: https://yourhomecare.co.ke/contact 
+WHAT WE OBSERVED: Separate pathways for family assessment and professional/hospital referral on one contact 
+system. 
+WHY IT MATTERS: Dual journeys are a rare local structural advantage. 
+WHAT YHC CAN LEARN: Promote referral page on LinkedIn; assessment page on Facebook/Instagram/Search. 
+Lanterna homepage — WhatsApp-first conversion 
+ 
+Figure — Lanterna homepage — WhatsApp-first conversion 
+Observed 16 September 2026. 
+Source: https://lanternahealthcare.com/ 
+WHAT WE OBSERVED:  Trust strip (NCK, government registered, 10+ years, 500+ patients). Floating phone + 
+WhatsApp. Multiple Get care / WhatsApp CTAs. Public wa.me link observed. 
+WHY IT MATTERS: Shows Kenya conversion gravity toward WhatsApp conversation. 
+WHAT YHC CAN LEARN:  Match response -speed promise operationally; keep assessment form as structured 
+alternative for attribution. 
+\n===== PAGE 7 =====\nYourHomeCare | Joseph Research | Dignity • Compassion • Home 
+Research date: 16 September 2026 Page 7 of 19 
+Homecare360 — affordability + service SEO copy 
+ 
+Figure — Homecare360 — affordability + service SEO copy 
+Observed 16 September 2026. 
+Source: https://homecare-360.com/ 
+WHAT WE OBSERVED:  Emphasises certified caregivers, nursing, elderly care, physiotherapy, labs at home; 
+published indicative pricing on site. 
+WHY IT MATTERS: Price transparency can attract high-intent searchers. 
+WHAT YHC CAN LEARN:  YHC need not race to lowest price; counter with assessment -led clinical clarity and 
+outcomes trust. 
+Homecare360 contact — phone/email assistance 
+ 
+Figure — Homecare360 contact — phone/email assistance 
+Observed 16 September 2026. 
+\n===== PAGE 8 =====\nYourHomeCare | Joseph Research | Dignity • Compassion • Home 
+Research date: 16 September 2026 Page 8 of 19 
+Source: https://homecare-360.com/contact-us 
+WHAT WE OBSERVED: 24/7 client assistance number and email; limited structured assessment form on observed 
+contact page. 
+WHY IT MATTERS: Many Kenya funnels end at a phone number. 
+WHAT YHC CAN LEARN: YHC should keep human phone/WA AND form events for measurement. 
+CareBridge — explicit family pathway steps 
+ 
+Figure — CareBridge — explicit family pathway steps 
+Observed 16 September 2026. 
+Source: https://www.carebridgekenya.com/ 
+WHAT WE OBSERVED: Four-step path: tell us what you need → talk → care plan → review. Call or WhatsApp 
+emphasised. 
+WHY IT MATTERS: Clear steps reduce anxiety for adult children. 
+WHAT YHC CAN LEARN: Mirror clarity in YHC posts: 'What happens after you request an assessment'. 
+\n===== PAGE 9 =====\nYourHomeCare | Joseph Research | Dignity • Compassion • Home 
+Research date: 16 September 2026 Page 9 of 19 
+NurseNow — structured digital care request journey 
+ 
+Figure — NurseNow — structured digital care request journey 
+Observed 16 September 2026. 
+Source: https://nursenowservices.com/ 
+WHAT WE OBSERVED: Request → match → follow visit → review summary. Institutional coordination language for 
+hospitals/insurers/employers. 
+WHY IT MATTERS: Shows a more productised digital pathway than brochure sites. 
+WHAT YHC CAN LEARN: YHC can compete by combining NurseNow -like structure with warmer family education 
+and existing referral form. 
+Royal Hope — WhatsApp-named conversion + short funnel 
+ 
+\n===== PAGE 10 =====\nYourHomeCare | Joseph Research | Dignity • Compassion • Home 
+Research date: 16 September 2026 Page 10 of 19 
+Figure — Royal Hope — WhatsApp-named conversion + short funnel 
+Observed 16 September 2026. 
+Source: https://royalhopecare.co.ke/ 
+WHAT WE OBSERVED: Phone header CTA; WhatsApp Ann named; same-day framing; How to Get Care steps 
+(Contact → Free consultation → Schedule → Care). Footer showed handle @royalhope.homecare (Instagram URL 
+not independently verified in this pass). 
+WHY IT MATTERS: Very clear short commercial path; WhatsApp personalisation. 
+WHAT YHC CAN LEARN:  YHC should keep named human response on WA while still pushing structured 
+assessment for attribution. 
+Biba & BenaCare — service breadth / complex-care positioning 
+ 
+Figure — Biba & BenaCare — service breadth / complex-care positioning 
+Observed 16 September 2026. 
+Source: https://bibahomecare.co.ke/ 
+WHAT WE OBSERVED: Biba emphasises elder/PWD packages and testimonials. BenaCare emphasises hospital-
+level care at home, assessment language, dialysis innovation. 
+WHY IT MATTERS: Category is not uniform — some peers compete on hospitality packages, others on complex 
+clinical home care. 
+WHAT YHC CAN LEARN: YHC should stay clinically led while remaining warm — do not blur into generic caregiver 
+marketplace messaging. 
+\n===== PAGE 11 =====\nYourHomeCare | Joseph Research | Dignity • Compassion • Home 
+Research date: 16 September 2026 Page 11 of 19 
+FAHI / Lifeguard / Premac — alternate Kenya conversion styles 
+ 
+Figure — FAHI / Lifeguard / Premac — alternate Kenya conversion styles 
+Observed 16 September 2026. 
+Source: https://firstamericanhealthinstitute.com/fahi-home-based-care-agency/ 
+WHAT WE OBSERVED: FAHI: WhatsApp + Google Form intake + published starting rate/licence claims. 
+Lifeguard: urgency + equipment + 24/7 phone. Premac: maternal/newborn niche plus broader home care. 
+WHY IT MATTERS: Shows multiple viable conversion patterns in one market. 
+WHAT YHC CAN LEARN: YHC's dual journeys should remain the spine; niche SEO pages can still capture specific 
+intents. 
+7. Kenya Search Landscape 
+Verified Kenya social metrics (dated) 
+Competitor Platform Observed indicator (16 Sep 2026) Conversion note 
+Premac Care Instagram 6,143 followers Largest verified IG; 
+WA + booking form 
+Homecare360 / 
+Care360 
+Facebook 
+ 
+Active FB; 
+call/WA/assessment 
+CTAs 
+Homecare360 Instagram 92 followers Smaller than FB 
+presence 
+CareBridge Instagram 
+ 
+WA + assessment 
+form path 
+Ella Homecare Facebook 1.1K followers; last clear post May 2021 Followers without 
+recent activity 
+Luora Instagram 
+ 
+Phone/IG-led; weak 
+forms 
+Lanterna Website/WA wa.me + /get-care assessment form Strong conversion 
+infra; FB/IG not 
+verified from footer 
+Comfort Givers WhatsApp Assessment chat widgets WA assessment entry 
+Commercial reading: Premac proves Instagram can scale audience in Kenya home -care niches; Homecare360 
+proves Facebook can stay active. Ella proves followers can persist after posting dies. YHC should copy conversion 
+discipline, not vanity targets. 
+5.6 
+K followers; active post ~3h prior 
+533 
+ followers 
+183 
+ followers \n===== PAGE 12 =====\nYourHomeCare | Joseph Research | Dignity • Compassion • Home 
+Research date: 16 September 2026 Page 12 of 19 
+8–10. WhatsApp, pathways, funnels 
+Lanterna: Website → WhatsApp (wa.me) / Assessment → UNKNOWN AFTER 
+Royal Hope: Website → WhatsApp/Call → Free consultation → Schedule → Care → UNKNOWN AFTER 
+CareBridge: Website → Form/Call/WhatsApp → Care plan → UNKNOWN AFTER 
+NurseNow: Website → Request/account → Match → Portal follow-up → UNKNOWN AFTER 
+FAHI: Page → WhatsApp / Google Form → UNKNOWN AFTER 
+PART II — International Benchmarks 
+Benchmark Website Practice to note 
+Home 
+Instead 
+https://www.homeinstead.com/ Mature assessment-style funnel + education hub 
+Visiting 
+Angels  
+Clear 3-step onboarding narrative 
+BAYADA 
+Home Health 
+Care 
+https://www.bayada.com/ Live chat + clinical breadth 
+Comfort 
+Keepers 
+ 
+Best-in-class public B2B referral pathway among benchmarks reviewed 
+Bluebird 
+Care 
+https://www.bluebirdcare.co.uk/ UK CQC system not Kenya-equivalent 
+Home Instead — guided intake funnel (INTERNATIONAL BENCHMARK) 
+ 
+Figure — Home Instead — guided intake funnel (INTERNATIONAL BENCHMARK) 
+Observed 16 September 2026. 
+Source: https://www.homeinstead.com/ 
+WHAT WE OBSERVED: Who is care for / what help / how soon / location style intake toward consultation; heavy 
+trust/review claims on site. 
+WHY IT MATTERS: Reduces friction from overwhelm to next step. 
+WHAT YHC CAN LEARN:  Adapt a lighter Kenya version: 3 questions then assessment/WhatsApp — without 
+copying creative. 
+https://www.visitingangels.com 
+/ 
+https://www.comfortkeepers.com 
+/ \n===== PAGE 13 =====\nYourHomeCare | Joseph Research | Dignity • Compassion • Home 
+Research date: 16 September 2026 Page 13 of 19 
+Comfort Keepers — professional referral page (INTERNATIONAL BENCHMARK) 
+ 
+Figure — Comfort Keepers — professional referral page (INTERNATIONAL BENCHMARK) 
+Observed 16 September 2026. 
+Source: https://www.comfortkeepers.com/referrals/ 
+WHAT WE OBSERVED: Dedicated healthcare professional referral pathway with provider-oriented messaging and 
+CTA/phone. 
+WHY IT MATTERS: Makes B2B referral a first-class digital product. 
+WHAT YHC CAN LEARN: YHC already has Refer a Patient — promote it like a product on LinkedIn and to discharge 
+teams. 
+Visiting Angels — location finder + phone-led conversion (INTERNATIONAL BENCHMARK) 
+ 
+Figure — Visiting Angels — location finder + phone-led conversion (INTERNATIONAL BENCHMARK) 
+Observed 16 September 2026. 
+\n===== PAGE 14 =====\nYourHomeCare | Joseph Research | Dignity • Compassion • Home 
+Research date: 16 September 2026 Page 14 of 19 
+Source: https://www.visitingangels.com/ 
+WHAT WE OBSERVED: Hero asks 'Where is Care Needed?' with Find Care CTA; persistent phone; social icons in 
+utility header; free consultation narrative deeper on page. 
+WHY IT MATTERS: Makes local matching the first conversion act. 
+WHAT YHC CAN LEARN: For Kenya, equivalent may be area/service selector then WhatsApp/assessment — not 
+ZIP logic. 
+BAYADA — clinical home health homepage (INTERNATIONAL BENCHMARK) 
+ 
+Figure — BAYADA — clinical home health homepage (INTERNATIONAL BENCHMARK) 
+Observed 16 September 2026. 
+Source: https://www.bayada.com/ 
+WHAT WE OBSERVED: Clinical home-health positioning with Find a Service / contact pathways on public site. 
+WHY IT MATTERS: Shows clinical brand architecture beyond companion-care marketing. 
+WHAT YHC CAN LEARN: Useful for YHC hospital/insurer credibility narrative — adapted locally. 
+\n===== PAGE 15 =====\nYourHomeCare | Joseph Research | Dignity • Compassion • Home 
+Research date: 16 September 2026 Page 15 of 19 
+Bluebird Care — local office enquire model (INTERNATIONAL BENCHMARK) 
+ 
+Figure — Bluebird Care — local office enquire model (INTERNATIONAL BENCHMARK) 
+Observed 16 September 2026. 
+Source: https://www.bluebirdcare.co.uk/ 
+WHAT WE OBSERVED: UK domiciliary brand emphasising find-local-office and enquire CTAs with condition/service 
+depth elsewhere on site. 
+WHY IT MATTERS: Local trust + enquire is the conversion unit. 
+WHAT YHC CAN LEARN: Kenya analogue: neighbourhood/service clarity + WhatsApp/assessment, not franchise 
+ZIP alone. 
+Kenya Facebook evidence — Care360 active reach vs Lanterna public header 
+ 
+Figure — Kenya Facebook evidence — Care360 active reach vs Lanterna public header 
+Observed 16 September 2026. 
+\n===== PAGE 16 =====\nYourHomeCare | Joseph Research | Dignity • Compassion • Home 
+Research date: 16 September 2026 Page 16 of 19 
+Source: https://www.facebook.com/care360ke 
+WHAT WE OBSERVED: Care 360 by Ufa page showed 5.6K followers (partial capture). Lanterna public header 
+showed ~1K followers; soft login prompts limited deeper post sampling. 
+WHY IT MATTERS: Confirms Facebook is used by Kenya home-care brands at meaningful follower scale. 
+WHAT YHC CAN LEARN: YHC should treat FB as family trust channel with tracked CTAs — not follower chasing. 
+Instagram captures for Lanterna and ComfortCare360+ were loginwalled (SCREENSHOT LIMITED). Lifeguard 
+homepage capture showed a parked domain  — demoted in confidence. Impala DNS failed — no screenshot. 
+Additional social URLs for Royal Hope, Biba and BenaCare were harvested from official site footers (follower counts 
+NOT VERIFIED). 
+Content → conversion examples (selected) 
+Content idea Audience Channel CTA → Destination 
+5 signs a parent may need home 
+support 
+Adult children FB/IG Request assessment → Assessment page 
+What happens in a YHC 
+assessment?  
+FB/Web Book assessment → Assessment 
+Hospital-to-home discharge 
+checklist 
+Families/diaspora Search/FB WhatsApp + assessment 
+How to refer a patient to YHC 
+ 
+LinkedIn Refer a patient → Referral form 
+Diaspora guide: arranging care 
+in Nairobi 
+Diaspora Search/FB Tracked WhatsApp 
+Myth: home care is only end-of-
+life 
+Broad Reels/TikTok Learn / Book assessment 
+Full set of 12 examples is in the Markdown report.  
+Families 
+Discharge teams \n===== PAGE 17 =====\nYourHomeCare | Joseph Research | Dignity • Compassion • Home 
+Research date: 16 September 2026 Page 17 of 19 
+PART III — Analysis 
+Kenya vs International comparison 
+Dimension Kenya International YHC opportunity 
+Assessment Often phone/WA first Guided consult funnels Productise assessment 
+B2B referral Rare dedicated pages 
+ 
+Amplify hospital referral 
+WhatsApp Common conversion rail Phone/chat dominant US/UK Keep WA + track properly 
+Education Thin blogs common 
+ 
+Weekly education→CTA 
+SEO depth Uneven Condition/service pages Service landing pages 
+Measurement Not public Mature lead systems Win by measuring 
+White space 
+Validated gaps:  
+(1) dual assessment/referral journeys under-used locally;  
+(2) weak public B2B referral education;  
+(3) incomplete social linking on some competitor sites;  
+(4) diaspora journeys rarely explicit;  
+(5) measurement discipline rarely visible.  
+Comfort Keepers-style portals 
+Resource hubs \n===== PAGE 18 =====\nYourHomeCare | Joseph Research | Dignity • Compassion • Home 
+Research date: 16 September 2026 Page 18 of 19 
+PART IV — YHC Strategy 
+Channel operating model 
+Platform Audience Purpose Primary CTA Primary KPI Min cadence 
+Facebook Families Trust+edu Assessment/WA Assessments+WA 3/week 
+Instagram Families Visual trust 
+ 
+Profile→Site CTR 3/week 
+LinkedIn Hospitals/Insurers B2B referral Refer patient Referral submits 1/week 
+TikTok/Reels Broad Awareness 
+ 
+Reach→visits 2/week 
+Google/Search High intent Capture demand Call/Assessment Organic enquiries Ongoing SEO 
+WhatsApp Warm leads Conversion 
+ 
+Qualified WA leads Always-on 
+Website All Capture+trust Assess/Refer Form completes Always-on 
+Ideal commercial funnel 
+CONTENT → CLICK/PROFILE → WEBSITE or WHATSAPP → ENQUIRY → ASSESSMENT → QUOTE → 
+CLIENT 
+Family, Hospital, Diaspora and Partnership variants differ in entry channel and form type, but share CRM qualification 
+and revenue attribution. 
+KPI dashboard  
+Awareness: Reach, Engagement → Interest: Profile visits, Website visits → Intent: WA enquiries, Calls, Forms, 
+Assessment requests, Hospital referrals → Qualification: Qualified leads → Sales: Quotes, Clients → Commercial: 
+Digital-attributed revenue. All conversion rates: BASELINE TO BE ESTABLISHED. 
+Five most important decisions 
+1. Prioritise Facebook + Google/Search + Website/WhatsApp as the commercial core; treat TikTok/Reels 
+assecondary awareness, not the primary acquisition engine. 
+2. Make every decision -stage social post route to a tracked destination: YHC Assessment page (families) 
+orHospital Referral page (professionals) — not a dead-end profile. 
+3. Operate WhatsApp as a measured conversion channel: distinguish button clicks, real conversations, 
+qualifiedleads, and clients; never report clicks as enquiries. 
+4. Build a lightweight LinkedIn B2B programme aimed at discharge teams, doctors, insurers and 
+employers,mirroring international professional-referral clarity while using YHC's existing referral form. 
+5. Install a 30 -day measurement stack (UTMs + GA4 events + lead -source fields) before scaling content 
+volume —commercial KPIs over vanity metrics. 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+Bio 
+→ 
+Assessment 
+Link to site 
+Start chat \n===== PAGE 19 =====\nYourHomeCare | Joseph Research | Dignity • Compassion • Home 
+Research date: 16 September 2026 Page 19 of 19 
+Appendix A — Competitor master extract 
+Full dataset: data/competitor-audit.csv (clickable paths in working folder). 
+Appendix B — Source register 
+Full dataset: data/source-register.csv. Major claims are traceable to Source IDs S001+. 
+ID Organisation URL 
+S001 YourHomeCare https://yourhomecare.co.ke/ 
+S002 YourHomeCare 
+ 
+S003 Lanterna Home Health Care https://lanternahealthcare.com/ 
+S004 Lanterna Home Health Care 
+ 
+S005 Lanterna Home Health Care https://wa.me/254142319793 
+S006 Lanterna Home Health Care 
+ 
+S007 Homecare360 https://homecare-360.com/ 
+S008 Homecare360 
+ 
+S009 Care360 (associated) https://care360.solutions/home 
+S010 CareBridge Kenya 
+ 
+S011 CareBridge Kenya https://carebridgekenya.com/contact 
+S012 NurseNow 
+ 
+S013 Ella Homecare https://www.ellahomecare.co.ke/ 
+S014 Nikko Homecare 
+ 
+S015 Impala Homecare https://impalahomecare.co.ke/ 
+S016 Luora Medical Home Services 
+ 
+S017 Biba Homecare https://bibahomecare.co.ke/ 
+S018 Royal Hope Home Based Care https://royalhopecare.co.ke/ 
+ 
+https://yourhomecare.co.ke/contac 
+t 
+https://lanternahealthcare.com/abou 
+t 
+https://linkedin.com/company/lanterna-home-health-car 
+e 
+https://homecare-360.com/contact-u 
+s 
+https://www.carebridgekenya.com 
+/ 
+https://nursenowservices.com 
+/ 
+https://nikkohomecare.co.ke 
+/ 
+https://www.luora-medicalhomeservicesltd.co.ke 
+/ 
