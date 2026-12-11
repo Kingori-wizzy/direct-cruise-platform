@@ -1,0 +1,25 @@
+{
+  "name": "neptune-quest-dxp",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Neptune Quest Digital Experience Platform workspaces",
+  "workspaces": [
+    "apps/api",
+    "apps/admin"
+  ],
+  "scripts": {
+    "dev:api": "npm run start:dev -w @neptune-quest/api",
+    "dev:admin": "npm run dev -w @neptune-quest/admin",
+    "build:api": "npm run build -w @neptune-quest/api",
+    "build:admin": "npm run build -w @neptune-quest/admin",
+    "test:api": "npm run test -w @neptune-quest/api",
+    "lint:api": "npm run lint -w @neptune-quest/api",
+    "db:up": "docker compose up -d postgres redis",
+    "db:down": "docker compose down",
+    "db:migrate": "npm run prisma:migrate -w @neptune-quest/api",
+    "db:seed": "npm run prisma:seed -w @neptune-quest/api"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

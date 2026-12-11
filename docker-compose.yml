@@ -1,0 +1,33 @@
+# Neptune Quest DXP — local development only
+# Does NOT connect to production Supabase.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: nq-dxp-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: neptune
+      POSTGRES_PASSWORD: neptune_local_dev
+      POSTGRES_DB: neptune_dxp
+    ports:
+      - "5435:5432"
+    volumes:
+      - nq_dxp_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U neptune -d neptune_dxp"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: nq-dxp-redis
+    restart: unless-stopped
+    ports:
+      - "6380:6379"
+    volumes:
+      - nq_dxp_redis:/data
+
+volumes:
+  nq_dxp_pgdata:
+  nq_dxp_redis:

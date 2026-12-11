@@ -61,7 +61,12 @@ export default function QuoteForm({
 
   const onChange = (e) => {
     const { name, value } = e.target;
-    setForm((prev) => ({ ...prev, [name]: value }));
+    setForm((prev) => {
+      if (!prev.fullName && !prev.email && name === 'fullName') {
+        trackEvent(AnalyticsEvents.QUOTE_START, { productType, packageName });
+      }
+      return { ...prev, [name]: value };
+    });
   };
 
   const onSubmit = async (e) => {

@@ -17,10 +17,15 @@ export function trackEvent(eventName, params = {}) {
 }
 
 export const AnalyticsEvents = {
-  WHATSAPP_CLICK: 'whatsapp_click',
+  WHATSAPP_CLICK: 'click_whatsapp',
   PHONE_CLICK: 'phone_click',
-  QUOTE_START: 'quote_form_start',
-  QUOTE_SUBMIT: 'quote_form_submit',
+  QUOTE_START: 'start_quote',
+  QUOTE_SUBMIT: 'submit_quote',
   SEARCH_SUBMIT: 'search_submit',
-  SERVICE_VIEW: 'service_page_view',
+  SERVICE_VIEW: 'view_service',
+  SAFARI_VIEW: 'view_safari_package',
+  CONTACT_SUBMIT: 'submit_contact',
+  QUALIFIED_LEAD: 'qualified_lead',
+  QUOTE_SENT: 'quote_sent',
+  BOOKING_CONFIRMED: 'booking_confirmed',
 };

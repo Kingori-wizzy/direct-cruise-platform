@@ -1,0 +1,1096 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Platform identity ───────────────────────────────────────────
+
+model DxpUser {
+  id           String    @id @default(uuid()) @db.Uuid
+  email        String    @unique @db.VarChar(255)
+  passwordHash String    @map("password_hash") @db.VarChar(255)
+  fullName     String    @map("full_name") @db.VarChar(255)
+  isActive     Boolean   @default(true) @map("is_active")
+  mfaEnabled   Boolean   @default(false) @map("mfa_enabled")
+  lastLoginAt  DateTime? @map("last_login_at") @db.Timestamptz(3)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  roles            DxpUserRole[]
+  refreshTokens    DxpRefreshToken[]
+  mfaSecret        DxpMfaSecret?
+  auditLogs        DxpAuditLog[]      @relation("AuditActor")
+  assignedLeads    CrmLead[]          @relation("LeadOwner")
+  assignedTasks    CrmTask[]          @relation("TaskAssignee")
+  ownedQuotations  SalesQuotation[]   @relation("QuoteOwner")
+  ownedBookings    SalesBooking[]     @relation("BookingOwner")
+
+  @@map("dxp_users")
+}
+
+model DxpRole {
+  id          String   @id @default(uuid()) @db.Uuid
+  key         String   @unique @db.VarChar(100)
+  name        String   @db.VarChar(150)
+  description String?  @db.Text
+  isSystem    Boolean  @default(false) @map("is_system")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  users       DxpUserRole[]
+  permissions DxpRolePermission[]
+
+  @@map("dxp_roles")
+}
+
+model DxpPermission {
+  id          String   @id @default(uuid()) @db.Uuid
+  key         String   @unique @db.VarChar(150)
+  description String?  @db.Text
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  roles DxpRolePermission[]
+
+  @@map("dxp_permissions")
+}
+
+model DxpUserRole {
+  userId     String   @map("user_id") @db.Uuid
+  roleId     String   @map("role_id") @db.Uuid
+  assignedAt DateTime @default(now()) @map("assigned_at") @db.Timestamptz(3)
+
+  user DxpUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role DxpRole @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@id([userId, roleId])
+  @@map("dxp_user_roles")
+}
+
+model DxpRolePermission {
+  roleId       String @map("role_id") @db.Uuid
+  permissionId String @map("permission_id") @db.Uuid
+
+  role       DxpRole       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission DxpPermission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@map("dxp_role_permissions")
+}
+
+model DxpRefreshToken {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @map("token_hash") @db.VarChar(128)
+  familyId  String    @map("family_id") @db.Uuid
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
+  revokedAt DateTime? @map("revoked_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  userAgent String?   @map("user_agent") @db.VarChar(500)
+  ipAddress String?   @map("ip_address") @db.VarChar(64)
+
+  user DxpUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([tokenHash])
+  @@index([familyId])
+  @@map("dxp_refresh_tokens")
+}
+
+model DxpMfaSecret {
+  userId    String   @id @map("user_id") @db.Uuid
+  secretEnc String   @map("secret_enc") @db.VarChar(255)
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  user DxpUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("dxp_mfa_secrets")
+}
+
+model DxpAuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String?  @map("actor_id") @db.Uuid
+  action     String   @db.VarChar(100)
+  entityType String   @map("entity_type") @db.VarChar(100)
+  entityId   String?  @map("entity_id") @db.VarChar(100)
+  metadata   Json?
+  ipAddress  String?  @map("ip_address") @db.VarChar(64)
+  userAgent  String?  @map("user_agent") @db.VarChar(500)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  actor DxpUser? @relation("AuditActor", fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, entityId])
+  @@index([actorId, createdAt])
+  @@index([createdAt])
+  @@map("dxp_audit_logs")
+}
+
+model DxpSystemSetting {
+  key         String   @id @db.VarChar(150)
+  valueJson   Json     @map("value_json")
+  status      String   @default("default") @db.VarChar(32)
+  description String?  @db.Text
+  updatedById String?  @map("updated_by_id") @db.Uuid
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("dxp_system_settings")
+}
+
+// ─── CRM ─────────────────────────────────────────────────────────
+
+model CrmContact {
+  id               String    @id @default(uuid()) @db.Uuid
+  firstName        String    @map("first_name") @db.VarChar(120)
+  lastName         String    @map("last_name") @db.VarChar(120)
+  email            String?   @db.VarChar(255)
+  phone            String?   @db.VarChar(64)
+  whatsapp         String?   @db.VarChar(64)
+  country          String?   @db.VarChar(100)
+  preferredChannel String?   @map("preferred_channel") @db.VarChar(40)
+  customerType     String?   @map("customer_type") @db.VarChar(60)
+  status           String    @default("active") @db.VarChar(40)
+  source           String?   @db.VarChar(100)
+  notes            String?   @db.Text
+  consentMarketing Boolean   @default(false) @map("consent_marketing")
+  archivedAt       DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  orgRoles      CrmContactOrg[]
+  leads         CrmLead[]
+  enquiries     CrmEnquiry[]
+  opportunities CrmOpportunity[]
+  tasks         CrmTask[]
+  activities    CrmActivity[]
+  tickets       SupportTicket[]
+  quotations    SalesQuotation[]
+  bookings      SalesBooking[]
+  invoices      FinInvoice[]
+  studentProfile StudentProfile?
+  candidate     WfCandidate?
+
+  @@index([email])
+  @@index([phone])
+  @@index([status])
+  @@map("crm_contacts")
+}
+
+model CrmOrganization {
+  id          String    @id @default(uuid()) @db.Uuid
+  legalName   String    @map("legal_name") @db.VarChar(255)
+  tradingName String?   @map("trading_name") @db.VarChar(255)
+  orgType     String    @map("org_type") @db.VarChar(60)
+  country     String?   @db.VarChar(100)
+  website     String?   @db.VarChar(255)
+  address     String?   @db.Text
+  status      String    @default("active") @db.VarChar(40)
+  notes       String?   @db.Text
+  archivedAt  DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  contacts        CrmContactOrg[]
+  leads           CrmLead[]
+  employerProfile WfEmployerProfile?
+  supplier        SupSupplier?
+
+  @@index([orgType])
+  @@map("crm_organizations")
+}
+
+model CrmContactOrg {
+  id             String @id @default(uuid()) @db.Uuid
+  contactId      String @map("contact_id") @db.Uuid
+  organizationId String @map("organization_id") @db.Uuid
+  role           String @db.VarChar(80)
+
+  contact      CrmContact      @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  organization CrmOrganization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([contactId, organizationId, role])
+  @@map("crm_contact_orgs")
+}
+
+model CrmLead {
+  id             String    @id @default(uuid()) @db.Uuid
+  contactId      String?   @map("contact_id") @db.Uuid
+  organizationId String?   @map("organization_id") @db.Uuid
+  fullName       String    @map("full_name") @db.VarChar(255)
+  email          String?   @db.VarChar(255)
+  phone          String?   @db.VarChar(64)
+  serviceInterest String?  @map("service_interest") @db.VarChar(100)
+  source         String?   @db.VarChar(100)
+  campaign       String?   @db.VarChar(150)
+  country        String?   @db.VarChar(100)
+  requirements   String?   @db.Text
+  budgetRange    String?   @map("budget_range") @db.VarChar(100)
+  priority       String    @default("normal") @db.VarChar(40)
+  status         String    @default("new") @db.VarChar(40)
+  ownerId        String?   @map("owner_id") @db.Uuid
+  nextFollowUpAt DateTime? @map("next_follow_up_at") @db.Timestamptz(3)
+  utmJson        Json?     @map("utm_json")
+  lostReason     String?   @map("lost_reason") @db.VarChar(255)
+  archivedAt     DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  contact      CrmContact?      @relation(fields: [contactId], references: [id])
+  organization CrmOrganization? @relation(fields: [organizationId], references: [id])
+  owner        DxpUser?         @relation("LeadOwner", fields: [ownerId], references: [id])
+  opportunities CrmOpportunity[]
+  enquiries    CrmEnquiry[]
+
+  @@index([status])
+  @@index([source])
+  @@index([createdAt])
+  @@map("crm_leads")
+}
+
+model CrmEnquiry {
+  id          String    @id @default(uuid()) @db.Uuid
+  leadId      String?   @map("lead_id") @db.Uuid
+  contactId   String?   @map("contact_id") @db.Uuid
+  serviceLine String    @map("service_line") @db.VarChar(80)
+  subject     String    @db.VarChar(255)
+  details     String?   @db.Text
+  status      String    @default("open") @db.VarChar(40)
+  channel     String?   @db.VarChar(60)
+  archivedAt  DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  lead    CrmLead?    @relation(fields: [leadId], references: [id])
+  contact CrmContact? @relation(fields: [contactId], references: [id])
+
+  @@index([serviceLine, status])
+  @@map("crm_enquiries")
+}
+
+model CrmOpportunity {
+  id          String    @id @default(uuid()) @db.Uuid
+  leadId      String?   @map("lead_id") @db.Uuid
+  contactId   String?   @map("contact_id") @db.Uuid
+  title       String    @db.VarChar(255)
+  serviceLine String    @map("service_line") @db.VarChar(80)
+  stage       String    @default("new") @db.VarChar(40)
+  amountEst   Decimal?  @map("amount_est") @db.Decimal(14, 2)
+  currency    String    @default("USD") @db.VarChar(3)
+  amountNature String   @default("estimated") @map("amount_nature") @db.VarChar(40)
+  lostReason  String?   @map("lost_reason") @db.VarChar(255)
+  archivedAt  DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  lead    CrmLead?    @relation(fields: [leadId], references: [id])
+  contact CrmContact? @relation(fields: [contactId], references: [id])
+  quotations SalesQuotation[]
+
+  @@index([stage])
+  @@map("crm_opportunities")
+}
+
+model CrmTask {
+  id          String    @id @default(uuid()) @db.Uuid
+  title       String    @db.VarChar(255)
+  description String?   @db.Text
+  status      String    @default("open") @db.VarChar(40)
+  priority    String    @default("normal") @db.VarChar(40)
+  dueAt       DateTime? @map("due_at") @db.Timestamptz(3)
+  contactId   String?   @map("contact_id") @db.Uuid
+  assigneeId  String?   @map("assignee_id") @db.Uuid
+  entityType  String?   @map("entity_type") @db.VarChar(80)
+  entityId    String?   @map("entity_id") @db.VarChar(100)
+  completedAt DateTime? @map("completed_at") @db.Timestamptz(3)
+  archivedAt  DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  contact  CrmContact? @relation(fields: [contactId], references: [id])
+  assignee DxpUser?    @relation("TaskAssignee", fields: [assigneeId], references: [id])
+
+  @@index([status, dueAt])
+  @@map("crm_tasks")
+}
+
+model CrmActivity {
+  id         String   @id @default(uuid()) @db.Uuid
+  contactId  String?  @map("contact_id") @db.Uuid
+  activityType String @map("activity_type") @db.VarChar(60)
+  subject    String   @db.VarChar(255)
+  body       String?  @db.Text
+  channel    String?  @db.VarChar(60)
+  isInternal Boolean  @default(true) @map("is_internal")
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  contact CrmContact? @relation(fields: [contactId], references: [id])
+
+  @@index([contactId, createdAt])
+  @@map("crm_activities")
+}
+
+// ─── CMS ─────────────────────────────────────────────────────────
+
+model CmsPage {
+  id           String    @id @default(uuid()) @db.Uuid
+  title        String    @db.VarChar(255)
+  slug         String    @unique @db.VarChar(255)
+  status       String    @default("draft") @db.VarChar(40)
+  pageType     String    @default("standard") @map("page_type") @db.VarChar(60)
+  seoTitle     String?   @map("seo_title") @db.VarChar(255)
+  seoDescription String? @map("seo_description") @db.Text
+  canonicalUrl String?   @map("canonical_url") @db.VarChar(500)
+  publishedAt  DateTime? @map("published_at") @db.Timestamptz(3)
+  scheduledAt  DateTime? @map("scheduled_at") @db.Timestamptz(3)
+  archivedAt   DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  sections CmsPageSection[]
+  versions CmsPageVersion[]
+
+  @@index([status])
+  @@map("cms_pages")
+}
+
+model CmsPageSection {
+  id        String   @id @default(uuid()) @db.Uuid
+  pageId    String   @map("page_id") @db.Uuid
+  type      String   @db.VarChar(60)
+  sortOrder Int      @default(0) @map("sort_order")
+  visible   Boolean  @default(true)
+  config    Json
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  page CmsPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@index([pageId, sortOrder])
+  @@map("cms_page_sections")
+}
+
+model CmsPageVersion {
+  id        String   @id @default(uuid()) @db.Uuid
+  pageId    String   @map("page_id") @db.Uuid
+  versionNo Int      @map("version_no")
+  snapshot  Json
+  note      String?  @db.VarChar(255)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  page CmsPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+
+  @@unique([pageId, versionNo])
+  @@map("cms_page_versions")
+}
+
+model CmsMediaAsset {
+  id          String    @id @default(uuid()) @db.Uuid
+  title       String    @db.VarChar(255)
+  fileName    String    @map("file_name") @db.VarChar(255)
+  mimeType    String    @map("mime_type") @db.VarChar(120)
+  storageKey  String    @map("storage_key") @db.VarChar(500)
+  altText     String?   @map("alt_text") @db.VarChar(255)
+  description String?   @db.Text
+  credit      String?   @db.VarChar(255)
+  folder      String?   @db.VarChar(120)
+  width       Int?
+  height      Int?
+  bytes       Int?
+  archivedAt  DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@index([folder])
+  @@map("cms_media_assets")
+}
+
+model CmsDestination {
+  id          String    @id @default(uuid()) @db.Uuid
+  name        String    @db.VarChar(255)
+  slug        String    @unique @db.VarChar(255)
+  country     String?   @db.VarChar(100)
+  region      String?   @db.VarChar(120)
+  summary     String?   @db.Text
+  description String?   @db.Text
+  highlights  Json?
+  status      String    @default("draft") @db.VarChar(40)
+  mainImageId String?   @map("main_image_id") @db.Uuid
+  seoTitle    String?   @map("seo_title") @db.VarChar(255)
+  seoDescription String? @map("seo_description") @db.Text
+  archivedAt  DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  packages CmsPackage[]
+
+  @@map("cms_destinations")
+}
+
+model CmsPackage {
+  id             String    @id @default(uuid()) @db.Uuid
+  name           String    @db.VarChar(255)
+  slug           String    @unique @db.VarChar(255)
+  packageType    String    @map("package_type") @db.VarChar(60)
+  destinationId  String?   @map("destination_id") @db.Uuid
+  summary        String?   @db.Text
+  description    String?   @db.Text
+  inclusions     Json?
+  exclusions     Json?
+  durationDays   Int?      @map("duration_days")
+  status         String    @default("draft") @db.VarChar(40)
+  priceFrom      Decimal?  @map("price_from") @db.Decimal(14, 2)
+  currency       String    @default("USD") @db.VarChar(3)
+  priceNature    String    @default("indicative") @map("price_nature") @db.VarChar(40)
+  archivedAt     DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  destination CmsDestination? @relation(fields: [destinationId], references: [id])
+
+  @@index([packageType, status])
+  @@map("cms_packages")
+}
+
+model CmsArticle {
+  id          String    @id @default(uuid()) @db.Uuid
+  title       String    @db.VarChar(255)
+  slug        String    @unique @db.VarChar(255)
+  excerpt     String?   @db.Text
+  body        String?   @db.Text
+  status      String    @default("draft") @db.VarChar(40)
+  category    String?   @db.VarChar(120)
+  tags        Json?
+  authorName  String?   @map("author_name") @db.VarChar(150)
+  publishedAt DateTime? @map("published_at") @db.Timestamptz(3)
+  seoTitle    String?   @map("seo_title") @db.VarChar(255)
+  seoDescription String? @map("seo_description") @db.Text
+  archivedAt  DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("cms_articles")
+}
+
+model CmsFaq {
+  id         String    @id @default(uuid()) @db.Uuid
+  question   String    @db.VarChar(500)
+  answer     String    @db.Text
+  category   String?   @db.VarChar(120)
+  sortOrder  Int       @default(0) @map("sort_order")
+  status     String    @default("draft") @db.VarChar(40)
+  archivedAt DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("cms_faqs")
+}
+
+model CmsTestimonial {
+  id         String    @id @default(uuid()) @db.Uuid
+  authorName String    @map("author_name") @db.VarChar(150)
+  quote      String    @db.Text
+  rating     Int?
+  serviceLine String?  @map("service_line") @db.VarChar(80)
+  status     String    @default("draft") @db.VarChar(40)
+  verified   Boolean   @default(false)
+  archivedAt DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("cms_testimonials")
+}
+
+model CmsMenu {
+  id        String   @id @default(uuid()) @db.Uuid
+  key       String   @unique @db.VarChar(80)
+  name      String   @db.VarChar(150)
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  items CmsMenuItem[]
+
+  @@map("cms_menus")
+}
+
+model CmsMenuItem {
+  id        String  @id @default(uuid()) @db.Uuid
+  menuId    String  @map("menu_id") @db.Uuid
+  label     String  @db.VarChar(150)
+  href      String  @db.VarChar(500)
+  sortOrder Int     @default(0) @map("sort_order")
+  visible   Boolean @default(true)
+  parentId  String? @map("parent_id") @db.Uuid
+
+  menu CmsMenu @relation(fields: [menuId], references: [id], onDelete: Cascade)
+
+  @@index([menuId, sortOrder])
+  @@map("cms_menu_items")
+}
+
+model CmsRedirect {
+  id         String   @id @default(uuid()) @db.Uuid
+  fromPath   String   @unique @map("from_path") @db.VarChar(500)
+  toPath     String   @map("to_path") @db.VarChar(500)
+  statusCode Int      @default(301) @map("status_code")
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@map("cms_redirects")
+}
+
+// ─── Sales / ERP core ────────────────────────────────────────────
+
+model SalesQuotation {
+  id             String    @id @default(uuid()) @db.Uuid
+  reference      String    @unique @db.VarChar(40)
+  contactId      String?   @map("contact_id") @db.Uuid
+  opportunityId  String?   @map("opportunity_id") @db.Uuid
+  serviceLine    String    @map("service_line") @db.VarChar(80)
+  status         String    @default("draft") @db.VarChar(40)
+  currency       String    @default("USD") @db.VarChar(3)
+  subtotal       Decimal   @default(0) @db.Decimal(14, 2)
+  total          Decimal   @default(0) @db.Decimal(14, 2)
+  validUntil     DateTime? @map("valid_until") @db.Date
+  termsText      String?   @map("terms_text") @db.Text
+  customerNotes  String?   @map("customer_notes") @db.Text
+  internalNotes  String?   @map("internal_notes") @db.Text
+  ownerId        String?   @map("owner_id") @db.Uuid
+  acceptedAt     DateTime? @map("accepted_at") @db.Timestamptz(3)
+  rejectedAt     DateTime? @map("rejected_at") @db.Timestamptz(3)
+  archivedAt     DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  contact     CrmContact?      @relation(fields: [contactId], references: [id])
+  opportunity CrmOpportunity?  @relation(fields: [opportunityId], references: [id])
+  owner       DxpUser?         @relation("QuoteOwner", fields: [ownerId], references: [id])
+  items       SalesQuotationItem[]
+  bookings    SalesBooking[]
+
+  @@index([status])
+  @@map("sales_quotations")
+}
+
+model SalesQuotationItem {
+  id                 String   @id @default(uuid()) @db.Uuid
+  quotationId        String   @map("quotation_id") @db.Uuid
+  description        String   @db.VarChar(500)
+  quantity           Decimal  @default(1) @db.Decimal(12, 2)
+  unitAmount         Decimal  @map("unit_amount") @db.Decimal(14, 2)
+  lineTotal          Decimal  @map("line_total") @db.Decimal(14, 2)
+  supplierCostAmount Decimal? @map("supplier_cost_amount") @db.Decimal(14, 2)
+  sortOrder          Int      @default(0) @map("sort_order")
+
+  quotation SalesQuotation @relation(fields: [quotationId], references: [id], onDelete: Cascade)
+
+  @@map("sales_quotation_items")
+}
+
+model SalesBooking {
+  id            String    @id @default(uuid()) @db.Uuid
+  reference     String    @unique @db.VarChar(40)
+  contactId     String?   @map("contact_id") @db.Uuid
+  quotationId   String?   @map("quotation_id") @db.Uuid
+  serviceLine   String    @map("service_line") @db.VarChar(80)
+  status        String    @default("pending_confirmation") @db.VarChar(40)
+  paymentStatus String    @default("unpaid") @map("payment_status") @db.VarChar(40)
+  travelStart   DateTime? @map("travel_start") @db.Date
+  travelEnd     DateTime? @map("travel_end") @db.Date
+  ownerId       String?   @map("owner_id") @db.Uuid
+  notes         String?   @db.Text
+  archivedAt    DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  contact     CrmContact?     @relation(fields: [contactId], references: [id])
+  quotation   SalesQuotation? @relation(fields: [quotationId], references: [id])
+  owner       DxpUser?        @relation("BookingOwner", fields: [ownerId], references: [id])
+  reservations SalesReservation[]
+  invoices    FinInvoice[]
+  travelRequest TravelRequest?
+  itineraries TravelItinerary[]
+
+  @@index([status])
+  @@index([serviceLine])
+  @@map("sales_bookings")
+}
+
+model SalesReservation {
+  id               String    @id @default(uuid()) @db.Uuid
+  bookingId        String    @map("booking_id") @db.Uuid
+  supplierId       String?   @map("supplier_id") @db.Uuid
+  reservationType  String    @map("reservation_type") @db.VarChar(60)
+  supplierRef      String?   @map("supplier_ref") @db.VarChar(120)
+  status           String    @default("requested") @db.VarChar(40)
+  confirmationDoc  String?   @map("confirmation_doc") @db.VarChar(500)
+  notes            String?   @db.Text
+  archivedAt       DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  booking  SalesBooking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  supplier SupSupplier? @relation(fields: [supplierId], references: [id])
+
+  @@index([status])
+  @@map("sales_reservations")
+}
+
+// ─── Travel ops ──────────────────────────────────────────────────
+
+model TravelRequest {
+  id            String    @id @default(uuid()) @db.Uuid
+  bookingId     String?   @unique @map("booking_id") @db.Uuid
+  contactId     String?   @map("contact_id") @db.Uuid
+  serviceType   String    @map("service_type") @db.VarChar(80)
+  origin        String?   @db.VarChar(150)
+  destination   String?   @db.VarChar(150)
+  travelStart   DateTime? @map("travel_start") @db.Date
+  travelEnd     DateTime? @map("travel_end") @db.Date
+  passengerCount Int?     @map("passenger_count")
+  preferences   String?   @db.Text
+  budgetNotes   String?   @map("budget_notes") @db.Text
+  status        String    @default("new") @db.VarChar(40)
+  archivedAt    DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  booking SalesBooking? @relation(fields: [bookingId], references: [id])
+
+  @@map("travel_requests")
+}
+
+model TravelItinerary {
+  id          String    @id @default(uuid()) @db.Uuid
+  bookingId   String?   @map("booking_id") @db.Uuid
+  title       String    @db.VarChar(255)
+  status      String    @default("draft") @db.VarChar(40)
+  customerVisible Boolean @default(false) @map("customer_visible")
+  archivedAt  DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  booking SalesBooking? @relation(fields: [bookingId], references: [id])
+  days    TravelItineraryDay[]
+
+  @@map("travel_itineraries")
+}
+
+model TravelItineraryDay {
+  id          String @id @default(uuid()) @db.Uuid
+  itineraryId String @map("itinerary_id") @db.Uuid
+  dayNumber   Int    @map("day_number")
+  title       String @db.VarChar(255)
+  summary     String? @db.Text
+  sortOrder   Int    @default(0) @map("sort_order")
+
+  itinerary TravelItinerary @relation(fields: [itineraryId], references: [id], onDelete: Cascade)
+  items     TravelItineraryItem[]
+
+  @@unique([itineraryId, dayNumber])
+  @@map("travel_itinerary_days")
+}
+
+model TravelItineraryItem {
+  id          String  @id @default(uuid()) @db.Uuid
+  dayId       String  @map("day_id") @db.Uuid
+  itemType    String  @map("item_type") @db.VarChar(60)
+  title       String  @db.VarChar(255)
+  description String? @db.Text
+  startTime   String? @map("start_time") @db.VarChar(20)
+  endTime     String? @map("end_time") @db.VarChar(20)
+  sortOrder   Int     @default(0) @map("sort_order")
+  internalNotes String? @map("internal_notes") @db.Text
+
+  day TravelItineraryDay @relation(fields: [dayId], references: [id], onDelete: Cascade)
+
+  @@map("travel_itinerary_items")
+}
+
+model TransferRequest {
+  id           String    @id @default(uuid()) @db.Uuid
+  contactId    String?   @map("contact_id") @db.Uuid
+  pickup       String    @db.VarChar(255)
+  dropoff      String    @db.VarChar(255)
+  pickupAt     DateTime? @map("pickup_at") @db.Timestamptz(3)
+  passengers   Int?      @default(1)
+  luggageNotes String?   @map("luggage_notes") @db.Text
+  vehicleType  String?   @map("vehicle_type") @db.VarChar(80)
+  driverName   String?   @map("driver_name") @db.VarChar(150)
+  driverPhone  String?   @map("driver_phone") @db.VarChar(64)
+  status       String    @default("requested") @db.VarChar(40)
+  archivedAt   DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt    DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("transfer_requests")
+}
+
+// ─── Student ─────────────────────────────────────────────────────
+
+model StudentProfile {
+  id                 String    @id @default(uuid()) @db.Uuid
+  contactId          String    @unique @map("contact_id") @db.Uuid
+  reference          String    @unique @db.VarChar(40)
+  institutionName    String?   @map("institution_name") @db.VarChar(255)
+  programName        String?   @map("program_name") @db.VarChar(255)
+  destinationCountry String?   @map("destination_country") @db.VarChar(100)
+  acceptanceVerified Boolean   @default(false) @map("acceptance_verified")
+  expectedArrival    DateTime? @map("expected_arrival") @db.Date
+  emergencyContact   String?   @map("emergency_contact") @db.VarChar(255)
+  status             String    @default("new") @db.VarChar(40)
+  archivedAt         DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  contact CrmContact    @relation(fields: [contactId], references: [id])
+  cases   StudentCase[]
+
+  @@map("student_profiles")
+}
+
+model StudentCase {
+  id               String    @id @default(uuid()) @db.Uuid
+  studentProfileId String    @map("student_profile_id") @db.Uuid
+  title            String    @db.VarChar(255)
+  status           String    @default("open") @db.VarChar(40)
+  checklistJson    Json?     @map("checklist_json")
+  notes            String?   @db.Text
+  archivedAt       DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  student StudentProfile @relation(fields: [studentProfileId], references: [id], onDelete: Cascade)
+
+  @@map("student_cases")
+}
+
+// ─── Workforce ───────────────────────────────────────────────────
+
+model WfEmployerProfile {
+  id             String    @id @default(uuid()) @db.Uuid
+  organizationId String    @unique @map("organization_id") @db.Uuid
+  industry       String?   @db.VarChar(120)
+  country        String?   @db.VarChar(100)
+  status         String    @default("prospect") @db.VarChar(40)
+  notes          String?   @db.Text
+  archivedAt     DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  organization CrmOrganization @relation(fields: [organizationId], references: [id])
+  jobOrders    WfJobOrder[]
+
+  @@map("wf_employer_profiles")
+}
+
+model WfJobOrder {
+  id                 String    @id @default(uuid()) @db.Uuid
+  employerProfileId  String    @map("employer_profile_id") @db.Uuid
+  title              String    @db.VarChar(255)
+  description        String?   @db.Text
+  location           String?   @db.VarChar(150)
+  status             String    @default("draft") @db.VarChar(40)
+  published          Boolean   @default(false)
+  authorizationNotes String?   @map("authorization_notes") @db.Text
+  archivedAt         DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  employer     WfEmployerProfile @relation(fields: [employerProfileId], references: [id], onDelete: Cascade)
+  applications WfApplication[]
+
+  @@map("wf_job_orders")
+}
+
+model WfCandidate {
+  id          String    @id @default(uuid()) @db.Uuid
+  contactId   String    @unique @map("contact_id") @db.Uuid
+  reference   String    @unique @db.VarChar(40)
+  nationality String?   @db.VarChar(100)
+  skillsJson  Json?     @map("skills_json")
+  status      String    @default("new") @db.VarChar(40)
+  notes       String?   @db.Text
+  archivedAt  DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  contact      CrmContact      @relation(fields: [contactId], references: [id])
+  applications WfApplication[]
+  placements   WfPlacement[]
+
+  @@map("wf_candidates")
+}
+
+model WfApplication {
+  id          String    @id @default(uuid()) @db.Uuid
+  jobOrderId  String    @map("job_order_id") @db.Uuid
+  candidateId String    @map("candidate_id") @db.Uuid
+  status      String    @default("application_received") @db.VarChar(60)
+  notes       String?   @db.Text
+  archivedAt  DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  jobOrder  WfJobOrder  @relation(fields: [jobOrderId], references: [id], onDelete: Cascade)
+  candidate WfCandidate @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+  placement WfPlacement?
+
+  @@unique([jobOrderId, candidateId])
+  @@map("wf_applications")
+}
+
+model WfPlacement {
+  id            String    @id @default(uuid()) @db.Uuid
+  applicationId String    @unique @map("application_id") @db.Uuid
+  candidateId   String    @map("candidate_id") @db.Uuid
+  status        String    @default("selected") @db.VarChar(40)
+  startDate     DateTime? @map("start_date") @db.Date
+  notes         String?   @db.Text
+  archivedAt    DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  application WfApplication @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+  candidate   WfCandidate   @relation(fields: [candidateId], references: [id], onDelete: Cascade)
+
+  @@map("wf_placements")
+}
+
+// ─── Suppliers ───────────────────────────────────────────────────
+
+model SupSupplier {
+  id             String    @id @default(uuid()) @db.Uuid
+  organizationId String?   @unique @map("organization_id") @db.Uuid
+  name           String    @db.VarChar(255)
+  supplierType   String    @map("supplier_type") @db.VarChar(80)
+  status         String    @default("draft") @db.VarChar(40)
+  country        String?   @db.VarChar(100)
+  verifiedAt     DateTime? @map("verified_at") @db.Timestamptz(3)
+  verifiedBy     String?   @map("verified_by") @db.VarChar(150)
+  notes          String?   @db.Text
+  archivedAt     DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt      DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt      DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  organization CrmOrganization? @relation(fields: [organizationId], references: [id])
+  rates        SupSupplierRate[]
+  contracts    SupSupplierContract[]
+  reservations SalesReservation[]
+  bills        FinSupplierBill[]
+
+  @@index([supplierType, status])
+  @@map("sup_suppliers")
+}
+
+model SupSupplierRate {
+  id          String    @id @default(uuid()) @db.Uuid
+  supplierId  String    @map("supplier_id") @db.Uuid
+  serviceName String    @map("service_name") @db.VarChar(255)
+  currency    String    @default("USD") @db.VarChar(3)
+  amount      Decimal   @db.Decimal(14, 2)
+  effectiveFrom DateTime @map("effective_from") @db.Date
+  effectiveTo DateTime? @map("effective_to") @db.Date
+  source      String?   @db.VarChar(150)
+  verified    Boolean   @default(false)
+  notes       String?   @db.Text
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  supplier SupSupplier @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+
+  @@map("sup_supplier_rates")
+}
+
+model SupSupplierContract {
+  id         String    @id @default(uuid()) @db.Uuid
+  supplierId String    @map("supplier_id") @db.Uuid
+  title      String    @db.VarChar(255)
+  status     String    @default("draft") @db.VarChar(40)
+  startDate  DateTime? @map("start_date") @db.Date
+  endDate    DateTime? @map("end_date") @db.Date
+  notes      String?   @db.Text
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  supplier SupSupplier @relation(fields: [supplierId], references: [id], onDelete: Cascade)
+
+  @@map("sup_supplier_contracts")
+}
+
+// ─── Finance ─────────────────────────────────────────────────────
+
+model FinInvoice {
+  id          String    @id @default(uuid()) @db.Uuid
+  number      String    @unique @db.VarChar(40)
+  contactId   String?   @map("contact_id") @db.Uuid
+  bookingId   String?   @map("booking_id") @db.Uuid
+  currency    String    @default("USD") @db.VarChar(3)
+  subtotal    Decimal   @default(0) @db.Decimal(14, 2)
+  total       Decimal   @default(0) @db.Decimal(14, 2)
+  status      String    @default("draft") @db.VarChar(40)
+  issuedAt    DateTime? @map("issued_at") @db.Timestamptz(3)
+  dueAt       DateTime? @map("due_at") @db.Date
+  notes       String?   @db.Text
+  archivedAt  DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  contact  CrmContact?   @relation(fields: [contactId], references: [id])
+  booking  SalesBooking? @relation(fields: [bookingId], references: [id])
+  items    FinInvoiceItem[]
+  payments FinPayment[]
+
+  @@index([status])
+  @@map("fin_invoices")
+}
+
+model FinInvoiceItem {
+  id          String  @id @default(uuid()) @db.Uuid
+  invoiceId   String  @map("invoice_id") @db.Uuid
+  description String  @db.VarChar(500)
+  quantity    Decimal @default(1) @db.Decimal(12, 2)
+  unitAmount  Decimal @map("unit_amount") @db.Decimal(14, 2)
+  lineTotal   Decimal @map("line_total") @db.Decimal(14, 2)
+
+  invoice FinInvoice @relation(fields: [invoiceId], references: [id], onDelete: Cascade)
+
+  @@map("fin_invoice_items")
+}
+
+model FinPayment {
+  id          String   @id @default(uuid()) @db.Uuid
+  invoiceId   String?  @map("invoice_id") @db.Uuid
+  amount      Decimal  @db.Decimal(14, 2)
+  currency    String   @default("USD") @db.VarChar(3)
+  method      String?  @db.VarChar(60)
+  receivedAt  DateTime @map("received_at") @db.Timestamptz(3)
+  externalRef String?  @map("external_ref") @db.VarChar(120)
+  notes       String?  @db.Text
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  invoice FinInvoice? @relation(fields: [invoiceId], references: [id])
+  receipt FinReceipt?
+
+  @@map("fin_payments")
+}
+
+model FinReceipt {
+  id        String   @id @default(uuid()) @db.Uuid
+  paymentId String   @unique @map("payment_id") @db.Uuid
+  number    String   @unique @db.VarChar(40)
+  issuedAt  DateTime @default(now()) @map("issued_at") @db.Timestamptz(3)
+
+  payment FinPayment @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+
+  @@map("fin_receipts")
+}
+
+model FinSupplierBill {
+  id         String    @id @default(uuid()) @db.Uuid
+  supplierId String?   @map("supplier_id") @db.Uuid
+  number     String    @db.VarChar(80)
+  currency   String    @default("USD") @db.VarChar(3)
+  total      Decimal   @db.Decimal(14, 2)
+  status     String    @default("open") @db.VarChar(40)
+  dueAt      DateTime? @map("due_at") @db.Date
+  notes      String?   @db.Text
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  supplier SupSupplier? @relation(fields: [supplierId], references: [id])
+
+  @@map("fin_supplier_bills")
+}
+
+model FinExpense {
+  id         String   @id @default(uuid()) @db.Uuid
+  category   String   @db.VarChar(120)
+  description String  @db.VarChar(500)
+  amount     Decimal  @db.Decimal(14, 2)
+  currency   String   @default("USD") @db.VarChar(3)
+  incurredAt DateTime @map("incurred_at") @db.Date
+  status     String   @default("recorded") @db.VarChar(40)
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@map("fin_expenses")
+}
+
+// ─── Marketing / Support / Docs ──────────────────────────────────
+
+model MktCampaign {
+  id          String    @id @default(uuid()) @db.Uuid
+  name        String    @db.VarChar(255)
+  objective   String?   @db.VarChar(255)
+  platform    String?   @db.VarChar(80)
+  status      String    @default("draft") @db.VarChar(40)
+  startDate   DateTime? @map("start_date") @db.Date
+  endDate     DateTime? @map("end_date") @db.Date
+  budget      Decimal?  @db.Decimal(14, 2)
+  actualSpend Decimal?  @map("actual_spend") @db.Decimal(14, 2)
+  currency    String    @default("USD") @db.VarChar(3)
+  utmCampaign String?   @map("utm_campaign") @db.VarChar(150)
+  landingPage String?   @map("landing_page") @db.VarChar(500)
+  archivedAt  DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  content MktContentItem[]
+
+  @@map("mkt_campaigns")
+}
+
+model MktContentItem {
+  id         String    @id @default(uuid()) @db.Uuid
+  campaignId String?   @map("campaign_id") @db.Uuid
+  title      String    @db.VarChar(255)
+  channel    String?   @db.VarChar(80)
+  status     String    @default("idea") @db.VarChar(40)
+  body       String?   @db.Text
+  scheduledAt DateTime? @map("scheduled_at") @db.Timestamptz(3)
+  publishedAt DateTime? @map("published_at") @db.Timestamptz(3)
+  archivedAt DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  campaign MktCampaign? @relation(fields: [campaignId], references: [id])
+
+  @@map("mkt_content_items")
+}
+
+model SupportTicket {
+  id         String    @id @default(uuid()) @db.Uuid
+  contactId  String?   @map("contact_id") @db.Uuid
+  subject    String    @db.VarChar(255)
+  description String?  @db.Text
+  status     String    @default("new") @db.VarChar(40)
+  priority   String    @default("normal") @db.VarChar(40)
+  channel    String?   @db.VarChar(60)
+  archivedAt DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  contact CrmContact? @relation(fields: [contactId], references: [id])
+
+  @@index([status])
+  @@map("support_tickets")
+}
+
+model PlatformDocument {
+  id         String    @id @default(uuid()) @db.Uuid
+  title      String    @db.VarChar(255)
+  category   String    @db.VarChar(80)
+  entityType String    @map("entity_type") @db.VarChar(80)
+  entityId   String    @map("entity_id") @db.VarChar(100)
+  storageKey String    @map("storage_key") @db.VarChar(500)
+  mimeType   String?   @map("mime_type") @db.VarChar(120)
+  sensitivity String   @default("internal") @db.VarChar(40)
+  archivedAt DateTime? @map("archived_at") @db.Timestamptz(3)
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  @@index([entityType, entityId])
+  @@map("platform_documents")
+}

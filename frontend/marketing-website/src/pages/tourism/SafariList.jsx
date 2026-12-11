@@ -6,7 +6,12 @@ import ProductCard from '../../components/ui/ProductCard';
 import MagneticButton from '../../components/ui/MagneticButton';
 import TravelBridge from '../../components/travel/TravelBridge';
 import { EmptyState } from '../../components/ui/StateBlocks';
+import InventoryNotice from '../../components/ui/InventoryNotice';
+import QuoteForm from '../../components/forms/QuoteForm';
 import { Reveal, Stagger, RevealItem } from '../../components/motion/Reveal';
+import { brand } from '../../brand/brand';
+import { whatsappHref } from '../../utils/whatsapp';
+import { trackEvent, AnalyticsEvents } from '../../utils/analytics';
 import {
   getCountryBySlug,
   filterSafaris,
@@ -72,15 +77,54 @@ export default function SafariList() {
 
       <PageHero
         eyebrow={country.name}
-        title="Safari Journeys"
-        subtitle="From Great Migration classics to private conservancy escapes — every itinerary curated for unforgettable wildlife."
+        title={`${country.name} Safari Packages — Request a Quote`}
+        subtitle="Wildlife itineraries planned by Nairobi advisors. Share your dates and travellers — we return a clear quote, not a fake instant booking."
         image={country.heroImage}
         videoKey="safari"
         compact
-      />
+      >
+        <div className="nq-cine-hero__actions">
+          <MagneticButton to="/request-quote?type=safari" variant="primary">Request a Safari Quote</MagneticButton>
+          <MagneticButton
+            href={whatsappHref('safari')}
+            variant="ghost"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackEvent(AnalyticsEvents.WHATSAPP_CLICK, { intent: 'safari', page: 'safari_list' })}
+          >
+            WhatsApp an advisor
+          </MagneticButton>
+        </div>
+      </PageHero>
 
       <section className="section home-band">
         <div className="container">
+          <Reveal style={{ marginBottom: '1.5rem' }}>
+            <InventoryNotice />
+          </Reveal>
+
+          <Reveal className="nq-glass-panel" style={{ marginBottom: '2rem' }}>
+            <p className="section__eyebrow">How quoting works</p>
+            <h2>Three steps to your safari itinerary</h2>
+            <div className="grid-3" style={{ marginTop: '1rem' }}>
+              <div>
+                <h3>1. Tell us the basics</h3>
+                <p>Preferred dates, travellers, Mara/coast/both, and a budget band.</p>
+              </div>
+              <div>
+                <h3>2. Advisor options</h3>
+                <p>We prepare indicative options within 24–48 hours, pending supplier confirmation.</p>
+              </div>
+              <div>
+                <h3>3. Refine &amp; book</h3>
+                <p>Adjust lodges and pace, then confirm when you are ready — no pressure checkout.</p>
+              </div>
+            </div>
+            <p style={{ marginTop: '1rem', color: 'var(--nq-muted)' }}>
+              Neptune Quest · Westlands, Nairobi · {brand.whatsapp} · {brand.email}
+            </p>
+          </Reveal>
+
           <Reveal>
             <form className="nq-filter-bar nq-filter-bar--4" onSubmit={(e) => e.preventDefault()}>
               <div>
@@ -169,6 +213,53 @@ export default function SafariList() {
               ))}
             </Stagger>
           )}
+        </div>
+      </section>
+
+      <section className="section home-band">
+        <div className="container">
+          <Reveal className="nq-glass-panel" style={{ marginBottom: '2rem' }}>
+            <p className="section__eyebrow">FAQ</p>
+            <h2>Before you enquire</h2>
+            <div className="grid-2" style={{ marginTop: '1rem', gap: '1.25rem' }}>
+              <div>
+                <h3>Are prices on this page final?</h3>
+                <p>No. Listings are indicative catalogues for planning. Confirmed pricing comes after an advisor quote.</p>
+              </div>
+              <div>
+                <h3>How fast do you reply?</h3>
+                <p>We aim to acknowledge enquiries quickly and return safari options within 24–48 hours on business days.</p>
+              </div>
+              <div>
+                <h3>Can you combine safari and beach?</h3>
+                <p>Yes — many travellers pair Maasai Mara or Amboseli with Diani or other coast days. Ask in your quote.</p>
+              </div>
+              <div>
+                <h3>Is this an online booking engine?</h3>
+                <p>No. Neptune Quest is quote-led. You talk to advisors, then confirm when ready.</p>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal className="nq-glass-panel" style={{ maxWidth: '720px', margin: '0 auto' }}>
+            <p className="section__eyebrow">Start here</p>
+            <h2>Request a {country.name} safari quote</h2>
+            <QuoteForm
+              productType="safari"
+              packageName={`${country.name} Safari Enquiry`}
+              submitLabel="Request safari quote"
+              dateLabel="Preferred travel start *"
+              quantityLabel="Travellers"
+              preferenceLabel="Trip style preference"
+              notesPlaceholder="Mara / Amboseli / coast add-on, lodge band, special occasions…"
+              cabinOptions={[
+                { value: 'midrange', label: 'Mid-range lodges' },
+                { value: 'luxury', label: 'Luxury camps' },
+                { value: 'mixed', label: 'Mixed / advise me' },
+                { value: 'camping', label: 'Camping / adventure' },
+              ]}
+            />
+          </Reveal>
         </div>
       </section>
 

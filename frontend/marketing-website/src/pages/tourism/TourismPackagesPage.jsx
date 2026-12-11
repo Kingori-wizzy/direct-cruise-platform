@@ -6,6 +6,7 @@ import MagneticButton from '../../components/ui/MagneticButton';
 import TravelBridge from '../../components/travel/TravelBridge';
 import { Reveal, Stagger, RevealItem } from '../../components/motion/Reveal';
 import { EmptyState } from '../../components/ui/StateBlocks';
+import InventoryNotice from '../../components/ui/InventoryNotice';
 import { filterPackages } from '../../data/packages';
 import { getSafarisByCountry, getFlagshipCountry } from '../../data/tourism';
 import './tourism.css';
@@ -43,6 +44,9 @@ export default function TourismPackagesPage() {
 
       <section className="section home-band">
         <div className="container">
+          <Reveal style={{ marginBottom: '1.25rem' }}>
+            <InventoryNotice />
+          </Reveal>
           <Reveal className="nq-glass-panel" style={{ marginBottom: '2rem' }}>
             <p className="section__eyebrow">Package philosophy</p>
             <h2>One itinerary, many modules</h2>

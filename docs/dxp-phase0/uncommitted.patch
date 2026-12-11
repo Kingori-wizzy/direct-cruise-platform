@@ -1,0 +1,317 @@
+diff --git a/frontend/marketing-website/src/components/forms/QuoteForm.jsx b/frontend/marketing-website/src/components/forms/QuoteForm.jsx
+index 25a92d0..7bb3482 100644
+--- a/frontend/marketing-website/src/components/forms/QuoteForm.jsx
++++ b/frontend/marketing-website/src/components/forms/QuoteForm.jsx
+@@ -61,7 +61,12 @@ export default function QuoteForm({
+ 
+   const onChange = (e) => {
+     const { name, value } = e.target;
+-    setForm((prev) => ({ ...prev, [name]: value }));
++    setForm((prev) => {
++      if (!prev.fullName && !prev.email && name === 'fullName') {
++        trackEvent(AnalyticsEvents.QUOTE_START, { productType, packageName });
++      }
++      return { ...prev, [name]: value };
++    });
+   };
+ 
+   const onSubmit = async (e) => {
+diff --git a/frontend/marketing-website/src/pages/RequestQuote.jsx b/frontend/marketing-website/src/pages/RequestQuote.jsx
+index 28dd710..c0e4e5b 100644
+--- a/frontend/marketing-website/src/pages/RequestQuote.jsx
++++ b/frontend/marketing-website/src/pages/RequestQuote.jsx
+@@ -1,31 +1,110 @@
++import { useMemo } from 'react';
++import { useSearchParams } from 'react-router-dom';
+ import SEO from '../components/ui/SEO';
+ import PageHero from '../components/ui/PageHero';
+ import QuoteForm from '../components/forms/QuoteForm';
++import InventoryNotice from '../components/ui/InventoryNotice';
++import MagneticButton from '../components/ui/MagneticButton';
+ import { Reveal } from '../components/motion/Reveal';
++import { brand } from '../brand/brand';
++import { whatsappHref } from '../utils/whatsapp';
++import { trackEvent, AnalyticsEvents } from '../utils/analytics';
++
++const TYPE_COPY = {
++  safari: {
++    title: 'Request a Kenya Safari Quote',
++    description: 'Share dates and travellers for a Kenya safari itinerary quote from Neptune Quest advisors in Nairobi.',
++    productType: 'safari',
++    packageName: 'Kenya Safari Enquiry',
++    intent: 'safari',
++  },
++  cruise: {
++    title: 'Request a Cruise Quote',
++    description: 'Enquire about Mediterranean cruise options planned from Nairobi — cabin guidance before you commit.',
++    productType: 'cruise',
++    packageName: 'Cruise Enquiry',
++    intent: 'cruise',
++  },
++  packages: {
++    title: 'Request a Holiday Package Quote',
++    description: 'Safari + beach or combined holiday packages — quote-led planning from Neptune Quest.',
++    productType: 'packages',
++    packageName: 'Holiday Package Enquiry',
++    intent: 'packages',
++  },
++  general: {
++    title: 'Request a Quote',
++    description: 'Request a personalised travel quote from Neptune Quest. Response within 24–48 hours.',
++    productType: 'general',
++    packageName: '',
++    intent: 'default',
++  },
++};
+ 
+ export default function RequestQuote() {
++  const [params] = useSearchParams();
++  const type = (params.get('type') || 'general').toLowerCase();
++  const copy = TYPE_COPY[type] || TYPE_COPY.general;
++
++  const cabinOptions = useMemo(() => {
++    if (copy.productType === 'safari') {
++      return [
++        { value: 'midrange', label: 'Mid-range lodges' },
++        { value: 'luxury', label: 'Luxury camps' },
++        { value: 'mixed', label: 'Mixed / advise me' },
++      ];
++    }
++    return undefined;
++  }, [copy.productType]);
++
+   return (
+     <>
+       <SEO
+-        title="Request a Quote"
+-        description="Request a personalised Mediterranean cruise, flight or package quote from Neptune Quest. Response within 24–48 hours."
+-        path="/request-quote"
++        title={copy.title}
++        description={copy.description}
++        path={`/request-quote${type !== 'general' ? `?type=${type}` : ''}`}
+       />
+ 
+       <PageHero
+         eyebrow="Quote"
+-        title="Request a Quote"
+-        subtitle="Tell us about your voyage — our advisors will respond with availability and pricing within 24–48 hours."
+-        image="https://images.unsplash.com/photo-1548574505-5e239809ee19?w=1920&h=900&fit=crop"
++        title={copy.title}
++        subtitle="Tell us the basics — our Westlands advisors respond with options within 24–48 hours. This is a quote request, not an instant booking."
++        image="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1920&h=900&fit=crop"
+         compact
+-        videoKey="cruise"
+-      />
++        videoKey={copy.productType === 'cruise' ? 'cruise' : 'safari'}
++      >
++        <div className="nq-cine-hero__actions">
++          <MagneticButton
++            href={whatsappHref(copy.intent)}
++            variant="ghost"
++            target="_blank"
++            rel="noopener noreferrer"
++            onClick={() => trackEvent(AnalyticsEvents.WHATSAPP_CLICK, { intent: copy.intent, page: 'request_quote' })}
++          >
++            Prefer WhatsApp? {brand.whatsapp}
++          </MagneticButton>
++        </div>
++      </PageHero>
+ 
+       <section className="section home-band">
+         <div className="container" style={{ maxWidth: '720px' }}>
++          <Reveal style={{ marginBottom: '1.25rem' }}>
++            <InventoryNotice />
++          </Reveal>
+           <Reveal>
+             <div className="nq-glass-panel">
+-              <QuoteForm productType="general" submitLabel="Submit quote request" />
++              <QuoteForm
++                productType={copy.productType}
++                packageName={copy.packageName}
++                submitLabel="Submit quote request"
++                cabinOptions={cabinOptions}
++                dateLabel={copy.productType === 'safari' ? 'Preferred travel start *' : 'Travel date *'}
++                notesPlaceholder={
++                  copy.productType === 'safari'
++                    ? 'Mara / Amboseli / coast, lodge band, celebrations…'
++                    : 'Dietary needs, mobility assistance, celebrations, connecting flights…'
++                }
++              />
+             </div>
+           </Reveal>
+         </div>
+diff --git a/frontend/marketing-website/src/pages/tourism/SafariList.jsx b/frontend/marketing-website/src/pages/tourism/SafariList.jsx
+index 4a5b1d8..25baaba 100644
+--- a/frontend/marketing-website/src/pages/tourism/SafariList.jsx
++++ b/frontend/marketing-website/src/pages/tourism/SafariList.jsx
+@@ -6,7 +6,12 @@ import ProductCard from '../../components/ui/ProductCard';
+ import MagneticButton from '../../components/ui/MagneticButton';
+ import TravelBridge from '../../components/travel/TravelBridge';
+ import { EmptyState } from '../../components/ui/StateBlocks';
++import InventoryNotice from '../../components/ui/InventoryNotice';
++import QuoteForm from '../../components/forms/QuoteForm';
+ import { Reveal, Stagger, RevealItem } from '../../components/motion/Reveal';
++import { brand } from '../../brand/brand';
++import { whatsappHref } from '../../utils/whatsapp';
++import { trackEvent, AnalyticsEvents } from '../../utils/analytics';
+ import {
+   getCountryBySlug,
+   filterSafaris,
+@@ -72,15 +77,54 @@ export default function SafariList() {
+ 
+       <PageHero
+         eyebrow={country.name}
+-        title="Safari Journeys"
+-        subtitle="From Great Migration classics to private conservancy escapes — every itinerary curated for unforgettable wildlife."
++        title={`${country.name} Safari Packages — Request a Quote`}
++        subtitle="Wildlife itineraries planned by Nairobi advisors. Share your dates and travellers — we return a clear quote, not a fake instant booking."
+         image={country.heroImage}
+         videoKey="safari"
+         compact
+-      />
++      >
++        <div className="nq-cine-hero__actions">
++          <MagneticButton to="/request-quote?type=safari" variant="primary">Request a Safari Quote</MagneticButton>
++          <MagneticButton
++            href={whatsappHref('safari')}
++            variant="ghost"
++            target="_blank"
++            rel="noopener noreferrer"
++            onClick={() => trackEvent(AnalyticsEvents.WHATSAPP_CLICK, { intent: 'safari', page: 'safari_list' })}
++          >
++            WhatsApp an advisor
++          </MagneticButton>
++        </div>
++      </PageHero>
+ 
+       <section className="section home-band">
+         <div className="container">
++          <Reveal style={{ marginBottom: '1.5rem' }}>
++            <InventoryNotice />
++          </Reveal>
++
++          <Reveal className="nq-glass-panel" style={{ marginBottom: '2rem' }}>
++            <p className="section__eyebrow">How quoting works</p>
++            <h2>Three steps to your safari itinerary</h2>
++            <div className="grid-3" style={{ marginTop: '1rem' }}>
++              <div>
++                <h3>1. Tell us the basics</h3>
++                <p>Preferred dates, travellers, Mara/coast/both, and a budget band.</p>
++              </div>
++              <div>
++                <h3>2. Advisor options</h3>
++                <p>We prepare indicative options within 24–48 hours, pending supplier confirmation.</p>
++              </div>
++              <div>
++                <h3>3. Refine &amp; book</h3>
++                <p>Adjust lodges and pace, then confirm when you are ready — no pressure checkout.</p>
++              </div>
++            </div>
++            <p style={{ marginTop: '1rem', color: 'var(--nq-muted)' }}>
++              Neptune Quest · Westlands, Nairobi · {brand.whatsapp} · {brand.email}
++            </p>
++          </Reveal>
++
+           <Reveal>
+             <form className="nq-filter-bar nq-filter-bar--4" onSubmit={(e) => e.preventDefault()}>
+               <div>
+@@ -172,6 +216,53 @@ export default function SafariList() {
+         </div>
+       </section>
+ 
++      <section className="section home-band">
++        <div className="container">
++          <Reveal className="nq-glass-panel" style={{ marginBottom: '2rem' }}>
++            <p className="section__eyebrow">FAQ</p>
++            <h2>Before you enquire</h2>
++            <div className="grid-2" style={{ marginTop: '1rem', gap: '1.25rem' }}>
++              <div>
++                <h3>Are prices on this page final?</h3>
++                <p>No. Listings are indicative catalogues for planning. Confirmed pricing comes after an advisor quote.</p>
++              </div>
++              <div>
++                <h3>How fast do you reply?</h3>
++                <p>We aim to acknowledge enquiries quickly and return safari options within 24–48 hours on business days.</p>
++              </div>
++              <div>
++                <h3>Can you combine safari and beach?</h3>
++                <p>Yes — many travellers pair Maasai Mara or Amboseli with Diani or other coast days. Ask in your quote.</p>
++              </div>
++              <div>
++                <h3>Is this an online booking engine?</h3>
++                <p>No. Neptune Quest is quote-led. You talk to advisors, then confirm when ready.</p>
++              </div>
++            </div>
++          </Reveal>
++
++          <Reveal className="nq-glass-panel" style={{ maxWidth: '720px', margin: '0 auto' }}>
++            <p className="section__eyebrow">Start here</p>
++            <h2>Request a {country.name} safari quote</h2>
++            <QuoteForm
++              productType="safari"
++              packageName={`${country.name} Safari Enquiry`}
++              submitLabel="Request safari quote"
++              dateLabel="Preferred travel start *"
++              quantityLabel="Travellers"
++              preferenceLabel="Trip style preference"
++              notesPlaceholder="Mara / Amboseli / coast add-on, lodge band, special occasions…"
++              cabinOptions={[
++                { value: 'midrange', label: 'Mid-range lodges' },
++                { value: 'luxury', label: 'Luxury camps' },
++                { value: 'mixed', label: 'Mixed / advise me' },
++                { value: 'camping', label: 'Camping / adventure' },
++              ]}
++            />
++          </Reveal>
++        </div>
++      </section>
++
+       <TravelBridge
+         title="Safaris pair with flights and cruises"
+         lead="After you choose a safari, open Flights for Nairobi connections or Cruises if Kenya is part of a wider Africa–Europe holiday."
+diff --git a/frontend/marketing-website/src/pages/tourism/TourismPackagesPage.jsx b/frontend/marketing-website/src/pages/tourism/TourismPackagesPage.jsx
+index 3c5e353..75a0812 100644
+--- a/frontend/marketing-website/src/pages/tourism/TourismPackagesPage.jsx
++++ b/frontend/marketing-website/src/pages/tourism/TourismPackagesPage.jsx
+@@ -6,6 +6,7 @@ import MagneticButton from '../../components/ui/MagneticButton';
+ import TravelBridge from '../../components/travel/TravelBridge';
+ import { Reveal, Stagger, RevealItem } from '../../components/motion/Reveal';
+ import { EmptyState } from '../../components/ui/StateBlocks';
++import InventoryNotice from '../../components/ui/InventoryNotice';
+ import { filterPackages } from '../../data/packages';
+ import { getSafarisByCountry, getFlagshipCountry } from '../../data/tourism';
+ import './tourism.css';
+@@ -43,6 +44,9 @@ export default function TourismPackagesPage() {
+ 
+       <section className="section home-band">
+         <div className="container">
++          <Reveal style={{ marginBottom: '1.25rem' }}>
++            <InventoryNotice />
++          </Reveal>
+           <Reveal className="nq-glass-panel" style={{ marginBottom: '2rem' }}>
+             <p className="section__eyebrow">Package philosophy</p>
+             <h2>One itinerary, many modules</h2>
+diff --git a/frontend/marketing-website/src/utils/analytics.js b/frontend/marketing-website/src/utils/analytics.js
+index 85de1e6..2930980 100644
+--- a/frontend/marketing-website/src/utils/analytics.js
++++ b/frontend/marketing-website/src/utils/analytics.js
+@@ -17,10 +17,15 @@ export function trackEvent(eventName, params = {}) {
+ }
+ 
+ export const AnalyticsEvents = {
+-  WHATSAPP_CLICK: 'whatsapp_click',
++  WHATSAPP_CLICK: 'click_whatsapp',
+   PHONE_CLICK: 'phone_click',
+-  QUOTE_START: 'quote_form_start',
+-  QUOTE_SUBMIT: 'quote_form_submit',
++  QUOTE_START: 'start_quote',
++  QUOTE_SUBMIT: 'submit_quote',
+   SEARCH_SUBMIT: 'search_submit',
+-  SERVICE_VIEW: 'service_page_view',
++  SERVICE_VIEW: 'view_service',
++  SAFARI_VIEW: 'view_safari_package',
++  CONTACT_SUBMIT: 'submit_contact',
++  QUALIFIED_LEAD: 'qualified_lead',
++  QUOTE_SENT: 'quote_sent',
++  BOOKING_CONFIRMED: 'booking_confirmed',
+ };
